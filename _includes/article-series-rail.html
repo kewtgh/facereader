@@ -14,8 +14,8 @@
     {% assign start_index = start_index | at_least: 0 | at_most: last_start %}
     <section class="fr-article-series-rail" aria-label="{{ rail_series[context_lang] | escape }}">
       <div class="fr-article-series-rail__head">
-        <h2><a href="{{ rail_series.url | relative_url }}" data-fr-i18n-zh="{{ rail_series.zh | escape }}" data-fr-i18n-en="{{ rail_series.en | escape }}">{{ rail_series[context_lang] }}</a> <small>{{ ordered_posts.size }}</small></h2>
-        <a class="fr-article-series-rail__all" href="{{ rail_series.url | relative_url }}" data-fr-i18n-zh="{{ site.data.ui-text['zh-CN'].view_full_series | escape }} →" data-fr-i18n-en="{{ site.data.ui-text['en-US'].view_full_series | escape }} →">{{ context_text.view_full_series }} →</a>
+        <h2><a href="{{ rail_series.url | relative_url }}">{{ rail_series[context_lang] }}</a> <small>{{ ordered_posts.size }}</small></h2>
+        <a class="fr-article-series-rail__all" href="{{ rail_series.url | relative_url }}">{{ context_text.view_full_series }} →</a>
       </div>
       <ol start="{{ start_index | plus: 1 }}">
         {% for post in ordered_posts offset:start_index limit:4 %}
@@ -28,7 +28,7 @@
     </section>
     <template id="fr-series-list">
       <nav class="fr-series-list" lang="{{ context_locale }}" aria-label="{{ rail_series[context_lang] | escape }}">
-        <h2><a href="{{ rail_series.url | relative_url }}" data-fr-i18n-zh="{{ rail_series.zh | escape }}" data-fr-i18n-en="{{ rail_series.en | escape }}">{{ rail_series[context_lang] }}</a></h2>
+        <h2><a href="{{ rail_series.url | relative_url }}">{{ rail_series[context_lang] }}</a></h2>
         <ol>
           {% for post in ordered_posts %}
             <li><a href="{{ post.url | relative_url }}"{% if post.url == page.url %} aria-current="page"{% endif %}><span aria-hidden="true">{{ post.series_order | prepend: '0' | slice: -2, 2 }}</span> {{ post.series_label | default: post.title | escape }}</a></li>

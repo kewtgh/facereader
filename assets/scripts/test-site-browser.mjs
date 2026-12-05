@@ -125,8 +125,13 @@ try {
       for (let number = 1; number <= totalPages; number++) {
         await goto(number === 1 ? '/posts/' : `/posts/page/${number}/`);
         const cards = page.locator('.fr-posts-card:visible');
+        await page.locator(`.fr-posts-list > [data-fr-i18n-block="${language}"] .fr-posts-card`).first().waitFor({ state: "visible" });
         const items = await cards.evaluateAll(cards => cards.map(card => ({ language: card.lang, url: card.querySelector('h3 a').getAttribute('href') })));
-        assert.ok(items.length > 0 && items.length <= 10);
+        assert.ok(items.length > 0 && items.length <= 10, JSON.stringify({
+          requestedLanguage: language, number, width, page: page.url(), count: items.length,
+          activeLanguage: await page.locator("html").getAttribute("data-fr-ui-lang"),
+          pending: await page.locator("html").getAttribute("data-fr-language-pending"), errors
+        }));
         if (number < totalPages) assert.equal(items.length, 10);
         for (const item of items) {
           assert.ok(item.language.startsWith(language));
@@ -367,7 +372,7 @@ try {
     const desktopDialog = page.locator('#fr-series-panel .fr-mobile-toc__panel');
     await desktopDialog.waitFor({ state: 'visible' });
     const appearance = await desktopDialog.evaluate((element) => ({ background: getComputedStyle(element).backgroundColor, blur: getComputedStyle(element).backdropFilter }));
-    assert.equal(appearance.background, 'rgb(248, 247, 242)', 'Series panel should use the shared paper surface');
+    assert.equal(appearance.background, 'rgb(250, 248, 245)', 'Series panel should use the Sunrise reading surface');
     assert.equal(appearance.blur, 'none');
     await noOverflow();
     await page.screenshot({ path: path.join(output, 'series-desktop-' + language + '-' + seriesUrl.split('/')[2] + '.png'), animations: 'disabled' });

@@ -3,12 +3,13 @@
     zh: { commentsLoading: "正在加载 Disqus 评论…", commentsFailed: "评论未能加载。可以重试；第三方服务可能被浏览器或网络阻止。", commentsRetry: "重试加载评论" },
     en: { commentsLoading: "Loading Disqus comments…", commentsFailed: "Comments could not load. Retry; your browser or network may block this service.", commentsRetry: "Retry loading comments" }
   };
-  function text(key) { return copy[document.documentElement.getAttribute("data-fr-ui-lang") === "en" ? "en" : "zh"][key] || ""; }
   function update() {
     document.querySelectorAll("[data-fr-disqus]").forEach(function (root) {
       var state = root.dataset.frCommentState;
-      root.querySelector("[data-fr-comment-status]").textContent = text(state === "loading" ? "commentsLoading" : state === "failed" ? "commentsFailed" : "");
-      if (state === "failed") root.querySelector("button").textContent = text("commentsRetry");
+      var messages = copy[root.lang.slice(0, 2) === "en" ? "en" : "zh"];
+      var statusKey = state === "loading" ? "commentsLoading" : state === "failed" ? "commentsFailed" : "";
+      root.querySelector("[data-fr-comment-status]").textContent = messages[statusKey] || "";
+      if (state === "failed") root.querySelector("button").textContent = messages.commentsRetry;
     });
   }
   function loadAnalytics() {
@@ -26,7 +27,8 @@
     var script = document.createElement("script");
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(meta.content);
-    document.head.appendChild(script);
+    if (document.readyState === "complete") document.head.appendChild(script);
+    else window.addEventListener("load", function () { document.head.appendChild(script); }, { once: true });
   }
   function loadComments(root) {
     if (["loading", "loaded"].indexOf(root.dataset.frCommentState) >= 0 || !/^[a-z0-9-]+$/i.test(root.dataset.frDisqus)) return;
@@ -40,12 +42,24 @@
       this.page.title = root.dataset.frCommentTitle;
     };
     var script = document.createElement("script");
+    var thread = document.getElementById("disqus_thread");
     var settled = false;
     var timer = setTimeout(fail, 15000);
+    var observer = new MutationObserver(function () {
+      if (settled || !thread.querySelector("iframe")) return;
+      settled = true;
+      clearTimeout(timer);
+      observer.disconnect();
+      root.dataset.frCommentState = "loaded";
+      button.hidden = true;
+      update();
+    });
+    observer.observe(thread, { childList: true, subtree: true });
     function fail() {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
+      observer.disconnect();
       script.remove();
       root.dataset.frCommentState = "failed";
       button.disabled = false;
@@ -54,14 +68,6 @@
     script.src = "https://" + root.dataset.frDisqus + ".disqus.com/embed.js";
     script.async = true;
     script.onerror = fail;
-    script.onload = function () {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      root.dataset.frCommentState = "loaded";
-      button.hidden = true;
-      update();
-    };
     document.head.appendChild(script);
   }
   function init() {
@@ -72,7 +78,6 @@
     update();
     loadAnalytics();
   }
-  document.addEventListener("facereader:ui-language", update);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

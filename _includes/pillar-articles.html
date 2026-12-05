@@ -1,17 +1,8 @@
 {% assign pillar = include.pillar %}
 {% assign language = include.language %}
 <div data-fr-i18n-block="{{ language }}" lang="{{ language }}"{% if language != 'zh' %} hidden{% endif %}>
-  {% assign featured_post = nil %}
-  {% assign matching_posts = '' | split: ',' %}
-  {% for candidate in site.data.posts_by_language[language] %}
-    {% assign matches = false %}
-    {% for category_name in pillar.categories %}{% if candidate.categories contains category_name %}{% assign matches = true %}{% break %}{% endif %}{% endfor %}
-    {% if matches %}
-      {% assign single_post = site.data.posts_by_language[language] | where: 'url', candidate.url %}
-      {% assign matching_posts = matching_posts | concat: single_post %}
-      {% if candidate.url contains pillar.featured_slug %}{% assign featured_post = candidate %}{% endif %}
-    {% endif %}
-  {% endfor %}
+  {% assign matching_posts = site.data.editorial_pillar_posts[pillar.id][language] %}
+  {% assign featured_post = matching_posts | where_exp: 'entry', 'entry.url contains pillar.featured_slug' | first %}
   {% assign featured_post = featured_post | default: matching_posts.first %}
   {% if featured_post %}
     {% assign preview_image = featured_post.header.teaser | default: featured_post.header.overlay_image | default: site.teaser %}
@@ -31,11 +22,11 @@
   {% else %}
     <p data-fr-i18n-zh="暂无此语言的文章。" data-fr-i18n-en="No essays in this language yet.">暂无此语言的文章。</p>
   {% endif %}
-  <ul class="fr-pillar__categories">
+  {% if featured_post %}<ul class="fr-pillar__categories">
     {% for category_name in pillar.categories %}
       {% assign category = site.data.category_catalog | where: 'name', category_name | first %}
       {% assign category_count = category.counts[language] | default: 0 %}
       {% if category_count > 0 %}<li><a href="#{{ category.id }}">{{ category.name }}</a><span>{{ category_count }}</span></li>{% endif %}
     {% endfor %}
-  </ul>
+  </ul>{% endif %}
 </div>

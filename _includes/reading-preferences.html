@@ -1,0 +1,18 @@
+{% assign prefs_text = site.data.ui-text[include.locale] | default: site.data.ui-text[site.locale] %}
+<details class="fr-reading-preferences" data-fr-reading-preferences lang="{{ include.locale }}" hidden>
+  <summary class="fr-article-action">{{ prefs_text.reading_preferences }}</summary>
+  <form class="fr-reading-preferences__panel">
+    <fieldset>
+      <legend>{{ prefs_text.reading_size }}</legend>
+      <label><input type="radio" name="reading-size" value="standard" checked> {{ prefs_text.reading_size_standard }}</label>
+      <label><input type="radio" name="reading-size" value="comfortable"> {{ prefs_text.reading_size_comfortable }}</label>
+      <label><input type="radio" name="reading-size" value="large"> {{ prefs_text.reading_size_large }}</label>
+    </fieldset>
+    <fieldset>
+      <legend>{{ prefs_text.reading_font }}</legend>
+      <label><input type="radio" name="reading-font" value="serif" checked> {{ prefs_text.reading_font_serif }}</label>
+      <label><input type="radio" name="reading-font" value="sans"> {{ prefs_text.reading_font_sans }}</label>
+    </fieldset>
+    <button class="fr-button fr-button--outline" type="reset">{{ prefs_text.reading_reset }}</button>
+  </form>
+</details>

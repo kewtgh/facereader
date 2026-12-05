@@ -1,9 +1,11 @@
 {% if site.comments.disqus.shortname %}
-<div class="fr-comment-consent" data-fr-disqus="{{ site.comments.disqus.shortname | escape }}" data-fr-comment-url="{{ page.url | absolute_url | escape }}" data-fr-comment-id="{{ page.id | default: page.url | escape }}" data-fr-comment-title="{{ page.title | default: site.title | escape }}">
-  <p data-fr-i18n-zh="评论由 Disqus 提供。点击后将连接第三方服务，可能使用 Cookie 并处理访问数据。" data-fr-i18n-en="Comments are provided by Disqus. Loading them connects to a third-party service that may use cookies and process visit data.">评论由 Disqus 提供。点击后将连接第三方服务，可能使用 Cookie 并处理访问数据。</p>
-  <button type="button" class="btn" data-fr-i18n-zh="加载 Disqus 评论" data-fr-i18n-en="Load Disqus comments" hidden>加载 Disqus 评论</button>
+{% assign comment_locale = include.locale | default: page.locale | default: site.locale %}
+{% assign comment_language = comment_locale | slice: 0, 2 %}
+<div class="fr-comment-consent" lang="{{ comment_locale }}" data-fr-disqus="{{ site.comments.disqus.shortname | escape }}" data-fr-comment-url="{{ page.url | absolute_url | escape }}" data-fr-comment-id="{{ page.id | default: page.url | escape }}" data-fr-comment-title="{{ page.title | default: site.title | escape }}">
+  <p>{% if comment_language == 'en' %}Comments are provided by Disqus. Loading them connects to a third-party service that may use cookies and process visit data.{% else %}评论由 Disqus 提供。点击后将连接第三方服务，可能使用 Cookie 并处理访问数据。{% endif %}</p>
+  <button type="button" class="btn" hidden>{% if comment_language == 'en' %}Load Disqus comments{% else %}加载 Disqus 评论{% endif %}</button>
   <p data-fr-comment-status role="status" aria-live="polite"></p>
-  <noscript>评论需要 JavaScript / Comments require JavaScript.</noscript>
+  <noscript>{% if comment_language == 'en' %}Comments require JavaScript.{% else %}评论需要 JavaScript。{% endif %}</noscript>
 </div>
 <section id="disqus_thread"></section>
 {% endif %}

@@ -36,10 +36,17 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
             const header = document.querySelector(".masthead__inner-wrap");
             const content = document.querySelector(".fr-essay .page__content");
             const title = document.querySelector("h1");
+            const logo = header.querySelector(".fr-brand-logo");
+            const brand = header.querySelector(".fr-brand").getBoundingClientRect();
+            const navigation = header.querySelector("#site-nav").getBoundingClientRect();
             return {
               main: Math.round(main.getBoundingClientRect().width), header: Math.round(header.getBoundingClientRect().height),
               paper: getComputedStyle(document.body).backgroundColor, scrollWidth: document.documentElement.scrollWidth,
+              logo: [logo.getAttribute("src"), logo.naturalWidth, logo.naturalHeight, logo.getBoundingClientRect().width],
+              brandFits: !navigation.width || brand.right <= navigation.left + 1,
               body: content?.getBoundingClientRect().width, titleSize: parseInt(getComputedStyle(title).fontSize, 10),
+              proseSize: content && parseFloat(getComputedStyle(content).fontSize),
+              proseLine: content && parseFloat(getComputedStyle(content).lineHeight),
               tocGap: content && content.getBoundingClientRect().left - document.querySelector(".fr-article-toc").getBoundingClientRect().right
             };
           });
@@ -47,17 +54,27 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
           const gutter = width <= 760 ? 36 : width <= 1050 ? 48 : 80;
           assert.equal(geometry.main, Math.min(1200, width - gutter), `${route} main width`);
           assert.equal(geometry.header, width <= 760 ? 68 : width <= 1050 ? 82 : 92, `${route} masthead height`);
-          assert.equal(geometry.paper, "rgb(248, 247, 242)");
+          assert.equal(geometry.paper, "rgb(246, 243, 236)");
+          assert.deepEqual(geometry.logo.slice(0, 3), ["/assets/img/logo-facereader.png", 500, 300]);
+          assert.ok(geometry.logo[3] > 0 && geometry.brandFits, `Brand and navigation overlap at ${width}px in ${language}`);
           assert.equal(await page.locator("h1").count(), 1);
           if (route === japan) {
-            assert.ok(geometry.body <= 720);
-            assert.equal(geometry.titleSize, width <= 760 ? 30 : 44);
+            if (width >= 1280) assert.equal(geometry.body, 780);
+            else if (width <= 760) assert.equal(geometry.body, geometry.main);
+            else assert.ok(geometry.body > 480 && geometry.body <= 780);
+            assert.equal(geometry.titleSize, width <= 760 ? 31 : 46);
+            assert.equal(geometry.proseSize, width <= 760 ? 19 : 21);
+            assert.ok(Math.abs(geometry.proseLine / geometry.proseSize - 1.85) < 0.01);
             if (width > 760) assert.ok(geometry.tocGap >= 24, "The desktop TOC must stay outside the reading column");
           }
         }
       }
     }
     console.log("Editorial design tokens, shell, heading, reading width and overflow passed in both UI languages at five viewports.");
+    for (const route of ["/leaders-scorecard/", "/darwin-leaders-benchmark/", "/home-old/"]) {
+      await goto(route);
+      assert.equal(await page.locator(".page__hero--overlay h1").evaluate(title => getComputedStyle(title).color), "rgb(255, 255, 255)", route);
+    }
 
     await page.setViewportSize({ width: 390, height: 844 });
     await goto("/");
@@ -76,6 +93,8 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
     await page.locator(".search__toggle").focus();
     await page.keyboard.press("Enter");
     assert.equal(await page.locator("#site-search").evaluate(dialog => dialog.open), true);
+    assert.equal(await page.locator("#site-search .fr-brand-logo").getAttribute("src"), "/assets/img/logo-facereader.png");
+    assert.equal(await page.locator("#footer .fr-brand-logo").getAttribute("src"), "/assets/img/logo-facereader.png");
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => document.activeElement.matches(".search__toggle") && !document.querySelector("#site-search").open);
     await selectUiLanguage(page, "zh");
@@ -127,6 +146,7 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
     const source = await page.locator(".fr-chart .fr-arrow:visible").getAttribute("href");
     assert.equal(source.split("#")[0], japan);
     await page.locator(".fr-chart .fr-arrow:visible").click();
+    await page.waitForFunction(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.textContent.includes("23.8%"));
     const destination = new URL(page.url());
     assert.equal(destination.pathname, new URL(base + japan).pathname);
     assert.ok(await page.evaluate(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.textContent.includes("23.8%")));
@@ -148,6 +168,71 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
     await goto(bySlug("Thought-thoroughoflife"));
     assert.equal(await page.locator(".fr-article-cover").count(), 0);
     assert.ok(await page.locator(".page__content p:visible").count() > 0);
+
+    // The article language governs reading controls even when the site chrome differs.
+    await goto(japanEn);
+    const settings = page.locator("[data-fr-reading-preferences]");
+    await settings.locator("summary").press("Enter");
+    const bodySettings = () => page.locator(".page__content").evaluate(element => {
+      const style = getComputedStyle(element);
+      return { size: style.fontSize, font: style.fontFamily };
+    });
+    const waitForReadingSize = size => page.waitForFunction(expected =>
+      getComputedStyle(document.querySelector(".page__content")).fontSize === expected, size);
+    assert.match(await page.locator(".fr-article-save a").textContent(), /My reading list/);
+    const standard = await bodySettings();
+    assert.equal(standard.size, "19px");
+    await settings.locator('[name="reading-size"][value="comfortable"]').check();
+    await waitForReadingSize("21px");
+    assert.equal((await bodySettings()).size, "21px");
+    await settings.locator('[name="reading-size"][value="large"]').check();
+    await settings.locator('[name="reading-font"][value="sans"]').check();
+    await waitForReadingSize("24px");
+    const largeSans = await bodySettings();
+    assert.equal(largeSans.size, "24px");
+    assert.match(largeSans.font, /Noto Sans SC/);
+    await screenshot("editorial-reading-settings-mobile");
+    await goto(japan);
+    await waitForReadingSize("24px");
+    assert.equal((await bodySettings()).size, "24px", "Reading preferences must persist across articles");
+    assert.match((await bodySettings()).font, /Noto Sans SC/);
+    assert.match(await page.locator(".fr-article-byline time").textContent(), /2026年10月26日/);
+    await settings.locator("summary").press("Enter");
+    await settings.locator('button[type="reset"]').click();
+    await waitForReadingSize(standard.size);
+    assert.deepEqual(await bodySettings(), standard);
+    assert.equal(await page.evaluate(() => localStorage.getItem("facereader.readingPreferences.v1")), null);
+    await page.keyboard.press("Escape");
+    assert.equal(await settings.getAttribute("open"), null);
+    assert.ok(await settings.locator("summary").evaluate(element => element === document.activeElement));
+
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: width === 1440 ? 1050 : 844 });
+      for (const [slug, url] of [["japan-zh", japan], ["japan-en", japanEn], ["essay", bySlug("Psy-ToBeYourself-1")], ["historical", bySlug("TheArtofWar-0wordsbefore")]]) {
+        await goto(url);
+        assert.equal(await page.locator(".fr-article-author").count(), 0);
+        assert.ok((await page.locator(".fr-article-byline > span").textContent()).trim());
+        assert.ok(await page.locator('#footer a[href="/about/"]').count());
+        assert.ok(await page.locator("[data-fr-save-article]").count());
+        const comments = page.locator(".page__comments");
+        if (await comments.count()) {
+          await comments.evaluate(node => node.scrollIntoView({ block: "center" }));
+          await screenshot("editorial-article-end-" + slug + "-" + width);
+        }
+      }
+    }
+    await goto("/about/");
+    for (const language of ["en", "zh"]) {
+      await selectUiLanguage(page, language);
+      const inactive = page.locator(".fr-about-body [data-fr-i18n-block][hidden]");
+      assert.ok(await inactive.first().evaluate(node => node.inert && !node.getClientRects().length));
+      await page.locator(".fr-about-toc summary").click();
+      assert.ok(await page.locator(".fr-about-toc a:visible").evaluateAll(links => links.every(link => {
+        const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        return target && !target.closest("[hidden]");
+      })));
+      await page.locator(".fr-about-toc summary").click();
+    }
     assert.deepEqual(errors, []);
     console.log("Mobile menu and modal keyboard controls, complete language-scoped archive filters, pagination, retry, real LCER evidence and article variants passed.");
   } finally {

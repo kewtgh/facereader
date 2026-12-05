@@ -189,7 +189,10 @@ export async function testReadingFeatures({ browser, base, output, siteRoot }) {
     });
     await page.waitForFunction(() => Number(getComputedStyle(document.querySelector(".fr-reading-progress i")).transform.split("(")[1].split(",")[0]) > .99);
     let commentAttempts = 0;
-    await page.route("**/*.disqus.com/embed.js", route => ++commentAttempts === 1 ? route.abort() : route.fulfill({ contentType: "application/javascript", body: "window.__frCommentsLoaded = true;" }));
+    await page.route("**/*.disqus.com/embed.js", route => ++commentAttempts === 1 ? route.abort() : route.fulfill({
+      contentType: "application/javascript",
+      body: "window.__frCommentsLoaded = true; document.querySelector('#disqus_thread').append(document.createElement('iframe'));"
+    }));
     await page.locator("[data-fr-disqus] button").click();
     await page.waitForFunction(() => document.querySelector("[data-fr-disqus]").dataset.frCommentState === "failed");
     await page.locator("[data-fr-disqus] button").click();

@@ -11,15 +11,18 @@ sitemap: true
 ---
 {% assign project = site.data.series.lcer %}
 {% assign comparison = site.data.lcer.comparison %}
+{% assign chinese_cases = site.data.series_index.lcer.zh.size %}
+{% assign english_cases = site.data.series_index.lcer.en.size %}
 {% assign cover_post = site.data.series_index.lcer.zh | first %}
 {% assign cover = cover_post.header.overlay_image | default: cover_post.header.image %}
 <main id="main" class="fr-wrap">
-  {% include editorial-page-head.html kicker="Research / LCER" zh="研究中心" en="Research centre" subtitle=project.en lead_zh=project.description_zh lead_en=project.description_en %}
+  {% include editorial-page-head.html kicker="Research / LCER" zh="研究中心" en="Research centre" lead_zh=project.description_zh lead_en=project.description_en %}
   <section class="fr-research-banner{% unless cover %} fr-feature--text{% endunless %}">
     <div>
       <p class="fr-eyebrow" lang="en">Flagship Research</p>
       <h2 data-fr-i18n-zh="{{ project.zh | escape }} · LCER" data-fr-i18n-en="{{ project.en | escape }}">{{ project.zh }} · LCER</h2>
       <p data-fr-i18n-zh="从家庭现金流出发，追踪税费、社保、福利、住房与教育在整个生命周期中的影响。" data-fr-i18n-en="Trace taxes, social insurance, benefits, housing, and education through a household’s lifetime cash flow.">从家庭现金流出发，追踪税费、社保、福利、住房与教育在整个生命周期中的影响。</p>
+      <p class="fr-meta" data-fr-i18n-zh="{{ chinese_cases }} 篇中文已发表案例" data-fr-i18n-en="{{ english_cases }} published English case studies">{{ chinese_cases }} 篇中文已发表案例</p>
       <a href="#methodology" class="fr-arrow" data-fr-i18n-zh="阅读研究方法" data-fr-i18n-en="Read the method">阅读研究方法</a>
     </div>
     {% include editorial-cover.html image=cover loading="eager" %}
@@ -60,10 +63,11 @@ sitemap: true
 
   <section id="countries" class="fr-section">
     {% include editorial-section-heading.html kicker="Country Profiles" zh="国家与城市研究档案" en="Country and city studies" link="/series/lcer/" link_zh="按专题顺序阅读" link_en="Read the series in order" %}
-    {% for language in site.data.series_index.lcer %}
-      {% assign lang = language[0] %}
+    {% assign case_languages = 'zh,en' | split: ',' %}
+    {% for lang in case_languages %}
+      {% assign studies = site.data.series_index.lcer[lang] %}
       <div class="fr-editorial-grid" data-fr-i18n-block="{{ lang }}" lang="{{ lang }}"{% if lang != 'zh' %} hidden{% endif %}>
-        {% for study in language[1] %}
+        {% for study in studies %}
           {% assign label = study.series_label | replace: '：', ':' | split: ':' %}
           <article class="fr-country">
             <h3>{{ label.first | escape }}</h3>
@@ -72,6 +76,9 @@ sitemap: true
             <a class="fr-arrow" href="{{ study.url | relative_url }}" aria-label="{{ study.title | escape }}">{% if lang == 'en' %}Read the study{% else %}阅读研究{% endif %}</a>
           </article>
         {% endfor %}
+        {% unless studies and studies.size > 0 %}
+          <p>{% if lang == 'en' %}No English case studies have been published yet.{% else %}暂无已发表的中文案例。{% endif %}</p>
+        {% endunless %}
       </div>
     {% endfor %}
   </section>
@@ -94,6 +101,7 @@ sitemap: true
         {% if site.data.lcer_sources %}
           {% assign revision_date = comparison.revision | date: '%Y-%m-%d' %}
           <p data-fr-i18n-zh="图表依据日本篇 {{ revision_date }} 发表版本。" data-fr-i18n-en="The chart uses the Japan paper revision dated {{ revision_date }}.">图表依据日本篇 {{ revision_date }} 发表版本。</p>
+          {% include lcer-source-link.html field="results_id" zh="查看该版本的原表" en="Open the original table in this revision" %}
         {% endif %}
         <p data-fr-i18n-zh="系列修订记录待接入。" data-fr-i18n-en="A series-wide revision log is pending.">系列修订记录待接入。</p>
       </article>

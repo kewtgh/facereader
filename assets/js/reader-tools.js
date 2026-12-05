@@ -38,7 +38,47 @@
   }
 
   function currentLanguage() {
-    return document.documentElement.getAttribute("data-fr-ui-lang") === "en" ? "en" : "zh";
+    var article = document.querySelector(".fr-article .page[lang]");
+    var language = article ? article.lang : document.documentElement.getAttribute("data-fr-ui-lang");
+    return String(language).slice(0, 2) === "en" ? "en" : "zh";
+  }
+
+  function readingPreferences() {
+    var controls = document.querySelector("[data-fr-reading-preferences]");
+    if (!controls) return;
+    var form = controls.querySelector("form");
+    var sizeControl = form.elements["reading-size"];
+    var fontControl = form.elements["reading-font"];
+    var storageKey = "facereader.readingPreferences.v1";
+
+    function apply(size, font) {
+      var readingSize = ["comfortable", "large"].includes(size) ? size : "standard";
+      var readingFont = font === "sans" ? font : "serif";
+      sizeControl.value = readingSize;
+      fontControl.value = readingFont;
+      document.body.dataset.frReadingSize = readingSize;
+      document.body.dataset.frReadingFont = readingFont;
+    }
+
+    var stored;
+    try { stored = JSON.parse(localStorage.getItem(storageKey)); } catch (error) { stored = null; }
+    apply(stored && stored.size, stored && stored.font);
+    controls.hidden = false;
+    form.addEventListener("change", function () {
+      apply(sizeControl.value, fontControl.value);
+      try { localStorage.setItem(storageKey, JSON.stringify({ size: sizeControl.value, font: fontControl.value })); }
+      catch (error) { /* Preferences still apply to this page. */ }
+    });
+    form.addEventListener("reset", function () {
+      apply("standard", "serif");
+      try { localStorage.removeItem(storageKey); } catch (error) { /* Defaults still apply. */ }
+    });
+    controls.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && controls.open) {
+        controls.open = false;
+        controls.querySelector("summary").focus();
+      }
+    });
   }
 
   function text(key) {
@@ -361,6 +401,7 @@
 
   ready(function () {
     if (!document.querySelector(".page__content, .archive")) return;
+    readingPreferences();
     if (document.body.classList.contains("fr-article")) createProgressBar();
     createFloatingTools();
     updateToolLanguage();

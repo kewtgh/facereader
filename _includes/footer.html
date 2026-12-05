@@ -1,8 +1,9 @@
 {% assign locale = include.locale | default: site.locale %}
+{% assign footer_lang = locale | slice: 0, 2 %}
 <div class="fr-footer-main">
   <div>
-    <a class="fr-footer-brand" href="{{ '/' | relative_url }}">FaceReader</a>
-    <p data-fr-i18n-zh="{{ site.subtitle_i18n.zh | escape }}" data-fr-i18n-en="{{ site.subtitle_i18n.en | escape }}">{{ site.subtitle_i18n.zh }}</p>
+    <a class="fr-footer-brand" href="{{ '/' | relative_url }}">{% include brand-logo.html %}{{ site.brand.name | escape }}</a>
+    <p data-fr-i18n-zh="{{ site.subtitle_i18n.zh | escape }}" data-fr-i18n-en="{{ site.subtitle_i18n.en | escape }}">{{ site.subtitle_i18n[footer_lang] | default: site.subtitle }}</p>
   </div>
   <nav class="fr-footer-links" aria-label="站点链接" data-fr-i18n-aria-label-zh="站点链接" data-fr-i18n-aria-label-en="Site links">
     <a href="{{ '/about/' | relative_url }}" data-fr-i18n-zh="关于作者" data-fr-i18n-en="About the author">关于作者</a>
@@ -12,6 +13,7 @@
     <a href="{{ '/leaders-scorecard/' | relative_url }}">LEADERS</a>
     <a href="{{ '/darwin-leaders-benchmark/' | relative_url }}">Darwin</a>
     <a href="{{ '/terms/' | relative_url }}" data-fr-i18n-zh="使用条款" data-fr-i18n-en="Terms">使用条款</a>
+    <noscript><a href="{{ '/en/posts/' | relative_url }}" lang="en">English articles</a></noscript>
   </nav>
 </div>
 <nav class="page__footer-follow" aria-label="关注和订阅" data-fr-i18n-aria-label-zh="关注和订阅" data-fr-i18n-aria-label-en="Follow and subscribe">

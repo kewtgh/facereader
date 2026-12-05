@@ -17,12 +17,9 @@ layout: archive
 
 <section class="fr-pillars" aria-label="{{ category_text.explore_topic_label }}">
   {% for editorial_pillar in site.data.editorial_pillars %}
-    {% assign pillar_zh_count = 0 %}{% assign pillar_en_count = 0 %}
-    {% for name in editorial_pillar.categories %}
-      {% assign pillar_category = site.data.category_catalog | where: 'name', name | first %}
-      {% assign zh_count = pillar_category.counts.zh | default: 0 %}{% assign en_count = pillar_category.counts.en | default: 0 %}
-      {% assign pillar_zh_count = pillar_zh_count | plus: zh_count %}{% assign pillar_en_count = pillar_en_count | plus: en_count %}
-    {% endfor %}
+    {% assign pillar_posts = site.data.editorial_pillar_posts[editorial_pillar.id] %}
+    {% assign pillar_zh_count = pillar_posts.zh.size %}
+    {% assign pillar_en_count = pillar_posts.en.size %}
     <article class="fr-pillar" id="{{ editorial_pillar.id }}" data-fr-pillar-count-zh="{{ pillar_zh_count }}" data-fr-pillar-count-en="{{ pillar_en_count }}">
       <span class="fr-pillar__number">{{ forloop.index | prepend: '0' | slice: -2, 2 }} / {{ editorial_pillar.en | upcase }}</span>
       <h2 data-fr-i18n-zh="{{ editorial_pillar.zh }}" data-fr-i18n-en="{{ editorial_pillar.en }}">{{ editorial_pillar[category_lang] }}</h2>
@@ -61,5 +58,19 @@ layout: archive
   <button id="category-detail-retry" type="button" hidden data-fr-i18n-zh="重新加载" data-fr-i18n-en="Try again">重新加载</button>
   <ul id="category-detail-posts"></ul>
 </section>
-<noscript><p><a href="{{ '/posts/' | relative_url }}">{{ category_text.all_posts_label }}</a></p></noscript>
+  <noscript>
+    <section class="fr-section">
+      <h2>分类文章 <span lang="en">/ Category essays</span></h2>
+      {% for category in site.data.category_catalog %}
+        <details id="{{ category.id }}">
+          <summary>{{ category.name }} · {{ category.posts.size }}</summary>
+          <ul>
+            {% for entry in category.posts %}
+              <li lang="{{ entry.locale | default: site.locale }}"><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endfor %}
+    </section>
+  </noscript>
 <script type="module" src="{{ '/assets/js/category-map.js' | relative_url }}?v={{ site.data.theme.version }}"></script>

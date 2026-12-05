@@ -8,8 +8,7 @@
 {% assign research = site.data.navigation.main | where: 'id', 'research' | first %}
 {% assign cover = page.header.overlay_image | default: page.header.image %}
 {% assign cover_alt = page.header.image_description | markdownify | strip_html | strip_newlines %}
-{% assign intro = page.tagline %}
-{% if intro == blank and page.header.show_overlay_excerpt != false %}{% assign intro = page.catalog_excerpt %}{% endif %}
+{% assign intro = page.article_intro %}
 <main id="main" class="fr-wrap">
   <article class="page h-entry{% if page.no_indent %} no-indent{% endif %}" lang="{{ locale }}" itemscope itemtype="https://schema.org/CreativeWork">
     {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
@@ -41,7 +40,7 @@
       {% if intro != blank %}<p class="fr-lead">{{ intro | escape_once }}</p>{% endif %}
       <div class="fr-article-byline">
         <span>{{ site.author.name | escape }}</span>
-        {% include page__meta.html locale=locale %}
+        {% include page__meta.html locale=locale document=page %}
         {% if page.series == 'lcer' %}<a class="fr-arrow" href="{{ research.url | relative_url }}">{% if english %}Research centre{% else %}返回研究中心{% endif %}</a>{% endif %}
       </div>
       {% include article-context.html locale=locale toolbar_only=true %}

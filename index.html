@@ -3,9 +3,6 @@ layout: default
 permalink: /
 hidden: true
 title: "FaceReader-企业观察"
-title_i18n:
-  zh: "从「人」出发看企业与世界"
-  en: "Reading Companies and the World Through People"
 description: 从“人”出发解读企业与时代：识人、阅相与管理经典，观察组织气质与决策逻辑。
 sitemap: true
 header:
@@ -13,12 +10,12 @@ header:
 ---
 {% assign project = site.data.series.lcer %}
 {% assign research = site.data.navigation.main | where: 'id', 'research' | first %}
-{% assign about = site.pages | where: 'url', '/about/' | first %}
+{% assign brand = site.brand %}
 <main id="main" class="fr-wrap">
   <header class="fr-home-head">
-    <p class="fr-eyebrow" lang="en">Independent Writing &amp; Research</p>
-    <h1 id="page-title" data-fr-i18n-zh="{{ page.title_i18n.zh | escape }}" data-fr-i18n-en="{{ page.title_i18n.en | escape }}">{{ page.title_i18n.zh }}</h1>
-    <p data-fr-i18n-zh="{{ about.excerpt_i18n.zh | escape }}" data-fr-i18n-en="{{ about.excerpt_i18n.en | escape }}">{{ about.excerpt_i18n.zh }}</p>
+    <p class="fr-eyebrow" lang="en">{{ brand.publication | escape }}</p>
+    <h1 id="page-title" data-fr-i18n-zh="{{ brand.headline.zh | escape }}" data-fr-i18n-en="{{ brand.headline.en | escape }}">{{ brand.headline.zh }}</h1>
+    <p data-fr-i18n-zh="{{ brand.introduction.zh | escape }}" data-fr-i18n-en="{{ brand.introduction.en | escape }}">{{ brand.introduction.zh }}</p>
   </header>
 
   {% include editorial-feature.html project=project url=research.url variant="home" %}
@@ -34,6 +31,7 @@ header:
     <div class="fr-editorial-grid" data-fr-i18n-block="en" lang="en-US" hidden>
       {% assign english_picks = site.data.posts_by_language.en | where_exp: 'entry', 'entry.series != "lcer"' %}
       {% for post in english_picks limit:3 %}{% include editorial-story.html post=post %}{% endfor %}
+      {% if english_picks == empty %}<p>No English essays have been selected here. <a href="{{ '/en/posts/' | relative_url }}">Browse English articles</a>.</p>{% endif %}
     </div>
   </section>
 
@@ -51,13 +49,14 @@ header:
           {% for post in language_posts[1] limit:8 %}
             {% include reading-card.html post=post show_pillar=true compact=true %}
           {% endfor %}
+          {% if language_posts[1] == empty %}<p>{% if lang == 'en' %}No English articles have been published yet.{% else %}暂无中文文章。{% endif %}</p>{% endif %}
         </div>
       {% endfor %}
     </div>
     <aside class="fr-home-about">
       <p class="fr-eyebrow" lang="en">About the Publication</p>
       <h2 data-fr-i18n-zh="关于 FaceReader" data-fr-i18n-en="About FaceReader">关于 FaceReader</h2>
-      <p data-fr-i18n-zh="{{ about.excerpt_i18n.zh | escape }}" data-fr-i18n-en="{{ about.excerpt_i18n.en | escape }}">{{ about.excerpt_i18n.zh }}</p>
+      <p data-fr-i18n-zh="{{ brand.introduction.zh | escape }}" data-fr-i18n-en="{{ brand.introduction.en | escape }}">{{ brand.introduction.zh }}</p>
       <a class="fr-arrow" href="{{ '/about/' | relative_url }}" data-fr-i18n-zh="关于作者" data-fr-i18n-en="About the author">关于作者</a>
     </aside>
   </section>

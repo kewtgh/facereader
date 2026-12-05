@@ -2,6 +2,17 @@
 # English (default)
 # -----------------
 en: &DEFAULT_EN
+  read_later_label            : "Read later"
+  reading_list_label          : "My reading list"
+  reading_preferences        : "Reading settings"
+  reading_size               : "Text size"
+  reading_size_standard      : "Standard"
+  reading_size_comfortable   : "Comfortable"
+  reading_size_large         : "Large"
+  reading_font               : "Typeface"
+  reading_font_serif         : "Serif"
+  reading_font_sans          : "Sans serif"
+  reading_reset              : "Restore defaults"
   skip_links                 : "Skip links"
   skip_primary_nav           : "Skip to primary navigation"
   skip_content               : "Skip to content"
@@ -72,7 +83,6 @@ en: &DEFAULT_EN
   editorial_pillar_label: "Subject"
   series_label: "Series"
   view_full_series: "View full series"
-  about_author_label: "About the author"
   continue_reading_label: "Continue reading"
   start_here_label: "Start here"
   explore_topic_label: "Explore by topic"
@@ -721,6 +731,17 @@ it-IT:
 # Chinese  (zh-CN Chinese - China)
 # --------------------------------
 zh: &DEFAULT_ZH_HANS
+  read_later_label            : "稍后阅读"
+  reading_list_label          : "我的阅读列表"
+  reading_preferences        : "阅读设置"
+  reading_size               : "字号"
+  reading_size_standard      : "标准"
+  reading_size_comfortable   : "舒适"
+  reading_size_large         : "大字"
+  reading_font               : "字体"
+  reading_font_serif         : "宋体"
+  reading_font_sans          : "黑体"
+  reading_reset              : "恢复默认"
   skip_links                 : "跳转链接"
   skip_primary_nav           : "转到主导航栏"
   skip_content               : "转到内容"
@@ -790,7 +811,6 @@ zh: &DEFAULT_ZH_HANS
   editorial_pillar_label: "所属主题"
   series_label: "专题系列"
   view_full_series: "查看完整专题"
-  about_author_label: "关于作者"
   continue_reading_label: "继续阅读"
   start_here_label: "从这里开始"
   explore_topic_label: "按主题阅读"

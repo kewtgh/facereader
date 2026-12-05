@@ -16,7 +16,7 @@ author_profile: false
 show_date: false
 ---
 
-<div data-fr-i18n-block="zh" markdown="1">
+<div id="about-zh" lang="zh-CN" data-fr-i18n-block="zh" markdown="1">
 
 **FaceReader 是我的个人写作站点。**
 
@@ -160,7 +160,7 @@ LEADERS 企业评分把组织管理能力拆成七项：领袖气质、决策力
 
 </div>
 
-<div data-fr-i18n-block="en" hidden>
+<div id="about-en" lang="en" data-fr-i18n-block="en">
   <p><strong>FaceReader is my personal writing site.</strong></p>
 
   <p>I write about companies, management, industries, society, and classics, but the entry point is always the same: <strong>a company is shaped not only by models and data, but by the people who make decisions, and by the organizational structures and institutional settings that amplify them.</strong></p>

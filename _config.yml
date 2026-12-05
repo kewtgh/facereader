@@ -18,26 +18,41 @@ minimal_mistakes_skin    : "sunrise"
 # Site Settings
 locale                   : "zh-CN"
 rtl                      : # true, false (default) # turns direction of the page into right to left for RTL languages
-title                    : "FaceReader-企业观察"
+brand:
+  name: &brand_name FaceReader
+  label:
+    zh: 企业观察
+    en: Enterprise Review
+  publication: "Independent Writing & Research"
+  headline:
+    zh: "从「人」出发看企业与世界"
+    en: "Reading Companies and the World Through People"
+  introduction:
+    zh: "FaceReader 是一份以人物视角拆解企业、产业与社会的长期写作。"
+    en: "FaceReader is a long-form writing project that reads companies, industries, and society through people."
+title                    : &name "FaceReader-企业观察"
 title_i18n:
-  zh: "FaceReader-企业观察"
+  zh: *name
   en: "FaceReader Enterprise Review"
 title_separator          : "|"
-subtitle                 : "解读人性，分析企业，洞悉社会，掌握趋势。" # site tagline that appears below site title in masthead
+subtitle                 : &tagline "解读人性，分析企业，洞悉社会，掌握趋势。"
 subtitle_i18n:
-  zh: "解读人性，分析企业，洞悉社会，掌握趋势。"
+  zh: *tagline
   en: "Reading people, companies, society, and trends."
-name                     : &name "FaceReader-企业观察"
+name                     : *name
 description              : &description "从人物、组织与治理出发，提供企业管理、领导力与长期经营质量分析。"
+description_i18n:
+  zh: *description
+  en: "Analysis of business management, leadership, and long-term operating quality through people, organizations, and governance."
 url                      : "https://facereader.witbacon.com" # the base hostname & protocol for your site e.g. "https://kewtgh.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "kewtgh/facereader" # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
 teaser                   : "/assets/img/bio-photo-500x300.png" # path of fallback teaser image, e.g. "/assets/images/500x300.png"
 logo                     : "/assets/img/logo-facereader.png" # path of logo image to display in the masthead, e.g. "/assets/images/88x88.png"
-masthead_title           : "FaceReader-企业观察" # overrides the website title displayed in the masthead, use " " for no title
+masthead_title           : *name
 masthead_title_i18n:
-  zh: "FaceReader-企业观察"
-  en: "FaceReader"
+  zh: *name
+  en: *brand_name
 breadcrumbs              : false # true, false (default)
 words_per_minute         : 350
 chinese_words_per_minute : 300

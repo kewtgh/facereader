@@ -1,26 +1,26 @@
 @use "../design-tokens" as d;
 @use "sass:color";
 
-$dark-gray: d.$ink !default;
-$background-color: d.$paper !default;
+$dark-gray: d.$dark-ink !default;
+$background-color: d.$canvas !default;
 $text-color: d.$ink !default;
-$accent-color: d.$rust !default;
-$primary-color: d.$green !default;
-$muted-text-color: d.$muted !default;
+$accent-color: d.$brand-accent !default;
+$primary-color: d.$primary !default;
+$muted-text-color: d.srgb8(color.mix(d.$ink, d.$canvas, 68%)) !default;
 $border-color: d.$line !default;
-$code-background-color: d.$surface !default;
-$code-background-color-dark: color.mix(d.$ink, d.$paper, 10%) !default;
-$form-background-color: d.$surface !default;
-$footer-background-color: d.$paper !default;
-$link-color: d.$green !default;
-$link-color-hover: d.$rust !default;
-$link-color-visited: d.$green-secondary !default;
+$code-background-color: d.srgb8(color.mix(#fff, d.$canvas, 18%)) !default;
+$code-background-color-dark: d.srgb8(color.mix(#000, d.$canvas, 10%)) !default;
+$form-background-color: d.srgb8(color.mix(#fff, d.$canvas, 12%)) !default;
+$footer-background-color: d.$footer !default;
+$link-color: d.$link !default;
+$link-color-hover: d.$link-hover !default;
+$link-color-visited: d.$link-visited !default;
 $masthead-link-color: d.$ink !default;
-$masthead-backgroud-color: d.$paper !default;
-$masthead-link-color-hover: d.$rust !default;
-$navicon-link-color-hover: d.$green !default;
-$nav-color: d.$surface !default;
-$nav-background-color: d.$green !default;
+$masthead-backgroud-color: d.$canvas !default;
+$masthead-link-color-hover: d.srgb8(color.mix(d.$brand-accent, d.$ink, 35%)) !default;
+$navicon-link-color-hover: d.srgb8(color.mix(d.$brand-accent, d.$canvas, 40%)) !default;
+$nav-color: #fef7e0 !default;
+$nav-background-color: #1b1d21 !default;
 $notice-background-mix: 75% !default;
 
 /* sunrise syntax highlighting (base16)

@@ -1,9 +1,10 @@
 {% assign context_locale = include.locale | default: page.locale | default: site.locale %}
 <div class="fr-article-toolbar">
-  {% include article-save.html %}
+  {% include article-save.html locale=context_locale %}
   {% unless page.article_language_switcher == false %}
     <div class="fr-article-language">{% include language-switcher.html locale=context_locale %}</div>
   {% endunless %}
+  {% if page.collection == 'posts' %}{% include reading-preferences.html locale=context_locale %}{% endif %}
   <span class="fr-article-toolbar__status" data-fr-save-status role="status" aria-live="polite" hidden></span>
 </div>
 {% unless include.toolbar_only %}{% include article-series-rail.html locale=context_locale %}{% endunless %}
