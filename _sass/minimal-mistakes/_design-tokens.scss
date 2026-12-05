@@ -11,11 +11,43 @@ $rust: #a05c43;
 $serif: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, Georgia, serif;
 $sans: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
 $max-width: 1200px;
-$reading-width: 720px;
+$reading-width: 780px;
+$toc-width: 200px;
+$reading-gap: 40px;
+$reading-line-height: 1.85;
+$navigation-size: 16px;
 $gap: 24px;
 $compact: 1050px;
 $mobile: 760px;
 $radius: 2px;
+
+@mixin typography {
+  --fr-prose-size: 21px;
+  --fr-home-title-size: 54px;
+  --fr-article-title-size: 46px;
+  --fr-channel-title-size: 44px;
+  --fr-h2-size: 30px;
+  --fr-h3-size: 24px;
+  --fr-list-title-size: 24px;
+  --fr-summary-size: 17px;
+  --fr-note-size: 16px;
+  --fr-meta-size: 14px;
+  --fr-toc-size: 15px;
+  --fr-reading-font: #{$serif};
+
+  @media (max-width: $mobile) {
+    --fr-prose-size: 19px;
+    --fr-home-title-size: 35px;
+    --fr-article-title-size: 31px;
+    --fr-channel-title-size: 32px;
+    --fr-h2-size: 26px;
+    --fr-h3-size: 22px;
+    --fr-list-title-size: 21px;
+    --fr-summary-size: 16px;
+    --fr-note-size: 15px;
+    --fr-meta-size: 13px;
+  }
+}
 
 @mixin shell {
   width: min(#{$max-width}, calc(100% - 80px));

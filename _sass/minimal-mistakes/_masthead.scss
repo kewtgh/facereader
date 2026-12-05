@@ -17,7 +17,7 @@
 }
 .fr-brand strong { font: 700 32px/1.08 Georgia, d.$serif; letter-spacing: -1.9px; }
 .fr-brand span { display: block; margin-top: 7px; color: d.$muted; font-size: 10px; letter-spacing: .22em; }
-.fr-primary-nav { grid-area: 1 / 2; display: flex; gap: 27px; align-self: stretch; font-size: 14px; }
+.fr-primary-nav { grid-area: 1 / 2; display: flex; gap: 27px; align-self: stretch; font-size: d.$navigation-size; }
 .fr-primary-nav a {
   display: flex;
   align-items: center;
@@ -63,7 +63,7 @@
 @media (max-width: d.$compact) {
   .masthead__inner-wrap { min-height: 82px; grid-template-columns: minmax(145px, 1fr) auto minmax(max-content, .8fr) auto; }
   .fr-brand strong { font-size: 28px; }
-  .fr-primary-nav { gap: 17px; }
+  .fr-primary-nav { gap: clamp(10px, 1.6vw, 17px); }
   .fr-header-actions { margin-inline-end: 3px; }
 }
 

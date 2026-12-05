@@ -31,7 +31,7 @@ function init() {
     const value = transferNotice && text(transferNotice.key);
     message.textContent = typeof value === "function" ? value(transferNotice.added, transferNotice.skipped) : value || "";
   }
-  const language = () => document.documentElement.getAttribute("data-fr-ui-lang") === "en" ? "en" : "zh";
+  const language = () => (save?.closest(".fr-article-save").lang.slice(0, 2) || document.documentElement.dataset.frUiLang) === "en" ? "en" : "zh";
   const text = key => copy[language()][key];
   function savedState() {
     try { return { urls: readSaved(localStorage.getItem(readingListKey)), available: true }; }
@@ -51,7 +51,6 @@ function init() {
     save.setAttribute("aria-pressed", String(active));
     save.setAttribute("aria-label", text(active ? "removeLabel" : "addLabel"));
     save.title = text(active ? "removeLabel" : "addLabel");
-    save.closest(".fr-article-save").lang = language() === "en" ? "en" : "zh-CN";
     const announcement = document.querySelector("[data-fr-save-status]");
     const key = !state.available ? "storage" : notice;
     announcement.textContent = text(key) || "";

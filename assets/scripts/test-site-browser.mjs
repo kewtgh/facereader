@@ -125,8 +125,13 @@ try {
       for (let number = 1; number <= totalPages; number++) {
         await goto(number === 1 ? '/posts/' : `/posts/page/${number}/`);
         const cards = page.locator('.fr-posts-card:visible');
+        await page.locator(`.fr-posts-list > [data-fr-i18n-block="${language}"] .fr-posts-card`).first().waitFor({ state: "visible" });
         const items = await cards.evaluateAll(cards => cards.map(card => ({ language: card.lang, url: card.querySelector('h3 a').getAttribute('href') })));
-        assert.ok(items.length > 0 && items.length <= 10);
+        assert.ok(items.length > 0 && items.length <= 10, JSON.stringify({
+          requestedLanguage: language, number, width, page: page.url(), count: items.length,
+          activeLanguage: await page.locator("html").getAttribute("data-fr-ui-lang"),
+          pending: await page.locator("html").getAttribute("data-fr-language-pending"), errors
+        }));
         if (number < totalPages) assert.equal(items.length, 10);
         for (const item of items) {
           assert.ok(item.language.startsWith(language));

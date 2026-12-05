@@ -11,8 +11,8 @@
 <header class="masthead">
   <div class="fr-wrap masthead__inner-wrap">
     <a class="fr-brand" href="{{ '/' | relative_url }}">
-      <strong>FaceReader</strong>
-      <span data-fr-i18n-zh="企业观察" data-fr-i18n-en="Enterprise Review">{% if lang == 'en' %}Enterprise Review{% else %}企业观察{% endif %}</span>
+      <strong>{{ site.brand.name | escape }}</strong>
+      <span data-fr-i18n-zh="{{ site.brand.label.zh | escape }}" data-fr-i18n-en="{{ site.brand.label.en | escape }}">{{ site.brand.label[lang] | default: site.brand.label.zh }}</span>
     </a>
     <div class="fr-header-actions">
       {% if site.search %}

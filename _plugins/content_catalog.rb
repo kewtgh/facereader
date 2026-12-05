@@ -48,6 +48,17 @@ module FaceReader
       [(chinese.to_f / chinese_rate + words.to_f / word_rate).ceil, 1].max
     end
 
+    def article_intro(data, title, body, plain)
+      intro = plain.call(data["tagline"])
+      intro = plain.call(data["subtitle"]) if intro.empty?
+      if intro.empty? && data["excerpt"].is_a?(String) && data.dig("header", "show_overlay_excerpt") != false
+        intro = plain.call(data["excerpt"])[0, 240]
+      end
+      return "" if intro.empty? || intro == title || body[0, 600 + intro.length].include?(intro)
+
+      intro
+    end
+
     def pillars(post, definitions)
       if post.data['pillar']
         return definitions.select { |pillar| pillar['id'] == post.data['pillar'] }.map { |pillar| pillar['id'] }
@@ -87,17 +98,24 @@ module FaceReader
       posts.each_with_index do |post, position|
         language = ContentPolicy.language(post.data["locale"], site.config["locale"])
         by_language[language]&.push(post)
-        post.data["reading_minutes"] = ContentPolicy.reading_minutes(plain.call(post.content), site.config, post.data)
+        body = plain.call(post.content)
+        title = plain.call(post.data["title"])
+        post.data["reading_minutes"] = ContentPolicy.reading_minutes(body, site.config, post.data)
         post.data["article_language"] = language
         post.data["catalog_excerpt"] = plain.call(post.data["excerpt"])[0, 240]
         post.data["catalog_position"] = position
-        post.data["catalog_title"] = plain.call(post.data["title"])
+        post.data["catalog_title"] = title
+        post.data["article_intro"] = ContentPolicy.article_intro(post.data, title, body, plain)
         post.data["editorial_pillars"] = ContentPolicy.pillars(post, Array(site.data["editorial_pillars"]))
         post.data["editorial_pillar"] = post.data["editorial_pillars"].first
       end
       site.data["posts_by_language"] = by_language
       site.data["visible_posts"] = posts
       site.data["category_catalog"] = ContentPolicy.categories(posts)
+      site.data["editorial_pillar_posts"] = Array(site.data["editorial_pillars"]).to_h do |pillar|
+        id = pillar["id"]
+        [id, by_language.transform_values { |entries| entries.select { |post| post.data["editorial_pillars"].include?(id) } }]
+      end
       site.data["public_tags"] = posts.each_with_object({}) do |post, tags|
         Array(post.data["tags"]).uniq.each { |tag| (tags[tag] ||= []) << post }
       end

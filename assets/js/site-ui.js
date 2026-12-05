@@ -89,33 +89,7 @@
       copy.querySelectorAll(".header-link").forEach(function (anchor) { anchor.remove(); });
       return copy.textContent.trim();
     }
-    var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc__menu a[href^='#']"));
-    var visibleBlock = document.querySelector("[data-fr-i18n-block]:not([hidden])");
-
-    if (visibleBlock && tocLinks.length) {
-      var visibleHeadings = Array.prototype.slice.call(visibleBlock.querySelectorAll("h2[id], h3[id], h4[id]"));
-      if (visibleHeadings.length > 0) {
-        document.querySelectorAll(".toc__menu").forEach(function (menu) {
-          Array.from(menu.querySelectorAll('a[href^="#"]')).forEach(function (link, index) {
-            var item = link.closest("li");
-            if (index >= visibleHeadings.length) {
-              if (item) item.hidden = true;
-              link.hidden = true;
-              return;
-            }
-
-            var heading = visibleHeadings[index];
-            if (item) item.hidden = false;
-            link.hidden = false;
-            link.setAttribute("href", "#" + heading.id);
-            link.textContent = headingLabel(heading);
-          });
-        });
-        return;
-      }
-    }
-
-    tocLinks.forEach(function (link) {
+    document.querySelectorAll(".toc__menu a[href^='#']").forEach(function (link) {
       var href = link.getAttribute("href");
       if (!href || href.length < 2) return;
 
@@ -127,7 +101,11 @@
       }
 
       var target = document.getElementById(id);
-      if (target) link.textContent = headingLabel(target);
+      if (!target) return;
+      if (link.closest(".fr-about-toc")) {
+        link.closest("li").hidden = Boolean(target.closest("[data-fr-i18n-block][hidden]"));
+      }
+      link.textContent = headingLabel(target);
     });
   }
 
@@ -154,6 +132,7 @@
 
     document.querySelectorAll("[data-fr-i18n-block]").forEach(function (element) {
       element.hidden = element.getAttribute("data-fr-i18n-block") !== language;
+      element.inert = element.hidden;
       element.setAttribute("lang", element.getAttribute("data-fr-i18n-block") === "en" ? "en" : "zh-CN");
     });
 
@@ -172,6 +151,8 @@
   function initialLanguage() {
     var stored = readStoredLanguage();
     if (stored && supported[stored]) return stored;
+    var authoredLanguage = document.documentElement.dataset.frPageLanguage;
+    if (supported[authoredLanguage]) return authoredLanguage;
 
     // Use IANA regions, not UTC offsets shared by unrelated language regions.
     var chineseTimeZones = [
@@ -188,12 +169,19 @@
     }
     var browserLanguage = String(navigator.language || "").slice(0, 2).toLowerCase();
     if (supported[browserLanguage]) return browserLanguage;
-    var switcher = document.querySelector("[data-fr-ui-lang-switcher]");
-    return normalizeLanguage(switcher ? switcher.getAttribute("data-fr-default-ui-lang") : document.documentElement.lang);
+    return normalizeLanguage(document.documentElement.lang);
   }
 
+  var html = document.documentElement;
+  var language = initialLanguage();
+  html.dataset.frUiLang = language;
+  if (language !== normalizeLanguage(html.lang)) html.dataset.frLanguagePending = "";
   document.addEventListener("DOMContentLoaded", function () {
-    applyLanguage(initialLanguage(), true);
+    try { applyLanguage(language, true); }
+    finally {
+      html.dataset.frUiReady = "";
+      delete html.dataset.frLanguagePending;
+    }
 
     var resetArchive = document.querySelector("[data-fr-archive-reset-path]:not([hidden])");
     if (resetArchive) window.location.replace(resetArchive.getAttribute("data-fr-archive-reset-path") + location.search + location.hash);
@@ -225,14 +213,13 @@
     return currentLanguage() === "en" ? "Back to rating search" : "返回评级搜索";
   }
 
-  var link = document.createElement("a");
-  link.className = "leaders-floating-back";
-  link.href = "/leaders-scorecard/#leaders-search";
-  link.textContent = label();
-  document.body.appendChild(link);
-
-  document.addEventListener("facereader:ui-language", function () {
+  document.addEventListener("DOMContentLoaded", function () {
+    var link = document.createElement("a");
+    link.className = "leaders-floating-back";
+    link.href = "/leaders-scorecard/#leaders-search";
     link.textContent = label();
+    document.body.appendChild(link);
+    document.addEventListener("facereader:ui-language", function () { link.textContent = label(); });
   });
 })();
 

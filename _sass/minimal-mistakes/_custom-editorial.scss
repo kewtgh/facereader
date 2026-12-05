@@ -237,25 +237,17 @@
   .fr-article-toc { width: min(18rem, calc(50vw - 432px)); }
 }
 
-.fr-series-next,
-.fr-article-author {
+.fr-series-next {
   margin-top: 1.8rem;
   padding-top: 1rem;
   border-top: 1px solid $border-color;
-}
-.fr-series-next { display: flex; flex-wrap: wrap; gap: 0.7rem 1.5rem; }
-.fr-series-next p { width: 100%; margin: 0; color: $fr-panel-muted; font-size: 0.76rem; }
-.fr-article-author {
   display: flex;
-  justify-content: space-between;
-  color: $fr-panel-muted;
-  font-family: $sans-serif;
-  font-size: 0.78rem;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.5rem;
 }
-.fr-series-next a,
-.fr-article-author a { color: $fr-action-color; text-decoration: none; }
-.fr-series-next a:hover,
-.fr-article-author a:hover { text-decoration: underline; }
+.fr-series-next p { width: 100%; margin: 0; color: $fr-panel-muted; font-size: 0.76rem; }
+.fr-series-next a { color: $fr-action-color; text-decoration: none; }
+.fr-series-next a:hover { text-decoration: underline; }
 
 .fr-editorial-head__kicker,
 .fr-pillar__number {

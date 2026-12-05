@@ -2,9 +2,10 @@
 layout: default
 ---
 <main id="main" class="fr-wrap">
-  {% include editorial-page-head.html kicker="About" zh="关于 FaceReader" en="About FaceReader" lead_zh=page.excerpt_i18n.zh lead_en=page.excerpt_i18n.en %}
+  {% include editorial-page-head.html kicker="About" zh="关于 FaceReader" en="About FaceReader" lead_zh=site.brand.introduction.zh lead_en=site.brand.introduction.en %}
   <article class="fr-about-body">
     <h2 data-fr-i18n-zh="作者 Face Reader" data-fr-i18n-en="Face Reader, author">作者 Face Reader</h2>
+    <noscript><p><a href="#about-zh">中文自述</a> · <a href="#about-en" lang="en">English introduction</a></p></noscript>
     <details class="fr-about-toc">
       <summary data-fr-i18n-key="toc_label">文章目录</summary>
       {% include toc.html html=content sanitize=true h_min=2 h_max=3 class="toc__menu" skip_no_ids=true %}
