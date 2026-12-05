@@ -1,40 +1,26 @@
+@use "../design-tokens" as d;
 @use "sass:color";
-/* ==========================================================================
-   FaceReader Sunrise skin - 优化版
-   保持暖色调，但整体更克制、专业，适合企业 & 思考类内容
-   ========================================================================== */
 
-/* 基础色彩 */
-$dark-gray: #1e2329 !default;               // 更稳一点的深灰
-$background-color: #f6f3ec !default;        // 淡米色背景，比浅绿更“纸感”
-$text-color: #262626 !default;              // 主文字：略偏暖的深灰
-$accent-color: #b86b1b !default;            // 强调色：偏橙的棕色，比 #8B4513 更亮一点
-$primary-color: #243447 !default;           // 主色：深蓝灰，显得更理性一些
-
-/* 文本与边界 */
-$muted-text-color: color.mix($text-color, $background-color, 68%) !default;
-$border-color: color.mix(#000, $background-color, 18%) !default;
-$code-background-color: color.mix(#fff, $background-color, 18%) !default;
-$code-background-color-dark: color.mix(#000, $background-color, 10%) !default;
-$form-background-color: color.mix(#fff, $background-color, 12%) !default;
-$footer-background-color: #f0e0a3 !default; // 脚注带一点点“日出”的金色调
-
-/* 链接颜色（以 accent + primary 调和出来） */
-$link-color: color.mix($accent-color, $primary-color, 25%) !default;
-$link-color-hover: color.mix($accent-color, $link-color, 40%) !default;
-$link-color-visited: color.mix($accent-color, $link-color, 55%) !default;
-
-/* 顶部导航（masthead） */
-$masthead-link-color: $text-color !default;
-$masthead-backgroud-color: #faf4dd !default;   // 比原来的灰白更有点“晨光”感觉
-$masthead-link-color-hover: color.mix($accent-color, $text-color, 35%) !default;
-$navicon-link-color-hover: color.mix($accent-color, $background-color, 40%) !default;
-
-/* 主导航条（站点导航条背景/文字） */
-$nav-color: #fef7e0 !default;                 // 菜单文字：浅米黄，不再是偏绿
-$nav-background-color: #1b1d21 !default;      // 导航背景：深灰蓝替代纯黑，看起来没那么“硬”
-
-/* notices */
+$dark-gray: d.$ink !default;
+$background-color: d.$paper !default;
+$text-color: d.$ink !default;
+$accent-color: d.$rust !default;
+$primary-color: d.$green !default;
+$muted-text-color: d.$muted !default;
+$border-color: d.$line !default;
+$code-background-color: d.$surface !default;
+$code-background-color-dark: color.mix(d.$ink, d.$paper, 10%) !default;
+$form-background-color: d.$surface !default;
+$footer-background-color: d.$paper !default;
+$link-color: d.$green !default;
+$link-color-hover: d.$rust !default;
+$link-color-visited: d.$green-secondary !default;
+$masthead-link-color: d.$ink !default;
+$masthead-backgroud-color: d.$paper !default;
+$masthead-link-color-hover: d.$rust !default;
+$navicon-link-color-hover: d.$green !default;
+$nav-color: d.$surface !default;
+$nav-background-color: d.$green !default;
 $notice-background-mix: 75% !default;
 
 /* sunrise syntax highlighting (base16)

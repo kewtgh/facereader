@@ -1,0 +1,33 @@
+// FaceReader V1. Derived from docs/design/facereader-v1/assets/style.css.
+$paper: #f8f7f2;
+$surface: #fdfcf8;
+$ink: #232722;
+$muted: #666c64;
+$green: #27483e;
+$green-secondary: #436456;
+$soft: #eaede4;
+$line: #d9dcd2;
+$rust: #a05c43;
+$serif: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, Georgia, serif;
+$sans: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+$max-width: 1200px;
+$reading-width: 720px;
+$gap: 24px;
+$compact: 1050px;
+$mobile: 760px;
+$radius: 2px;
+
+@mixin shell {
+  width: min(#{$max-width}, calc(100% - 80px));
+  margin-inline: auto;
+
+  @media (max-width: $compact) { width: calc(100% - 48px); }
+  @media (max-width: $mobile) { width: calc(100% - 36px); }
+}
+
+@mixin eyebrow {
+  color: $green;
+  font: 700 11px/1.6 $sans;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}

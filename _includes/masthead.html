@@ -1,58 +1,37 @@
 {% assign locale = include.locale | default: site.locale %}
 {% assign lang = locale | slice: 0, 2 %}
-{% assign site_title = site.title_i18n[lang] | default: site.title %}
-{% assign site_title_zh = site.title_i18n.zh | default: site.title %}
-{% assign site_title_en = site.title_i18n.en | default: site.title %}
-{% assign masthead_title = site.masthead_title_i18n[lang] | default: site.masthead_title | default: site_title %}
-{% assign masthead_title_zh = site.masthead_title_i18n.zh | default: site.masthead_title | default: site_title_zh %}
-{% assign masthead_title_en = site.masthead_title_i18n.en | default: site.masthead_title | default: site_title_en %}
-{% assign site_subtitle = site.subtitle_i18n[lang] | default: site.subtitle %}
-{% assign site_subtitle_zh = site.subtitle_i18n.zh | default: site.subtitle %}
-{% assign site_subtitle_en = site.subtitle_i18n.en | default: site.subtitle %}
-{% capture logo_path %}{{ site.logo }}{% endcapture %}
-
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
-        {% unless logo_path == empty %}
-          <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ masthead_title }}" data-fr-i18n-alt-zh="{{ masthead_title_zh | escape_once }}" data-fr-i18n-alt-en="{{ masthead_title_en | escape_once }}"></a>
-        {% endunless %}
-        <a class="site-title" href="{{ '/' | relative_url }}" aria-label="{{ masthead_title | escape_once | strip }}" data-fr-i18n-aria-label-zh="{{ masthead_title_zh | escape_once | strip }}" data-fr-i18n-aria-label-en="{{ masthead_title_en | escape_once | strip }}">
-          <span class="site-title__text" data-fr-i18n-zh="{{ masthead_title_zh | escape_once | strip }}" data-fr-i18n-en="{{ masthead_title_en | escape_once | strip }}">{{ masthead_title | escape_once | strip }}</span>
-          <span class="site-title__compact" aria-hidden="true">FaceReader</span>
-          {% if site_subtitle %}<span class="site-subtitle" data-fr-i18n-zh="{{ site_subtitle_zh | escape_once | strip }}" data-fr-i18n-en="{{ site_subtitle_en | escape_once | strip }}">{{ site_subtitle | escape_once | strip }}</span>{% endif %}
-        </a>
-        <ul class="visible-links">
-          {%- for link in site.data.navigation.main -%}
-            {% assign title_key = "title_" | append: lang %}
-            {% assign link_title = link[title_key] | default: link.title %}
-            {% assign link_title_zh = link.title_zh | default: link.title %}
-            {% assign link_title_en = link.title_en | default: link.title %}
-            <li class="masthead__menu-item">
-              <a
-                href="{{ link.url | relative_url }}"
-                {% if link.description %} title="{{ link.description }}"{% endif %}
-                {% if link.target %} target="{{ link.target }}"{% endif %}
-                data-fr-i18n-zh="{{ link_title_zh | escape_once }}"
-                data-fr-i18n-en="{{ link_title_en | escape_once }}"
-              >{{ link_title }}</a>
-            </li>
-          {%- endfor -%}
-        </ul>
-        {% include masthead-language-switcher.html locale=locale %}
-        {% if site.search == true %}
-        <button class="search__toggle" type="button" aria-expanded="false" aria-controls="site-search">
-          <span class="visually-hidden" data-fr-i18n-zh="{{ site.data.ui-text['zh-CN'].search_label | default: '切换搜索' | escape_once }}" data-fr-i18n-en="{{ site.data.ui-text.en.search_label | default: 'Toggle search' | escape_once }}">{{ site.data.ui-text[locale].search_label | default: "Toggle search" }}</span>
-          <i class="fas fa-search" aria-hidden="true"></i>
+{% assign section = page.nav_section %}
+{% if page.collection == 'posts' %}
+  {% assign section = 'posts' %}
+  {% if page.series == 'lcer' %}{% assign section = 'research' %}{% endif %}
+{% endif %}
+{% if page.url contains '/posts/' %}{% assign section = 'posts' %}{% endif %}
+{% if page.url contains '/series/' %}{% assign section = 'series' %}{% endif %}
+{% if page.url == '/series/lcer/' %}{% assign section = 'research' %}{% endif %}
+<header class="masthead">
+  <div class="fr-wrap masthead__inner-wrap">
+    <a class="fr-brand" href="{{ '/' | relative_url }}">
+      <strong>FaceReader</strong>
+      <span data-fr-i18n-zh="企业观察" data-fr-i18n-en="Enterprise Review">{% if lang == 'en' %}Enterprise Review{% else %}企业观察{% endif %}</span>
+    </a>
+    <div class="fr-header-actions">
+      {% if site.search %}
+        <button type="button" class="fr-icon-button search__toggle" aria-expanded="false" aria-controls="site-search" aria-haspopup="dialog" data-fr-i18n-aria-label-key="search_label" aria-label="{{ site.data.ui-text[locale].search_label | default: 'Search' }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+          <span data-fr-i18n-zh="搜索" data-fr-i18n-en="Search">{% if lang == 'en' %}Search{% else %}搜索{% endif %}</span>
         </button>
-        {% endif %}
-        <button class="greedy-nav__toggle hidden" type="button" aria-expanded="false" aria-controls="site-nav-hidden-links">
-          <span class="visually-hidden" data-fr-i18n-zh="{{ site.data.ui-text['zh-CN'].menu_label | default: '切换菜单' | escape_once }}" data-fr-i18n-en="{{ site.data.ui-text.en.menu_label | default: 'Toggle menu' | escape_once }}">{{ site.data.ui-text[locale].menu_label | default: "Toggle menu" }}</span>
-          <span class="navicon" aria-hidden="true"></span>
-        </button>
-        <ul id="site-nav-hidden-links" class="hidden-links hidden" aria-hidden="true"></ul>
-      </nav>
+      {% endif %}
+      <button type="button" class="fr-icon-button fr-menu-toggle" aria-expanded="false" aria-controls="site-nav masthead-languages" data-fr-i18n-aria-label-key="menu_label" aria-label="{{ site.data.ui-text[locale].menu_label | default: 'Menu' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
     </div>
+    <nav id="site-nav" class="fr-primary-nav" aria-label="主导航" data-fr-i18n-aria-label-zh="主导航" data-fr-i18n-aria-label-en="Primary navigation">
+      {% for link in site.data.navigation.main %}
+        {% assign title_key = 'title_' | append: lang %}
+        <a href="{{ link.url | relative_url }}" {% if page.url == link.url %}aria-current="page"{% elsif section == link.id %}aria-current="location"{% endif %}
+           data-fr-i18n-zh="{{ link.title_zh | escape }}" data-fr-i18n-en="{{ link.title_en | escape }}">{{ link[title_key] }}</a>
+      {% endfor %}
+    </nav>
+    {% include masthead-language-switcher.html locale=locale %}
   </div>
-</div>
+</header>

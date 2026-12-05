@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<main id="main" class="fr-wrap">
+  {% include editorial-page-head.html kicker="About" zh="关于 FaceReader" en="About FaceReader" lead_zh=page.excerpt_i18n.zh lead_en=page.excerpt_i18n.en %}
+  <article class="fr-about-body">
+    <h2 data-fr-i18n-zh="作者 Face Reader" data-fr-i18n-en="Face Reader, author">作者 Face Reader</h2>
+    <details class="fr-about-toc">
+      <summary data-fr-i18n-key="toc_label">文章目录</summary>
+      {% include toc.html html=content sanitize=true h_min=2 h_max=3 class="toc__menu" skip_no_ids=true %}
+    </details>
+    <div class="page__content">
+      {{ content }}
+    </div>
+    <section id="method">
+      <h2 data-fr-i18n-zh="研究方法" data-fr-i18n-en="Research methods">研究方法</h2>
+      <ul>
+        <li data-fr-i18n-block="zh"><a href="#我怎么写">我怎么写</a></li>
+        <li data-fr-i18n-block="en" hidden><a href="#how-i-write">How I write</a></li>
+        {% assign research = site.data.navigation.main | where: 'id', 'research' | first %}
+        <li><a href="{{ research.url | relative_url }}" data-fr-i18n-zh="生命周期综合汲取率专题" data-fr-i18n-en="Lifecycle Comprehensive Extraction Rate">生命周期综合汲取率专题</a></li>
+      </ul>
+    </section>
+  </article>
+</main>

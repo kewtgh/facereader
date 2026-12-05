@@ -1,7 +1,8 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import zlib from 'node:zlib';
 
-const cssPath = '_site/assets/css/main.css';
+const cssPath = path.join(process.env.FR_SITE_ROOT || '_site', 'assets/css/main.css');
 const maxGzipBytes = 36 * 1024;
 const css = fs.readFileSync(cssPath);
 const gzipBytes = zlib.gzipSync(css).length;

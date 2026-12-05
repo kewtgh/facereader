@@ -1,8 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const root = process.cwd();
-const siteDir = path.join(root, "_site");
+const siteDir = path.resolve(process.env.FR_SITE_ROOT || "_site");
 const siteHost = "facereader.witbacon.com";
 
 const ignoredPrefixes = [

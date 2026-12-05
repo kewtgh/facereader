@@ -1,0 +1,97 @@
+{% assign locale = include.locale %}
+{% assign language = locale | slice: 0, 2 %}
+{% assign english = false %}
+{% if language == 'en' %}{% assign english = true %}{% endif %}
+{% assign t = site.data.ui-text[locale] | default: site.data.ui-text[site.locale] %}
+{% assign pillar = site.data.editorial_pillars | where: 'id', page.editorial_pillar | first %}
+{% assign series = site.data.series[page.series] %}
+{% assign research = site.data.navigation.main | where: 'id', 'research' | first %}
+{% assign cover = page.header.overlay_image | default: page.header.image %}
+{% assign cover_alt = page.header.image_description | markdownify | strip_html | strip_newlines %}
+{% assign intro = page.tagline %}
+{% if intro == blank and page.header.show_overlay_excerpt != false %}{% assign intro = page.catalog_excerpt %}{% endif %}
+<main id="main" class="fr-wrap">
+  <article class="page h-entry{% if page.no_indent %} no-indent{% endif %}" lang="{{ locale }}" itemscope itemtype="https://schema.org/CreativeWork">
+    {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">{% endif %}
+    {% if page.last_modified_at %}<meta itemprop="dateModified" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
+
+    <header class="fr-article-header">
+      <nav class="fr-crumb" aria-label="{% if english %}Breadcrumb{% else %}面包屑{% endif %}">
+        <a href="{{ '/' | relative_url }}">{% if english %}Home{% else %}首页{% endif %}</a>
+        <span aria-hidden="true">/</span>
+        {% if page.series == 'lcer' %}
+          <a href="{{ research.url | relative_url }}">{% if english %}Research{% else %}研究{% endif %}</a>
+          <span aria-hidden="true">/</span>
+          <a href="{{ series.url | relative_url }}">LCER</a>
+        {% else %}
+          <a href="{{ '/posts/' | relative_url }}">{% if english %}Articles{% else %}文章{% endif %}</a>
+          {% if pillar %}
+            <span aria-hidden="true">/</span>
+            <a href="{{ '/categories/' | relative_url }}#{{ pillar.id }}">{{ pillar[language] }}</a>
+          {% endif %}
+        {% endif %}
+      </nav>
+      {% if page.series == 'lcer' %}
+        <p class="fr-eyebrow">{% if english %}LCER · Research essay{% else %}LCER · 研究文章{% endif %}</p>
+      {% elsif series %}
+        <p class="fr-eyebrow"><a href="{{ series.url | relative_url }}">{{ series[language] }}</a></p>
+      {% endif %}
+      <h1 id="page-title" class="page__title p-name" itemprop="headline">{{ page.title | markdownify | strip_html | strip_newlines }}</h1>
+      {% if intro != blank %}<p class="fr-lead">{{ intro | escape_once }}</p>{% endif %}
+      <div class="fr-article-byline">
+        <span>{{ site.author.name | escape }}</span>
+        {% include page__meta.html locale=locale %}
+        {% if page.series == 'lcer' %}<a class="fr-arrow" href="{{ research.url | relative_url }}">{% if english %}Research centre{% else %}返回研究中心{% endif %}</a>{% endif %}
+      </div>
+      {% include article-context.html locale=locale toolbar_only=true %}
+    </header>
+
+    {% if cover %}
+      <figure class="fr-article-cover{% if page.series == 'lcer' %} fr-article-cover--lcer{% endif %}">
+        {% include editorial-cover.html image=cover alt=cover_alt loading="eager" %}
+        {% if page.header.caption %}<figcaption>{{ page.header.caption | markdownify | remove: "<p>" | remove: "</p>" }}</figcaption>{% endif %}
+      </figure>
+    {% elsif page.header.video.id and page.header.video.provider %}
+      {% include page__hero_video.html locale=locale %}
+    {% endif %}
+
+    <div class="fr-essay-grid">
+      {% if page.toc %}
+        <aside class="fr-article-toc" aria-label="{{ t.toc_label }}">
+          {% include article-toc.html locale=locale %}
+        </aside>
+      {% endif %}
+      <div class="page__inner-wrap">
+        {% if page.toc %}
+          <details class="fr-article-toc-mobile">
+            <summary>{{ t.toc_label }}</summary>
+            {% include toc.html locale=locale sanitize=true html=content h_min=2 h_max=4 class="toc__menu" skip_no_ids=true %}
+          </details>
+        {% endif %}
+        {% if page.lcer_comparison %}{% include lcer-reader-notes.html variant="abstract" lang=language %}{% endif %}
+        <section class="page__content e-content" itemprop="text" lang="{{ locale }}">
+          {{ content }}
+          {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ t.ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+        </section>
+
+        <footer class="page__meta">
+          {% include page__taxonomy.html locale=locale %}
+          {% include page__date.html locale=locale %}
+          <a href="#page-title" class="back-to-top">{{ t.back_to_top | default: 'Back to Top' }} ↑</a>
+        </footer>
+        {% if page.share %}{% include social-share.html locale=locale %}{% endif %}
+        {% include article-series-rail.html locale=locale %}
+        {% include article-bottom.html locale=locale %}
+
+        {% if site.comments.provider and page.comments %}
+          {% if jekyll.environment == 'production' %}
+            {% include comments.html locale=locale %}
+          {% endif %}
+        {% endif %}
+      </div>
+      {% if page.lcer_comparison %}{% include lcer-reader-notes.html variant="rail" lang=language %}{% endif %}
+    </div>
+  </article>
+  {% if page.related %}{% include page__related.html locale=locale %}{% endif %}
+</main>

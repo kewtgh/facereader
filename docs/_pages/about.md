@@ -11,11 +11,7 @@ excerpt_i18n:
 header:
   overlay_image: /assets/img/page-header-image-vision10.jpg
   overlay_filter: "rgba(51, 117, 255, 0.5)"
-layout: single
-classes:
-  - about-page
-toc: true
-toc_sticky: true
+layout: about
 author_profile: false
 show_date: false
 ---

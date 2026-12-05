@@ -1,0 +1,22 @@
+{% assign project = include.project %}
+{% assign cover_post = site.data.series_index.lcer.zh | first %}
+{% assign feature_image = cover_post.header.overlay_image | default: cover_post.header.image | default: cover_post.header.teaser %}
+<section class="fr-feature fr-feature--{{ include.variant }}{% unless feature_image %} fr-feature--text{% endunless %}">
+  <div class="fr-feature__copy">
+    <p class="fr-eyebrow" data-fr-i18n-zh="重点研究 / Featured Research" data-fr-i18n-en="Featured Research">重点研究 / Featured Research</p>
+    <h2 data-fr-i18n-zh="{{ project.zh | escape }} · LCER" data-fr-i18n-en="{{ project.en | escape }}">{{ project.zh }} · LCER</h2>
+    <p class="fr-lead" data-fr-i18n-zh="{{ project.description_zh | escape }}" data-fr-i18n-en="{{ project.description_en | escape }}">{{ project.description_zh }}</p>
+    {% if include.variant == 'home' %}
+      {% assign chinese_cases = site.data.series_index.lcer.zh.size %}
+      {% assign english_cases = site.data.series_index.lcer.en.size %}
+      <p class="fr-meta" data-fr-i18n-zh="{{ chinese_cases }} 篇已发表案例 · LCER 研究专题" data-fr-i18n-en="{{ english_cases }} published cases · LCER research">{{ chinese_cases }} 篇已发表案例 · LCER 研究专题</p>
+    {% endif %}
+    <a class="fr-button" href="{{ include.url | relative_url }}" data-fr-i18n-zh="探索 LCER 研究 →" data-fr-i18n-en="Explore LCER research →">探索 LCER 研究 →</a>
+  </div>
+  {% if feature_image %}
+    <figure class="fr-feature__art">
+      {% include editorial-cover.html image=feature_image loading="eager" %}
+      {% if include.variant == 'home' %}<figcaption data-fr-i18n-zh="LCER 系列封面" data-fr-i18n-en="LCER series cover">LCER 系列封面</figcaption>{% endif %}
+    </figure>
+  {% endif %}
+</section>

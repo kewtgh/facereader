@@ -221,6 +221,7 @@ exclude:
   - gulpfile.js
   - LICENSE
   - log
+  - debug.log
   - facereader-jekyll-theme.gemspec
   - node_modules
   - package.json
@@ -231,6 +232,7 @@ exclude:
   - research
   - tmp
   - docs/audits
+  - docs/design
   - _config.yml.b
   - docs/_drafts
   - docs/_pages/archive-layout-with-content.md

@@ -1,0 +1,8 @@
+<div class="fr-topic-grid">
+  {% for pillar in site.data.editorial_pillars %}
+    <a href="{{ '/categories/' | relative_url }}#{{ pillar.id }}">
+      <h3 data-fr-i18n-zh="{{ pillar.zh | escape }}" data-fr-i18n-en="{{ pillar.en | escape }}">{{ pillar.zh }}</h3>
+      <p data-fr-i18n-zh="{{ pillar.description_zh | escape }}" data-fr-i18n-en="{{ pillar.description_en | escape }}">{{ pillar.description_zh }}</p>
+    </a>
+  {% endfor %}
+</div>

@@ -1,35 +1,29 @@
 {% assign card_post = include.post %}
-{% assign card_image = card_post.header.teaser | default: card_post.header.overlay_image | default: site.teaser %}
+{% assign card_image = card_post.header.teaser | default: card_post.header.overlay_image | default: card_post.header.image %}
 {% assign card_locale = card_post.locale | default: site.locale %}
-{% assign card_language = card_locale | slice: 0, 2 %}
-{% assign card_pillar = include.pillar %}
 {% if include.show_pillar %}
-  {% assign card_pillar = nil %}
-  {% if card_post.pillar %}
-    {% for candidate in site.data.editorial_pillars %}{% if candidate.id == card_post.pillar %}{% assign card_pillar = candidate %}{% break %}{% endif %}{% endfor %}
-  {% else %}
-    {% for post_category in card_post.categories %}
-      {% for candidate in site.data.editorial_pillars %}{% if candidate.categories contains post_category %}{% assign card_pillar = candidate %}{% break %}{% endif %}{% endfor %}
-      {% if card_pillar %}{% break %}{% endif %}
-    {% endfor %}
-  {% endif %}
+  {% assign card_pillar = site.data.editorial_pillars | where: 'id', card_post.editorial_pillar | first %}
+{% else %}
+  {% assign card_pillar = include.pillar %}
 {% endif %}
-<article class="fr-posts-card{% if card_image %} fr-posts-card--image{% endif %}" lang="{{ card_locale }}">
+{% assign card_language = card_locale | slice: 0, 2 %}
+<article class="fr-posts-card archive__item{% if card_image %} fr-posts-card--image{% endif %}{% if include.compact %} fr-posts-card--compact{% endif %}" lang="{{ card_locale }}">
   {% if card_image %}
     <a class="fr-posts-card__image" href="{{ card_post.url | relative_url }}" tabindex="-1" aria-hidden="true">
-      <img src="{{ card_image | relative_url }}" alt="" loading="lazy" decoding="async">
+      {% include editorial-cover.html image=card_image %}
     </a>
   {% endif %}
   <div class="fr-posts-card__body">
-    <div class="fr-posts-card__meta">
-      <time datetime="{{ card_post.date | date_to_xmlschema }}">{{ card_post.date | date: '%Y-%m-%d' }}</time>
-      {% if card_post.read_time %}
-        {% assign card_minutes = card_post.reading_minutes | default: 1 %}
-        <span aria-hidden="true">·</span><span>{{ card_minutes }} {{ site.data.ui-text[card_locale].minute_read | default: '分钟阅读' }}</span>
-      {% endif %}
-      {% if card_pillar %}<span aria-hidden="true">·</span><a href="{{ '/categories/' | relative_url }}#{{ card_pillar.id }}">{{ card_pillar[card_language] }}</a>{% endif %}
-    </div>
-    <h3><a href="{{ card_post.url | relative_url }}">{{ card_post.title | markdownify | strip_html | normalize_whitespace | escape }}</a></h3>
-    {% if card_post.excerpt %}<p>{{ card_post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 180 | escape }}</p>{% endif %}
+    {% if card_pillar or include.template %}
+      <p class="fr-eyebrow fr-posts-card__pillar">{{ card_pillar[card_language] }}</p>
+    {% endif %}
+    <h3><a class="u-url"{% unless include.template %} href="{{ card_post.url | relative_url }}"{% endunless %}>{{ card_post.catalog_title | default: card_post.title | escape }}</a></h3>
+    {% unless include.compact %}
+      {% if card_post.catalog_excerpt != blank or include.template %}<p class="fr-posts-card__excerpt">{{ card_post.catalog_excerpt | truncate: 180 | escape }}</p>{% endif %}
+    {% endunless %}
+    {% if card_post.read_time or include.template %}
+      <p class="fr-posts-card__meta">{{ card_post.reading_minutes }} {{ site.data.ui-text[card_locale].minute_read }}</p>
+    {% endif %}
   </div>
+  <time class="fr-posts-card__date fr-meta"{% unless include.template %} datetime="{{ card_post.date | date_to_xmlschema }}"{% endunless %}>{{ card_post.date | date: '%Y-%m-%d' }}</time>
 </article>

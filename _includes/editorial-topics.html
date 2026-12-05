@@ -1,0 +1,52 @@
+{% assign research = site.data.navigation.main | where: 'id', 'research' | first %}
+{% include editorial-page-head.html kicker="Topics & Concepts" zh="专题与思想索引" en="Topics & concepts" lead_zh="按研究项目、长期专题和标签浏览文章。" lead_en="Browse articles by research project, series, and tag." %}
+{% include editorial-feature.html project=site.data.series.lcer url=research.url variant="topics" %}
+
+<section class="fr-section">
+  {% include editorial-section-heading.html kicker="Long-running Series" zh="长期专题" en="Long-running series" %}
+  <div class="fr-editorial-grid">
+    {% assign series_ids = 'leadership,sunzi,manufacture,ic,ai,masters,edu,business' | split: ',' %}
+    {% for id in series_ids %}
+      {% assign series = site.data.series[id] %}
+      {% assign collection = site.data.series_index[id] %}
+      {% assign preview = collection.zh | first | default: collection.en.first %}
+      {% assign image = preview.header.overlay_image | default: preview.header.image | default: preview.header.teaser %}
+      <article class="fr-story fr-story--series">
+        <a href="{{ series.url | relative_url }}">
+          {% include editorial-cover.html image=image %}
+          <h3 data-fr-i18n-zh="{{ series.zh | escape }}" data-fr-i18n-en="{{ series.en | escape }}">{{ series.zh }}</h3>
+        </a>
+        <p class="fr-story__summary" data-fr-i18n-zh="{{ series.description_zh | escape }}" data-fr-i18n-en="{{ series.description_en | escape }}">{{ series.description_zh }}</p>
+        {% if collection.en.size == 0 %}
+          <p class="fr-meta" data-fr-i18n-block="en" hidden lang="en">Chinese articles</p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="fr-section" id="concepts">
+  {% include editorial-section-heading.html kicker="Concept Index" zh="思想索引" en="Concept index" link="/tags/" link_zh="全部标签" link_en="All tags" %}
+  {% for language in site.data.editorial.concept_tags %}
+    <div class="fr-topic-grid fr-topic-grid--concepts" data-fr-i18n-block="{{ language[0] }}" lang="{{ language[0] }}"{% if language[0] != 'zh' %} hidden{% endif %}>
+      {% for tag in language[1] %}
+        {% assign tagged = site.data.public_tags[tag] | where: 'article_language', language[0] %}
+        {% if tagged.size > 0 %}
+          <a href="{{ '/tags/' | relative_url }}?tag={{ tag | url_encode }}#current-tag-anchor">
+            <h3>{{ tag | escape }}</h3>
+            {% if language[0] == 'zh' and site.data.tag_descriptions[tag] %}
+              <p>{{ site.data.tag_descriptions[tag] | escape }}</p>
+            {% else %}
+              <p>{{ tagged.size }} {% if language[0] == 'zh' %}篇文章{% else %}articles{% endif %}</p>
+            {% endif %}
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endfor %}
+</section>
+
+<section class="fr-section" id="fields">
+  {% include editorial-section-heading.html kicker="Reading Map" zh="阅读地图" en="Reading map" link="/categories/" link_zh="浏览全部分类" link_en="Browse categories" %}
+  {% include editorial-topic-grid.html %}
+</section>

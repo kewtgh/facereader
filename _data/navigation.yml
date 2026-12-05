@@ -1,33 +1,29 @@
 # main links
 main:
-  - title: "About"
-    title_zh: "关于"
-    title_en: "About"
-    url: /about/
-  - title: "Posts"
+  - id: home
+    title_zh: "首页"
+    title_en: "Home"
+    url: /
+  - id: posts
     title_zh: "文章"
     title_en: "Posts"
     url: /posts/
-  - title: "Categories"
-    title_zh: "分类"
-    title_en: "Categories"
+  - id: research
+    title_zh: "研究"
+    title_en: "Research"
+    url: /research/
+  - id: series
+    title_zh: "专题"
+    title_en: "Topics"
+    url: /series/
+  - id: map
+    title_zh: "阅读地图"
+    title_en: "Reading map"
     url: /categories/
-  - title: "Tags"
-    title_zh: "标签"
-    title_en: "Tags"
-    url: /tags/
-  - title: "Most Popular"
-    title_zh: "热门"
-    title_en: "Most Popular"
-    url: /most_popular/
-  - title: "LEADERS评级"
-    title_zh: "LEADERS评级"
-    title_en: "LEADERS"
-    url: /leaders-scorecard/
-  # - title: "Collections"
-  #   url: /collection-archive/
-  # - title: "Sitemap"
-  #   url: /sitemap/
+  - id: about
+    title_zh: "关于"
+    title_en: "About"
+    url: /about/
 
 sidebar-about:
   - title: "开始阅读"

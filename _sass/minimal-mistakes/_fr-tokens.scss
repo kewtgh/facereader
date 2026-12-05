@@ -1,19 +1,19 @@
-@use "support" as *;
+@use "design-tokens" as d;
 @use "sass:color";
 
-$fr-card-bg: color.mix(#ffffff, $background-color, 92%);
-$fr-card-border: color.mix(#000000, $border-color, 7%);
-$fr-card-shadow: 0 6px 18px rgba(15, 23, 42, 0.045);
-$fr-card-radius: 0.5rem;
+$fr-card-bg: d.$surface;
+$fr-card-border: d.$line;
+$fr-card-shadow: none;
+$fr-card-radius: d.$radius;
 
-$fr-ink: #223042;
-$fr-action-color: #2f5f9f;
-$fr-action-hover: color.adjust($fr-action-color, $lightness: -8%);
-$fr-warm-accent: #a8642a;
-$fr-accent-text: #8a4c10;
-$fr-muted-text: #64615c;
+$fr-ink: d.$ink;
+$fr-action-color: d.$green;
+$fr-action-hover: color.adjust(d.$green, $lightness: -8%);
+$fr-warm-accent: d.$rust;
+$fr-accent-text: d.$rust;
+$fr-muted-text: d.$muted;
 
-$fr-panel-bg: rgba(255, 255, 255, 0.45);
-$fr-panel-border: rgba(34, 48, 66, 0.08);
-$fr-panel-text: rgba(34, 48, 66, 0.86);
-$fr-panel-muted: #646b74;
+$fr-panel-bg: d.$surface;
+$fr-panel-border: d.$line;
+$fr-panel-text: d.$ink;
+$fr-panel-muted: d.$muted;

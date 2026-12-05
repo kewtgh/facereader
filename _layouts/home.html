@@ -4,39 +4,45 @@ description: 全站文章列表（按时间）：企业观察、识人方法与�
 sitemap: true
 title: 全部文章
 ---
-{%- assign locale = page.locale | default: layout.locale | default: site.locale %}
-{% assign archive_lang = locale | slice: 0, 2 %}
-
+{% assign locale = page.locale | default: site.locale %}
 {{ content }}
 
-<header class="fr-editorial-head">
-  <span class="fr-editorial-head__kicker">Archive</span>
-  <h1 id="page-title" class="page__title" data-fr-i18n-zh="{{ page.title_i18n.zh | default: page.title | escape }}" data-fr-i18n-en="{{ page.title_i18n.en | default: page.title | escape }}">{{ page.title }}</h1>
-  <p class="fr-editorial-head__lead" data-fr-i18n-zh="完整的写作时间线。这里不替你安排阅读顺序，只把所有文章按时间留下。" data-fr-i18n-en="The complete writing timeline: every essay, in publication order.">完整的写作时间线。这里不替你安排阅读顺序，只把所有文章按时间留下。</p>
-  {% include archive-navigation.html current="posts" %}
-</header>
+{% include editorial-page-head.html kicker="Writing Archive" zh="全部文章" en="All articles" lead_zh="按时间浏览全部文章，也可通过主题、标题、摘要或标签筛选。" lead_en="Browse the writing timeline or filter by theme, title, excerpt, or tag." %}
+{% include archive-filters.html %}
 <div class="fr-posts-layout">
-  <div class="fr-posts-list">
+  <div class="fr-posts-list" data-fr-archive data-index-url="{{ '/category-index.json' | relative_url }}" data-per-page="{{ site.archive_pagination.per_page }}">
     {% for language_archive in page.language_archives %}
-    {% assign archive_lang = language_archive.language %}
-    {% assign archive_locale = language_archive.locale %}
-    {% assign archive_posts = language_archive.paginator.posts %}
-    <div data-fr-i18n-block="{{ archive_lang }}" lang="{{ archive_locale }}"{% if archive_lang != 'zh' %} hidden{% endif %}{% if language_archive.reset_path %} data-fr-archive-reset-path="{{ language_archive.reset_path | relative_url }}"{% endif %}>
-    {% assign archive_year = '' %}
-    {% for post in archive_posts %}
-      {% assign post_year = post.date | date: '%Y' %}
-      {% if post_year != archive_year %}
-        <h2 class="fr-posts-year" id="year-{{ archive_lang }}-{{ post_year }}">{{ post_year }}</h2>
-        {% assign archive_year = post_year %}
-      {% endif %}
-      {% include reading-card.html post=post show_pillar=true %}
+      {% assign archive_lang = language_archive.language %}
+      {% assign archive_locale = language_archive.locale %}
+      {% assign archive_posts = language_archive.paginator.posts %}
+      <div data-fr-i18n-block="{{ archive_lang }}" lang="{{ archive_locale }}"{% if archive_lang != 'zh' %} hidden{% endif %}{% if language_archive.reset_path %} data-fr-archive-reset-path="{{ language_archive.reset_path | relative_url }}"{% endif %}>
+        {% assign archive_year = '' %}
+        {% for post in archive_posts %}
+          {% assign post_year = post.date | date: '%Y' %}
+          {% if post_year != archive_year %}
+            <h2 class="fr-posts-year" id="year-{{ archive_lang }}-{{ post_year }}">{{ post_year }}</h2>
+            {% assign archive_year = post_year %}
+          {% endif %}
+          {% include reading-card.html post=post show_pillar=true %}
+        {% endfor %}
+        {% include paginator-v1.html locale=archive_locale paginator=language_archive.paginator %}
+        {% if archive_posts.size == 0 %}
+          <p>{% if archive_lang == 'en' %}No English articles have been published yet.{% else %}暂无中文文章。{% endif %}</p>
+        {% endif %}
+      </div>
     {% endfor %}
-    {% include paginator-v1.html locale=archive_locale paginator=language_archive.paginator %}
-    {% if archive_posts.size == 0 %}
-      <p>{% if archive_lang == 'en' %}No English articles have been published yet.{% else %}暂无中文文章。{% endif %}</p>
-    {% endif %}
-    </div>
-    {% endfor %}
+    <section id="archive-results" hidden aria-labelledby="archive-filter-status">
+      <p id="archive-filter-status" class="fr-meta" role="status" tabindex="-1"></p>
+      <button type="button" class="fr-button fr-button--outline" data-fr-archive-retry hidden data-fr-i18n-zh="重新加载" data-fr-i18n-en="Retry">重新加载</button>
+      <div data-fr-archive-rows></div>
+      <nav class="fr-filter-pages" aria-label="筛选结果分页" data-fr-i18n-aria-label-zh="筛选结果分页" data-fr-i18n-aria-label-en="Filtered result pages" hidden>
+        <button type="button" class="fr-button fr-button--outline" data-fr-page="-1" data-fr-i18n-zh="上一页" data-fr-i18n-en="Previous">上一页</button>
+        <span class="fr-meta" data-fr-page-number></span>
+        <button type="button" class="fr-button fr-button--outline" data-fr-page="1" data-fr-i18n-zh="下一页" data-fr-i18n-en="Next">下一页</button>
+      </nav>
+    </section>
+    <template id="archive-result-template">{% include reading-card.html template=true %}</template>
   </div>
   {% include archive-context-rail.html locale=locale %}
 </div>
+<script type="module" src="{{ '/assets/js/archive-filter.mjs' | relative_url }}?v={{ site.data.theme.version }}"></script>

@@ -1,3 +1,4 @@
+import { selectUiLanguage } from "./browser-language.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -23,7 +24,7 @@ export async function testReadingFeatures({ browser, base, output, siteRoot }) {
     await page.evaluate(() => document.fonts.ready);
   };
   const waitList = () => page.waitForFunction(() => document.querySelector("[data-fr-reading-list]")?.dataset.frReady === "true");
-  const setLanguage = language => page.locator(`[data-fr-ui-lang-option="${language}"]`).click();
+  const setLanguage = language => selectUiLanguage(page, language);
   const noOverflow = async () => {
     const size = await page.evaluate(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth }));
     assert.ok(size.scroll <= size.width + 1, `${page.url()} ${JSON.stringify(size)}`);
@@ -129,13 +130,13 @@ export async function testReadingFeatures({ browser, base, output, siteRoot }) {
         await setLanguage(language);
         await checkFooter();
         await noOverflow();
-        assert.equal(await page.locator('.fr-editorial-head__nav a[href="/reading-list/"]').textContent(), language === "zh" ? "稍后阅读" : "Read later");
+        assert.equal(await page.locator('.fr-archive-rail a[href="/reading-list/"]').textContent(), language === "zh" ? "稍后阅读" : "Read later");
         assert.equal(await page.locator('.fr-editorial-head__nav a[href="/search/"]').count(), 0);
         const archiveLayout = await layout();
         const firstCard = page.locator(".fr-posts-card:visible").first();
         const cardColumns = await firstCard.evaluate(element => getComputedStyle(element).gridTemplateColumns);
-        const cardMinutes = await firstCard.locator(".fr-posts-card__meta time, .fr-posts-card__meta span:not([aria-hidden])").allTextContents();
-        const cardTopic = await firstCard.locator(".fr-posts-card__meta a").allTextContents();
+        const cardMinutes = await firstCard.locator(".fr-posts-card__meta, .fr-posts-card__date").allTextContents();
+        const cardTopic = await firstCard.locator(".fr-posts-card__pillar").allTextContents();
         const cardUrl = await firstCard.locator("h3 a").getAttribute("href");
         await goto("/reading-list/");
         await waitList();
@@ -146,8 +147,8 @@ export async function testReadingFeatures({ browser, base, output, siteRoot }) {
         }
         const matchingCard = page.locator(`.fr-saved-entry .fr-posts-card:has(h3 a[href="${cardUrl}"])`);
         assert.equal(await matchingCard.evaluate(element => getComputedStyle(element).gridTemplateColumns), cardColumns);
-        assert.deepEqual(await matchingCard.locator(".fr-posts-card__meta time, .fr-posts-card__meta span:not([aria-hidden])").allTextContents(), cardMinutes, "Archive and reading list must share the same reading duration");
-        assert.deepEqual(await matchingCard.locator(".fr-posts-card__meta a").allTextContents(), cardTopic);
+        assert.deepEqual(await matchingCard.locator(".fr-posts-card__meta, .fr-posts-card__date").allTextContents(), cardMinutes, "Archive and reading list must share the same reading duration");
+        assert.deepEqual(await matchingCard.locator(".fr-posts-card__pillar").allTextContents(), cardTopic);
         assert.equal(await page.locator(".fr-saved-entry").count(), 2, "Both article languages stay in the reader's list");
         assert.equal(await page.locator("[data-fr-clear-unavailable]").isVisible(), false);
         await noOverflow();
@@ -179,7 +180,7 @@ export async function testReadingFeatures({ browser, base, output, siteRoot }) {
     await page.locator("[data-fr-open-search]").click();
     assert.equal(await page.locator(".search__toggle").getAttribute("aria-expanded"), "true");
     assert.equal(await page.locator("#site-search").getAttribute("aria-hidden"), "false");
-    await page.locator(".search__toggle").click();
+    await page.locator("[data-fr-close-search]").click();
     await noOverflow();
     await goto(article.url);
     await page.evaluate(() => {

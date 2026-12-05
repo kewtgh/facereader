@@ -304,6 +304,8 @@
     if (document.querySelector(".fr-reader-tools")) return;
 
     var article = document.body.classList.contains("fr-article");
+    var editorial = document.body.classList.contains("fr-essay");
+    var navigationMode = window.matchMedia(editorial ? "(max-width: 760px)" : "(max-width: 63.99em)");
     var toc = article ? document.querySelector(".fr-article-toc__nav") : document.querySelector("nav.toc");
     var panel = toc && toc.querySelector('.toc__menu a[href^="#"]') ? createTocPanel(toc) : null;
     var seriesTemplate = article && document.getElementById("fr-series-list");
@@ -312,8 +314,8 @@
     if (panel && seriesSource) addNavigationTabs(panel, seriesSource);
     if (article && panel) {
       var topToc = document.querySelector(".fr-article-toc-mobile");
-      if (topToc) topToc.remove();
-      var desktopLayout = window.matchMedia("(min-width: 1360px)");
+      if (topToc && !editorial) topToc.remove();
+      var desktopLayout = window.matchMedia(editorial ? "(width > 760px)" : "(min-width: 1360px)");
       desktopLayout.addEventListener("change", function (event) {
         if (event.matches) closeToc(panel);
       });
@@ -343,7 +345,7 @@
     }));
     document.body.appendChild(rail);
     function updateNavigationLayout() {
-      var mobile = window.matchMedia('(max-width: 63.99em)').matches;
+      var mobile = navigationMode.matches;
       if (!panel || !seriesSource) return;
       closeToc(panel, false);
       closeToc(seriesPanel, false);
@@ -353,7 +355,7 @@
       rail.querySelector('.fr-reader-tools__btn--toc').dataset.labelKey = mobile ? 'navigationOpen' : 'tocOpen';
       updateToolLanguage();
     }
-    window.matchMedia('(max-width: 63.99em)').addEventListener('change', updateNavigationLayout);
+    navigationMode.addEventListener('change', updateNavigationLayout);
     updateNavigationLayout();
   }
 

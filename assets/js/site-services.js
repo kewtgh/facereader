@@ -69,11 +69,6 @@
       root.querySelector("button").hidden = false;
       root.querySelector("button").addEventListener("click", function () { loadComments(root); });
     });
-    var toggle = document.querySelector(".search__toggle");
-    if (toggle) document.querySelectorAll("[data-fr-open-search]").forEach(function (button) {
-      button.hidden = false;
-      button.addEventListener("click", function () { if (toggle.getAttribute("aria-expanded") !== "true") toggle.click(); });
-    });
     update();
     loadAnalytics();
   }

@@ -156,7 +156,8 @@ task :copyright => COPYRIGHT_FILES
 CLEAN.include(*COPYRIGHT_FILES)
 
 JS_FILES = ["node_modules/jquery/dist/jquery.js", "node_modules/gumshoejs/dist/gumshoe.js",
-  "node_modules/smooth-scroll/dist/smooth-scroll.js"] + Dir.glob("assets/js/plugins/*.js") +
+  "node_modules/smooth-scroll/dist/smooth-scroll.js", "assets/js/plugins/jquery.ba-throttle-debounce.js",
+  "assets/js/plugins/jquery.fitvids.js"] +
   ["node_modules/magnific-popup/dist/jquery.magnific-popup.js", "assets/js/_main.js"]
 JS_TARGET = "assets/js/main.min.js"
 task :js => JS_TARGET

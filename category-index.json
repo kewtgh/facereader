@@ -11,7 +11,8 @@ search: false
     "posts": [
       {% for post in category.posts %}
         {% assign teaser = post.header.teaser | default: post.header.overlay_image | default: site.teaser %}
-        {"title": {{ post.title | jsonify }}, "url": {{ post.url | relative_url | jsonify }}, "language": {{ post.article_language | jsonify }}, "date": {{ post.date | date: "%Y-%m-%d" | jsonify }}, "image": {{ teaser | relative_url | jsonify }}, "excerpt": {{ post.catalog_excerpt | truncate: 145 | jsonify }}}{% unless forloop.last %},{% endunless %}
+        {% assign cover = post.header.teaser | default: post.header.overlay_image | default: post.header.image %}
+        {"title": {{ post.catalog_title | jsonify }}, "url": {{ post.url | relative_url | jsonify }}, "language": {{ post.article_language | jsonify }}, "date": {{ post.date | date: "%Y-%m-%d" | jsonify }}, "image": {{ teaser | relative_url | jsonify }}, "excerpt": {{ post.catalog_excerpt | truncate: 180 | jsonify }}, "cover": {% if cover %}{{ cover | relative_url | jsonify }}{% else %}null{% endif %}, "position": {{ post.catalog_position | jsonify }}, "pillars": {{ post.editorial_pillars | jsonify }}, "tags": {{ post.tags | jsonify }}, "read_minutes": {% if post.read_time %}{{ post.reading_minutes | jsonify }}{% else %}null{% endif %}, "searchable": {% if post.search == false %}false{% else %}true{% endif %}}{% unless forloop.last %},{% endunless %}
       {% endfor %}
     ]
   }{% unless forloop.last %},{% endunless %}

@@ -7,8 +7,8 @@ require "uri"
 require "time"
 require_relative "footnote_audit"
 
-SITE_ROOT = Pathname.new(File.expand_path("../_site", __dir__))
-PROJECT_ROOT = SITE_ROOT.parent
+PROJECT_ROOT = Pathname.new(File.expand_path("..", __dir__))
+SITE_ROOT = Pathname.new(ENV.fetch("FR_SITE_ROOT", PROJECT_ROOT.join("_site").to_s)).expand_path
 RASTER_EXTENSIONS = %w[.gif .jpeg .jpg .png .webp].freeze
 CRITICAL_IMAGE_PATHS = %w[
   /assets/img/logo-facereader.png
@@ -202,14 +202,8 @@ compiled_css_file = SITE_ROOT.join("assets", "css", "main.css")
 if compiled_css_file.file?
   compiled_css = compiled_css_file.read(encoding: "UTF-8")
   ui_css_checks = {
-    "masthead logo ratio rule is missing" =>
-      ".greedy-nav .site-logo img{display:block;width:auto !important;height:2rem !important",
-    "collapsed menu hit-area rule is missing" =>
-      ".greedy-nav__toggle{box-sizing:border-box;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px",
-    "masthead title stacking rule is missing" =>
-      ".greedy-nav .site-title{min-width:0;flex:0 0 auto;flex-direction:column",
-    "English masthead title protection is missing" =>
-      "html[lang^=en] .greedy-nav .site-title{min-width:5.25rem}",
+    "header icon hit-area rule is missing" =>
+      ".fr-icon-button{display:inline-flex;min-width:44px;min-height:44px",
     "narrow article sidebar rule is missing at the large breakpoint" =>
       ".layout--single .sidebar{width:200px",
     "narrow article sidebar rule is missing at the x-large breakpoint" =>
@@ -229,11 +223,16 @@ end
   ["staticman.yml", "comment backend configuration was published"],
   ["vercel.json", "deployment configuration was published"],
   ["docs/audits", "private audit reports were published"],
-  ["assets/js/main.min.js.map", "JavaScript source map was published"],
-  ["research", "internal editorial research was published"]
+  ["docs/design", "design prototypes were published"],
+  ["debug.log", "browser diagnostic log was published"],
+  ["assets/js/main.min.js.map", "JavaScript source map was published"]
 ].each do |relative_path, message|
   add_error(errors, SITE_ROOT.join(relative_path), message) if SITE_ROOT.join(relative_path).exist?
 end
+
+research_files = SITE_ROOT.join("research").glob("**/*").select(&:file?)
+add_error(errors, SITE_ROOT.join("research"), "only the public research centre may be published") unless
+  research_files == [SITE_ROOT.join("research", "index.html")]
 
 reading_list_file = SITE_ROOT.join("reading-list", "index.html")
 if reading_list_file.file?
@@ -293,7 +292,7 @@ if sitemap_file.file?
   sitemap = sitemap_file.read(encoding: "UTF-8")
   sitemap_locations = Nokogiri::XML(sitemap).xpath("//*[local-name()='loc']").map(&:text)
   add_error(errors, sitemap_file, "internal editorial research is listed") if
-    sitemap_locations.any? { |location| URI.parse(location).path.start_with?("/research/") }
+    sitemap_locations.any? { |location| (path = URI.parse(location).path).start_with?("/research/") && path != "/research/" }
   add_error(errors, sitemap_file, "reading map is missing") unless
     sitemap_locations.any? { |location| URI.parse(location).path == "/categories/" }
 else
