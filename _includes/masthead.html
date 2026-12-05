@@ -31,8 +31,9 @@
     <nav id="site-nav" class="fr-primary-nav" aria-label="主导航" data-fr-i18n-aria-label-zh="主导航" data-fr-i18n-aria-label-en="Primary navigation">
       {% for link in site.data.navigation.main %}
         {% assign title_key = 'title_' | append: lang %}
-        <a href="{{ link.url | relative_url }}" {% if page.url == link.url %}aria-current="page"{% elsif section == link.id %}aria-current="location"{% endif %}
-           data-fr-i18n-zh="{{ link.title_zh | escape }}" data-fr-i18n-en="{{ link.title_en | escape }}">{{ link[title_key] }}</a>
+        <a href="{{ link.url | relative_url }}" {% if page.url == link.url %}aria-current="page"{% elsif section == link.id %}aria-current="location"{% endif %}>
+          <span data-fr-i18n-zh="{{ link.title_zh | escape }}" data-fr-i18n-en="{{ link.title_en | escape }}">{{ link[title_key] }}</span>
+        </a>
       {% endfor %}
     </nav>
     {% include masthead-language-switcher.html locale=locale %}

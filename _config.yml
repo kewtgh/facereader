@@ -186,22 +186,16 @@ author:
 footer:
   links:
     - label: "X-Twitter"
-      icon: "fab fa-fw fa-square-x-twitter"
       url: "https://x.com/"
     - label: "Facebook"
-      icon: "fab fa-fw fa-square-facebook"
       url: "https://facebook.com/"
     - label: "GitHub"
-      icon: "fab fa-fw fa-github"
       # url: "https://github.com/"
     - label: "Linkedin"
-      icon: "fab fa-fw fa-linkedin"
       url: "https://linkedin.com/"
     - label: "Bitbucket"
-      icon: "fab fa-fw fa-bitbucket"
       # url:
     - label: "Instagram"
-      icon: "fab fa-fw fa-instagram"
       # url:
   since: "2021"
 

@@ -31,6 +31,7 @@ $card-border: srgb8(color.mix(#000, $-line-source, 7%));
 $footer: srgb8(color.mix($canvas, #fff, 75%));
 $selection: srgb8(color.mix($action, #fff, 14%));
 $selected-ink: srgb8(color.mix($action, $ink, 82%));
+$pillar-tones: (1: #547392, 2: #a66a52, 3: #677f76, 4: #8b718d, 5: #8a7959, 6: #6a8296);
 $control-border: $panel-muted;
 $dialog-shade: rgba(#000, .55);
 $-link-source: color.mix($brand-accent, $primary, 25%);

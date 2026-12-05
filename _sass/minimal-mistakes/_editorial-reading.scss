@@ -71,7 +71,9 @@
 .fr-essay .page__content h3 { margin: 23px 0 10px; font-size: max(var(--fr-h3-size), 1em + 2px); }
 .fr-essay .page__content h4 { margin: 18px 0 8px; font-size: max(19px, 1em); }
 .fr-essay .page__content :is(h1, h2, h3, h4) { font-family: var(--fr-reading-font); }
-.fr-essay .page__content h2::after, .fr-about-body .page__content h2::after { content: none; }
+.fr-essay .page__content h2::after { content: none; }
+.fr-about-body .page__content h2 { padding-bottom: .25em; border-bottom: 1px solid d.$line; }
+.fr-about-body :is(h2, h3) { scroll-margin-top: 24px; }
 .fr-essay .page__content blockquote, .fr-about-body .page__content blockquote {
   margin: 22px 0;
   padding: 12px 19px;
@@ -117,11 +119,17 @@
 .fr-essay .fr-article-toc .toc__menu a.is-active { background: var(--fr-reading-selected); font-weight: 700; }
 .fr-essay .fr-article-toc .toc__menu > li > ul { margin-inline-start: 6px; }
 .fr-essay .fr-article-toc-mobile { display: none; }
-.fr-essay .fr-article-series-rail { margin-block-end: 0; border-radius: 0; border-color: var(--fr-reading-rule); background: transparent; }
-.fr-essay .fr-series-next { margin-top: 20px; padding-block: 14px 0; }
-.fr-essay .fr-article-series-rail ~ .fr-series-next { margin-top: 0; border-top: 0; }
 .fr-essay .page__comments-title { margin-block-start: 24px; padding-block-start: 16px; border-color: var(--fr-reading-rule); }
 .fr-essay .page__related { width: 100%; margin: 24px 0 0; }
+.fr-essay .page__related-title { font-size: var(--fr-h2-size); }
+.fr-essay .page__related .grid__wrapper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: d.$gap; }
+.fr-essay .page__related .grid__wrapper::after { content: none; }
+.fr-essay .page__related .grid__item { float: none; width: auto; margin: 0; min-width: 0; }
+.fr-essay .page__related .archive__item-teaser { max-height: none; aspect-ratio: 2 / 1; }
+.fr-essay .page__related .archive__item-teaser img { width: 100%; height: 100%; object-fit: cover; }
+.fr-essay .page__related .archive__item-title { font: 700 var(--fr-list-title-size)/1.45 d.$serif; overflow-wrap: anywhere; }
+.fr-essay .page__related .page__meta { font-size: var(--fr-meta-size); }
+.fr-essay .page__related .archive__item-excerpt { display: block; font: var(--fr-note-size)/1.65 d.$sans; color: d.$muted; }
 .fr-essay .page__content [id] { scroll-margin-top: 20px; }
 .fr-article .fr-mobile-toc__panel { background: var(--fr-reading-panel); border-radius: d.$radius; backdrop-filter: none; }
 .fr-essay .fr-mobile-toc__panel .toc__menu a, .fr-essay .fr-article-toc-mobile .toc__menu a { font-size: var(--fr-toc-size); }
@@ -148,6 +156,7 @@
 
 @media (max-width: d.$compact) {
   .fr-essay-grid { grid-template-columns: clamp(150px, 19vw, d.$toc-width) minmax(0, d.$reading-width); gap: clamp(24px, 3.5vw, d.$reading-gap); }
+  .fr-essay .page__related .grid__wrapper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: d.$mobile) {
@@ -157,6 +166,7 @@
   .fr-article-cover { margin-block: 18px; }
   .fr-article-cover--lcer img { aspect-ratio: 2 / 1; }
   .fr-essay-grid { display: block; }
+  .fr-essay .page__related .grid__wrapper { grid-template-columns: minmax(0, 1fr); }
   .fr-essay .fr-article-toc { display: none; }
   .fr-essay .fr-article-toc-mobile {
     display: block;

@@ -83,12 +83,34 @@
     if (placeholder !== null) element.setAttribute("placeholder", placeholder);
   }
 
+  var aboutHeadings = new Map();
+  var activeAboutHeading;
+
+  function syncAboutHeading() {
+    if (!aboutHeadings.size) return;
+    var current = aboutHeadings.keys().next().value;
+    var atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    var threshold = atPageEnd ? window.innerHeight : 64;
+    for (var heading of aboutHeadings.keys()) {
+      if (heading.getBoundingClientRect().top > threshold) break;
+      current = heading;
+    }
+    if (current === activeAboutHeading) return;
+    aboutHeadings.forEach(function (link, heading) {
+      if (heading === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    activeAboutHeading = current;
+  }
+
   function syncTocLabels() {
     function headingLabel(heading) {
       var copy = heading.cloneNode(true);
       copy.querySelectorAll(".header-link").forEach(function (anchor) { anchor.remove(); });
       return copy.textContent.trim();
     }
+    aboutHeadings.clear();
+    activeAboutHeading = undefined;
     document.querySelectorAll(".toc__menu a[href^='#']").forEach(function (link) {
       var href = link.getAttribute("href");
       if (!href || href.length < 2) return;
@@ -103,10 +125,14 @@
       var target = document.getElementById(id);
       if (!target) return;
       if (link.closest(".fr-about-toc")) {
-        link.closest("li").hidden = Boolean(target.closest("[data-fr-i18n-block][hidden]"));
+        var item = link.closest("li");
+        item.hidden = Boolean(target.closest("[data-fr-i18n-block][hidden]"));
+        link.removeAttribute("aria-current");
+        if (!item.hidden) aboutHeadings.set(target, link);
       }
       link.textContent = headingLabel(target);
     });
+    syncAboutHeading();
   }
 
   function applyLanguage(language, initial) {
@@ -181,6 +207,22 @@
     finally {
       html.dataset.frUiReady = "";
       delete html.dataset.frLanguagePending;
+    }
+
+    if (aboutHeadings.size) {
+      var aboutToc = document.querySelector(".fr-about-toc");
+      var desktopToc = window.matchMedia("(width > 1050px)");
+      function updateAboutTocLayout() { aboutToc.open = desktopToc.matches; }
+      updateAboutTocLayout();
+      desktopToc.addEventListener("change", updateAboutTocLayout);
+      var aboutScrollFrame = 0;
+      window.addEventListener("scroll", function () {
+        if (aboutScrollFrame) return;
+        aboutScrollFrame = requestAnimationFrame(function () {
+          aboutScrollFrame = 0;
+          syncAboutHeading();
+        });
+      }, { passive: true });
     }
 
     var resetArchive = document.querySelector("[data-fr-archive-reset-path]:not([hidden])");

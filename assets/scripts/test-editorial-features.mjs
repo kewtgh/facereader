@@ -142,7 +142,14 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
     assert.match(await page.locator(".fr-chart figcaption").textContent(), /2021/);
     assert.equal(await page.locator(".fr-country:visible").count(), 8);
     assert.ok(await page.locator(".fr-country a:visible").evaluateAll((links, url) => links.some(link => link.getAttribute("href") === url), japanEn));
+    const researchTools = page.locator(".fr-research-tools article");
+    assert.deepEqual(await researchTools.locator("a").evaluateAll(links => links.map(link => link.getAttribute("href"))),
+      ["/leaders-scorecard/", "/darwin-leaders-benchmark/"]);
+    assert.match(await researchTools.nth(0).locator("p").textContent(), /LEADERS management scorecard/);
+    assert.match(await researchTools.nth(1).locator("p").textContent(), /15-company half-year benchmark/);
     await selectUiLanguage(page, "zh");
+    assert.match(await researchTools.nth(0).locator("p").textContent(), /企业管理能力画像/);
+    assert.match(await researchTools.nth(1).locator("p").textContent(), /半年度对照样本/);
     const source = await page.locator(".fr-chart .fr-arrow:visible").getAttribute("href");
     assert.equal(source.split("#")[0], japan);
     await page.locator(".fr-chart .fr-arrow:visible").click();
@@ -232,6 +239,37 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
         return target && !target.closest("[hidden]");
       })));
       await page.locator(".fr-about-toc summary").click();
+    }
+    await page.setViewportSize({ width: 1440, height: 1050 });
+    await goto("/about/");
+    const aside = page.locator(".fr-about-aside");
+    const aboutChapter = page.locator(".fr-about-toc a:visible").nth(2);
+    const fragment = await aboutChapter.getAttribute("href");
+    await aboutChapter.click();
+    await page.waitForFunction(href => [...document.querySelectorAll(".fr-about-toc [aria-current='location']")]
+      .some(link => link.getAttribute("href") === href), fragment);
+    const layout = await aside.evaluate(element => {
+      const prose = document.querySelector(".fr-about-prose").getBoundingClientRect();
+      const box = element.getBoundingClientRect();
+      return [prose.width, box.width, box.left - prose.right, getComputedStyle(element).position, box.top];
+    });
+    assert.deepEqual(layout, [780, 216, 36, "sticky", 24]);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    assert.ok(await aside.evaluate(element => element.getBoundingClientRect().bottom <= document.querySelector("#footer").getBoundingClientRect().top));
+
+    await goto(bySlug("NEV-nio"));
+    assert.equal(await page.locator(".fr-article-series-rail").count(), 1);
+    assert.equal(await page.locator(".fr-article-series-rail ol li").count(), 4);
+    assert.equal(await page.locator(".page__related .grid__item").count(), 4);
+    assert.equal(await page.locator(".fr-series-next,.fr-article-author").count(), 0);
+    await page.setViewportSize({ width: 768, height: 1024 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 768, "NIO score card fits the compact reading column");
+    await goto("/");
+    for (const language of ["zh", "en"]) {
+      await selectUiLanguage(page, language);
+      const times = await page.locator(".fr-home-latest:visible .fr-posts-card__date").evaluateAll(nodes => nodes.map(node => node.dateTime));
+      assert.equal(times.length, 8);
+      assert.deepEqual(times, [...times].sort().reverse());
     }
     assert.deepEqual(errors, []);
     console.log("Mobile menu and modal keyboard controls, complete language-scoped archive filters, pagination, retry, real LCER evidence and article variants passed.");

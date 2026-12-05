@@ -12,16 +12,23 @@
     {% assign start_index = current_index | minus: 1 %}
     {% assign last_start = ordered_posts.size | minus: 4 | at_least: 0 %}
     {% assign start_index = start_index | at_least: 0 | at_most: last_start %}
-    <section class="fr-article-series-rail" aria-label="{{ rail_series[context_lang] | escape }}">
+    <section class="fr-article-series-rail" aria-labelledby="article-series-title">
       <div class="fr-article-series-rail__head">
-        <h2><a href="{{ rail_series.url | relative_url }}">{{ rail_series[context_lang] }}</a> <small>{{ ordered_posts.size }}</small></h2>
+        <h2 id="article-series-title">{{ rail_series[context_lang] | escape }} <small>{{ current_index | plus: 1 }} / {{ ordered_posts.size }}</small></h2>
         <a class="fr-article-series-rail__all" href="{{ rail_series.url | relative_url }}">{{ context_text.view_full_series }} →</a>
       </div>
       <ol start="{{ start_index | plus: 1 }}">
         {% for post in ordered_posts offset:start_index limit:4 %}
+          {% assign relation = nil %}
+          {% if post.url == page.series_previous.url %}{% assign relation = 'prev' %}{% endif %}
+          {% if post.url == page.series_next.url %}{% assign relation = 'next' %}{% endif %}
           <li>
             <span class="fr-article-series-rail__index" aria-hidden="true">{{ post.series_order | prepend: '0' | slice: -2, 2 }}</span>
-            <a href="{{ post.url | relative_url }}" title="{{ post.title | escape }}"{% if post.url == page.url %} aria-current="page"{% endif %}>{{ post.series_label | default: post.title | escape }}</a>
+            <a href="{{ post.url | relative_url }}" title="{{ post.title | escape }}"{% if post.url == page.url %} aria-current="page"{% endif %}{% if relation %} rel="{{ relation }}"{% endif %}>
+              {{ post.series_label | default: post.title | escape }}
+              {% if relation == 'prev' %}<small>{% if context_lang == 'en' %}Previous{% else %}上一篇{% endif %}</small>{% endif %}
+              {% if relation == 'next' %}<small>{% if context_lang == 'en' %}Next{% else %}下一篇{% endif %}</small>{% endif %}
+            </a>
           </li>
         {% endfor %}
       </ol>

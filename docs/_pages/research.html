@@ -15,29 +15,27 @@ sitemap: true
 {% assign english_cases = site.data.series_index.lcer.en.size %}
 {% assign cover_post = site.data.series_index.lcer.zh | first %}
 {% assign cover = cover_post.header.overlay_image | default: cover_post.header.image %}
-<main id="main" class="fr-wrap">
-  {% include editorial-page-head.html kicker="Research / LCER" zh="研究中心" en="Research centre" lead_zh=project.description_zh lead_en=project.description_en %}
-  <section class="fr-research-banner{% unless cover %} fr-feature--text{% endunless %}">
-    <div>
-      <p class="fr-eyebrow" lang="en">Flagship Research</p>
-      <h2 data-fr-i18n-zh="{{ project.zh | escape }} · LCER" data-fr-i18n-en="{{ project.en | escape }}">{{ project.zh }} · LCER</h2>
-      <p data-fr-i18n-zh="从家庭现金流出发，追踪税费、社保、福利、住房与教育在整个生命周期中的影响。" data-fr-i18n-en="Trace taxes, social insurance, benefits, housing, and education through a household’s lifetime cash flow.">从家庭现金流出发，追踪税费、社保、福利、住房与教育在整个生命周期中的影响。</p>
-      <p class="fr-meta" data-fr-i18n-zh="{{ chinese_cases }} 篇中文已发表案例" data-fr-i18n-en="{{ english_cases }} published English case studies">{{ chinese_cases }} 篇中文已发表案例</p>
-      <a href="#methodology" class="fr-arrow" data-fr-i18n-zh="阅读研究方法" data-fr-i18n-en="Read the method">阅读研究方法</a>
-    </div>
-    {% include editorial-cover.html image=cover loading="eager" %}
-  </section>
-
+<main id="main" class="fr-wrap fr-research-page">
+  {% include editorial-page-head.html kicker="Research" zh="研究中心" en="Research centre" lead_zh=project.description_zh lead_en=project.description_en %}
   <nav class="fr-research-nav" aria-label="研究中心导航" data-fr-i18n-aria-label-zh="研究中心导航" data-fr-i18n-aria-label-en="Research navigation">
-    <a href="#overview" data-fr-i18n-zh="概览" data-fr-i18n-en="Overview">概览</a>
+    <a href="#overview" data-fr-i18n-zh="重点研究" data-fr-i18n-en="Flagship research">重点研究</a>
     <a href="#countries" data-fr-i18n-zh="国家与城市" data-fr-i18n-en="Country and city cases">国家与城市</a>
     <a href="#methodology" data-fr-i18n-zh="方法" data-fr-i18n-en="Methods">方法</a>
     <a href="#sources" data-fr-i18n-zh="数据来源" data-fr-i18n-en="Sources">数据来源</a>
     <a href="#versions" data-fr-i18n-zh="版本" data-fr-i18n-en="Versions">版本</a>
+    <a href="#research-tools" data-fr-i18n-zh="企业研究工具" data-fr-i18n-en="Company research tools">企业研究工具</a>
   </nav>
 
-  <section class="fr-section fr-research-overview" id="overview">
-    {% include editorial-section-heading.html kicker="Comparative Research" zh="比较研究" en="Comparative research" %}
+  <section class="fr-section" id="overview" aria-labelledby="lcer-title">
+    <div class="fr-research-banner{% unless cover %} fr-feature--text{% endunless %}">
+      <div>
+        <h2 id="lcer-title" data-fr-i18n-zh="{{ project.zh | escape }} · LCER" data-fr-i18n-en="{{ project.en | escape }}">{{ project.zh }} · LCER</h2>
+        <p data-fr-i18n-zh="从家庭现金流出发，追踪税费、社保、福利、住房与教育在整个生命周期中的影响。" data-fr-i18n-en="Trace taxes, social insurance, benefits, housing, and education through a household’s lifetime cash flow.">从家庭现金流出发，追踪税费、社保、福利、住房与教育在整个生命周期中的影响。</p>
+        <p class="fr-meta" data-fr-i18n-zh="{{ chinese_cases }} 篇中文已发表案例" data-fr-i18n-en="{{ english_cases }} published English case studies">{{ chinese_cases }} 篇中文已发表案例</p>
+        <a href="#methodology" class="fr-arrow" data-fr-i18n-zh="阅读研究方法" data-fr-i18n-en="Read the method">阅读研究方法</a>
+      </div>
+      {% include editorial-cover.html image=cover loading="eager" %}
+    </div>
     <div class="fr-research-layout">
       {% if site.data.lcer_sources %}
         {% include lcer-chart.html comparison=comparison %}
@@ -45,7 +43,6 @@ sitemap: true
         <p class="fr-chart" data-fr-i18n-zh="可比数据尚未接入。已发表的案例见下方档案。" data-fr-i18n-en="Comparable data is pending. Published case studies are listed below.">可比数据尚未接入。已发表的案例见下方档案。</p>
       {% endif %}
       <aside class="fr-method" id="methodology">
-        <p class="fr-eyebrow" lang="en">Methodology</p>
         <h3 data-fr-i18n-zh="研究口径与估算边界" data-fr-i18n-en="Scope and limitations">研究口径与估算边界</h3>
         {% if site.data.lcer_sources %}
           <p data-fr-i18n-zh="{{ comparison.basis.zh | escape }}" data-fr-i18n-en="{{ comparison.basis.en | escape }}">{{ comparison.basis.zh }}</p>
@@ -62,7 +59,7 @@ sitemap: true
   </section>
 
   <section id="countries" class="fr-section">
-    {% include editorial-section-heading.html kicker="Country Profiles" zh="国家与城市研究档案" en="Country and city studies" link="/series/lcer/" link_zh="按专题顺序阅读" link_en="Read the series in order" %}
+    {% include editorial-section-heading.html zh="国家与城市研究档案" en="Country and city studies" link="/series/lcer/" link_zh="按专题顺序阅读" link_en="Read the series in order" %}
     {% assign case_languages = 'zh,en' | split: ',' %}
     {% for lang in case_languages %}
       {% assign studies = site.data.series_index.lcer[lang] %}
@@ -84,7 +81,7 @@ sitemap: true
   </section>
 
   <section class="fr-section" id="sources">
-    {% include editorial-section-heading.html kicker="Open Research" zh="数据、方法与版本" en="Data, methods, and versions" %}
+    {% include editorial-section-heading.html zh="数据、方法与版本" en="Data, methods, and versions" %}
     <div class="fr-editorial-grid fr-research-resources">
       <article>
         <h3 data-fr-i18n-zh="定义与计算模型" data-fr-i18n-en="Definition and model">定义与计算模型</h3>
@@ -108,11 +105,21 @@ sitemap: true
     </div>
   </section>
 
-  <section class="fr-section fr-research-resources">
+  <section class="fr-section fr-research-tools" id="research-tools">
     {% include editorial-section-heading.html zh="企业研究工具" en="Company research tools" %}
     <div class="fr-editorial-grid">
-      <a class="fr-arrow" href="{{ '/leaders-scorecard/' | relative_url }}" data-fr-i18n-zh="LEADERS 企业评级" data-fr-i18n-en="LEADERS company scorecard">LEADERS 企业评级</a>
-      <a class="fr-arrow" href="{{ '/darwin-leaders-benchmark/' | relative_url }}" data-fr-i18n-zh="Darwin–LEADERS 对照样本" data-fr-i18n-en="Darwin–LEADERS benchmark">Darwin–LEADERS 对照样本</a>
+      {% assign leaders_tool = site.pages | where: 'url', '/leaders-scorecard/' | first %}
+      {% assign darwin_tool = site.pages | where: 'url', '/darwin-leaders-benchmark/' | first %}
+      <article>
+        <h3>LEADERS</h3>
+        <p data-fr-i18n-zh="{{ leaders_tool.excerpt_i18n.zh | escape }}" data-fr-i18n-en="{{ leaders_tool.excerpt_i18n.en | escape }}">{{ leaders_tool.excerpt_i18n.zh | escape }}</p>
+        <a class="fr-arrow" href="{{ leaders_tool.url | relative_url }}" data-fr-i18n-zh="查询企业评级" data-fr-i18n-en="Search company ratings">查询企业评级</a>
+      </article>
+      <article>
+        <h3>Darwin</h3>
+        <p data-fr-i18n-zh="{{ darwin_tool.excerpt_i18n.zh | escape }}" data-fr-i18n-en="{{ darwin_tool.excerpt_i18n.en | escape }}">{{ darwin_tool.excerpt_i18n.zh | escape }}</p>
+        <a class="fr-arrow" href="{{ darwin_tool.url | relative_url }}" data-fr-i18n-zh="查看对照样本" data-fr-i18n-en="Open the benchmark">查看对照样本</a>
+      </article>
     </div>
   </section>
 </main>

@@ -33,8 +33,6 @@
       </nav>
       {% if page.series == 'lcer' %}
         <p class="fr-eyebrow">{% if english %}LCER · Research essay{% else %}LCER · 研究文章{% endif %}</p>
-      {% elsif series %}
-        <p class="fr-eyebrow"><a href="{{ series.url | relative_url }}">{{ series[language] }}</a></p>
       {% endif %}
       <h1 id="page-title" class="page__title p-name" itemprop="headline">{{ page.title | markdownify | strip_html | strip_newlines }}</h1>
       {% if intro != blank %}<p class="fr-lead">{{ intro | escape_once }}</p>{% endif %}
@@ -43,7 +41,7 @@
         {% include page__meta.html locale=locale document=page %}
         {% if page.series == 'lcer' %}<a class="fr-arrow" href="{{ research.url | relative_url }}">{% if english %}Research centre{% else %}返回研究中心{% endif %}</a>{% endif %}
       </div>
-      {% include article-context.html locale=locale toolbar_only=true %}
+      {% include article-context.html locale=locale %}
     </header>
 
     {% if cover %}
@@ -62,6 +60,7 @@
         </aside>
       {% endif %}
       <div class="page__inner-wrap">
+        {% include article-series-rail.html locale=locale %}
         {% if page.toc %}
           <details class="fr-article-toc-mobile">
             <summary>{{ t.toc_label }}</summary>
@@ -80,9 +79,6 @@
           <a href="#page-title" class="back-to-top">{{ t.back_to_top | default: 'Back to Top' }} ↑</a>
         </footer>
         {% if page.share %}{% include social-share.html locale=locale %}{% endif %}
-        {% include article-series-rail.html locale=locale %}
-        {% include article-bottom.html locale=locale %}
-
         {% if site.comments.provider and page.comments %}
           {% if jekyll.environment == 'production' %}
             {% include comments.html locale=locale %}

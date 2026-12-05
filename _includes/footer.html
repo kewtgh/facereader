@@ -1,45 +1,46 @@
 {% assign locale = include.locale | default: site.locale %}
 {% assign footer_lang = locale | slice: 0, 2 %}
 <div class="fr-footer-main">
-  <div>
+  <div class="fr-footer-publication">
     <a class="fr-footer-brand" href="{{ '/' | relative_url }}">{% include brand-logo.html %}{{ site.brand.name | escape }}</a>
     <p data-fr-i18n-zh="{{ site.subtitle_i18n.zh | escape }}" data-fr-i18n-en="{{ site.subtitle_i18n.en | escape }}">{{ site.subtitle_i18n[footer_lang] | default: site.subtitle }}</p>
+    <nav class="page__footer-follow" aria-label="关注和订阅" data-fr-i18n-aria-label-zh="关注和订阅" data-fr-i18n-aria-label-en="Follow and subscribe">
+      <ul>
+        {% unless site.atom_feed.hide %}
+          <li><a href="{{ '/feed/zh.xml' | relative_url }}" type="application/atom+xml" hreflang="zh" data-fr-i18n-zh="中文 RSS" data-fr-i18n-en="Chinese RSS">中文 RSS</a></li>
+          <li><a href="{{ '/feed/en.xml' | relative_url }}" type="application/atom+xml" hreflang="en" data-fr-i18n-zh="英文 RSS" data-fr-i18n-en="English RSS">英文 RSS</a></li>
+        {% endunless %}
+        <li><a href="mailto:facereader@witbacon.com" rel="nofollow noopener noreferrer" data-fr-i18n-zh="邮件联系" data-fr-i18n-en="Email">邮件联系</a></li>
+        {% for link in site.footer.links %}
+          {% if link.label and link.url %}
+            <li><a href="{{ link.url }}" rel="nofollow noopener noreferrer{% if link.rel %} {{ link.rel }}{% endif %}">{{ link.label | escape_once | strip }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
   </div>
-  <nav class="fr-footer-links" aria-label="站点链接" data-fr-i18n-aria-label-zh="站点链接" data-fr-i18n-aria-label-en="Site links">
-    <a href="{{ '/about/' | relative_url }}" data-fr-i18n-zh="关于作者" data-fr-i18n-en="About the author">关于作者</a>
-    <a href="{{ '/about/' | relative_url }}#method" data-fr-i18n-zh="研究方法" data-fr-i18n-en="Research methods">研究方法</a>
-    <a href="{{ '/tags/' | relative_url }}" data-fr-i18n-zh="标签索引" data-fr-i18n-en="Tag index">标签索引</a>
-    <a href="{{ '/most_popular/' | relative_url }}" data-fr-i18n-zh="热门文章" data-fr-i18n-en="Popular articles">热门文章</a>
-    <a href="{{ '/leaders-scorecard/' | relative_url }}">LEADERS</a>
-    <a href="{{ '/darwin-leaders-benchmark/' | relative_url }}">Darwin</a>
-    <a href="{{ '/terms/' | relative_url }}" data-fr-i18n-zh="使用条款" data-fr-i18n-en="Terms">使用条款</a>
-    <noscript><a href="{{ '/en/posts/' | relative_url }}" lang="en">English articles</a></noscript>
+  <nav class="fr-footer-links" aria-labelledby="footer-content">
+    <h2 id="footer-content" data-fr-i18n-zh="内容导航" data-fr-i18n-en="Explore">内容导航</h2>
+    <ul>
+      <li><a href="{{ '/posts/' | relative_url }}" data-fr-i18n-zh="文章归档" data-fr-i18n-en="Article archive">文章归档</a></li>
+      <li><a href="{{ '/categories/' | relative_url }}" data-fr-i18n-zh="阅读地图" data-fr-i18n-en="Reading map">阅读地图</a></li>
+      <li><a href="{{ '/series/' | relative_url }}" data-fr-i18n-zh="专题研究" data-fr-i18n-en="Series and topics">专题研究</a></li>
+      <li><a href="{{ '/tags/' | relative_url }}" data-fr-i18n-zh="标签索引" data-fr-i18n-en="Tag index">标签索引</a></li>
+      <li><a href="{{ '/most_popular/' | relative_url }}" data-fr-i18n-zh="热门文章" data-fr-i18n-en="Popular articles">热门文章</a></li>
+    </ul>
+  </nav>
+  <nav class="fr-footer-links" aria-labelledby="footer-research">
+    <h2 id="footer-research" data-fr-i18n-zh="关于与研究" data-fr-i18n-en="About and research">关于与研究</h2>
+    <ul>
+      <li><a href="{{ '/about/' | relative_url }}" data-fr-i18n-zh="关于 FaceReader" data-fr-i18n-en="About FaceReader">关于 FaceReader</a></li>
+      <li><a href="{{ '/about/' | relative_url }}#method" data-fr-i18n-zh="研究方法" data-fr-i18n-en="Research methods">研究方法</a></li>
+      <li><a href="{{ '/leaders-scorecard/' | relative_url }}">LEADERS</a></li>
+      <li><a href="{{ '/darwin-leaders-benchmark/' | relative_url }}">Darwin</a></li>
+      <li><a href="{{ '/terms/' | relative_url }}" data-fr-i18n-zh="使用条款" data-fr-i18n-en="Terms">使用条款</a></li>
+      <li><a href="{{ '/en/posts/' | relative_url }}" hreflang="en" data-fr-i18n-zh="英文文章" data-fr-i18n-en="English articles">英文文章</a></li>
+    </ul>
   </nav>
 </div>
-<nav class="page__footer-follow" aria-label="关注和订阅" data-fr-i18n-aria-label-zh="关注和订阅" data-fr-i18n-aria-label-en="Follow and subscribe">
-  <ul class="social-icons">
-    {% if site.data.ui-text[locale].follow_label %}
-      <li class="page__footer-label"><strong data-fr-i18n-key="follow_label">{{ site.data.ui-text[locale].follow_label }}</strong></li>
-    {% endif %}
-
-    {% if site.footer.links %}
-      {% for link in site.footer.links %}
-        {% if link.label and link.url %}
-          <li><a href="{{ link.url }}" rel="nofollow noopener noreferrer{% if link.rel %} {{ link.rel }}{% endif %}"><i class="{{ link.icon | default: 'fas fa-link' }}" aria-hidden="true"></i> {{ link.label | escape_once | strip }}</a></li>
-        {% endif %}
-      {% endfor %}
-    {% endif %}
-
-    <li><a href="mailto:facereader@witbacon.com" rel="nofollow noopener noreferrer"><i class="fas fa-fw fa-envelope-square" aria-hidden="true"></i> Email</a></li>
-
-    {% unless site.atom_feed.hide %}
-      <li class="page__footer-feeds">
-        <a href="{{ '/feed/zh.xml' | relative_url }}" type="application/atom+xml" hreflang="zh"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i><span data-fr-i18n-zh="中文 Feed" data-fr-i18n-en="Chinese Feed">中文 Feed</span></a>
-        <a href="{{ '/feed/en.xml' | relative_url }}" type="application/atom+xml" hreflang="en"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i><span data-fr-i18n-zh="英文 Feed" data-fr-i18n-en="English Feed">英文 Feed</span></a>
-      </li>
-    {% endunless %}
-  </ul>
-</nav>
 
 <div class="page__footer-copyright">
   <span>&copy; {% assign site_time = site.time | date: '%Y' %}{% if site.footer.since and site_time != site.footer.since %}{{ site.footer.since }}–{% endif %}{{ site_time }} <a href="{{ '/' | relative_url }}">{{ site.copyright | default: site.title | escape_once | strip }}</a> · v{{ site.data.theme.version }}</span>

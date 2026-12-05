@@ -1,15 +1,16 @@
 @use "design-tokens" as d;
 
+.fr-research-page > .fr-editorial-head { border: 0; padding-bottom: 12px; }
+.fr-research-page .fr-section { border-top: 0; margin: 38px 0; padding: 0; }
 .fr-research-banner, .fr-research-layout { display: grid; gap: 32px; }
-.fr-research-banner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; padding: 27px 0; }
+.fr-research-banner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; margin-bottom: 28px; }
 .fr-research-banner.fr-feature--text { display: block; }
-.fr-research-banner h2 { margin: 6px 0 9px; font-size: 28px; }
-.fr-research-banner p:not(.fr-eyebrow), .fr-method p:not(.fr-eyebrow) { margin: 0 0 12px; color: d.$muted; font-size: var(--fr-note-size); }
+.fr-research-banner h2 { margin: 0 0 9px; font-size: var(--fr-h2-size); }
+.fr-research-banner p, .fr-method p { margin: 0 0 12px; color: d.$muted; font-size: var(--fr-note-size); }
 .fr-research-banner .fr-cover { aspect-ratio: 2.35 / 1; object-position: center bottom; }
-.fr-research-nav { display: flex; flex-wrap: wrap; gap: 0 24px; border-block: 1px solid d.$line; }
+.fr-research-nav { display: flex; flex-wrap: wrap; gap: 0 24px; border-bottom: 1px solid d.$line; }
 .fr-research-nav a { display: flex; align-items: center; min-height: 46px; color: d.$ink; font-size: var(--fr-meta-size); text-decoration: none; }
-.fr-research-nav a:hover, .fr-research-nav a:first-child { color: d.$action; text-decoration: underline; text-underline-offset: 5px; }
-.fr-research-overview { border-top: 0; }
+.fr-research-nav a:hover { color: d.$action; text-decoration: underline; text-underline-offset: 5px; }
 .fr-research-layout { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 36px; align-items: start; }
 .fr-chart { min-width: 0; display: block; margin: 0; padding: 22px 24px; border: 1px solid d.$line; background: d.$surface; }
 .fr-chart h3 { margin: 0 0 7px; color: d.$ink; font: 700 20px/1.4 d.$serif; }
@@ -23,14 +24,15 @@
 .fr-chart-track span { display: block; height: 100%; background: d.$primary; }
 .fr-chart-values > div:nth-child(even) .fr-chart-track span { background: d.$action; }
 .fr-chart-axis { display: flex; justify-content: space-between; margin: 8px 59px 15px 80px; padding-top: 6px; border-top: 1px solid d.$line; color: d.$muted; font-size: var(--fr-meta-size); }
-.fr-method, .fr-country { padding: 15px 0 17px; border-top: 2px solid d.$action; }
-.fr-method h3, .fr-country h3 { margin: 7px 0 9px; font-size: var(--fr-h3-size); }
+.fr-method h3, .fr-country h3 { margin: 0 0 9px; font-size: var(--fr-h3-size); }
 .fr-method ul { margin: 10px 0 14px; padding-inline-start: 20px; font-size: var(--fr-note-size); }
 .fr-method li { margin-bottom: 7px; }
-.fr-country { border-bottom: 1px solid d.$line; }
-.fr-country p, .fr-research-resources p { margin: 4px 0 9px; color: d.$muted; font: var(--fr-note-size)/1.75 d.$sans; }
-.fr-research-resources article { border-top: 1px solid d.$line; padding: 12px 0; }
-.fr-research-resources h3 { font-size: 18px; margin: 5px 0; }
+.fr-country { padding-bottom: 14px; border-bottom: 1px solid d.$line; }
+.fr-country p, .fr-research-resources p, .fr-research-tools p { margin: 4px 0 9px; color: d.$muted; font: var(--fr-note-size)/1.75 d.$sans; }
+.fr-research-resources h3 { font-size: 18px; margin: 0 0 5px; }
+.fr-research-tools .fr-editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fr-research-tools article { padding: 20px 24px; background: d.$footer; border: 1px solid d.$line; }
+.fr-research-tools h3 { margin: 0 0 6px; font-size: var(--fr-h3-size); }
 .fr-abstract { margin: 0 0 25px; padding: 20px 23px; border-top: 2px solid var(--fr-reading-action); background: var(--fr-reading-note); font: var(--fr-note-size)/1.85 d.$sans; }
 .fr-abstract p { margin: 7px 0 0; }
 .fr-research-rail { position: sticky; top: 24px; grid-column: 3; grid-row: 1; padding-top: 15px; border-top: 1px solid d.$line; }
@@ -44,9 +46,8 @@
 }
 
 @media (max-width: d.$mobile) {
-  .fr-research-banner, .fr-research-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .fr-research-banner { padding: 22px 0; }
-  .fr-research-banner h2 { font-size: 25px; }
+  .fr-research-page .fr-section { margin-block: 28px; }
+  .fr-research-banner, .fr-research-layout, .fr-research-tools .fr-editorial-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .fr-research-nav { gap: 0 16px; }
   .fr-research-nav a { min-height: 44px; }
   .fr-chart { padding: 17px 13px; }
