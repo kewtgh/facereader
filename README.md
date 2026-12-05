@@ -82,8 +82,11 @@ Custom styles are organized as Sass modules under `_sass/minimal-mistakes/`.
 
 ## Reading List and Content Policy
 
-The masthead's global search is the site's search entry. `/posts/` links to
-Read later alongside its topic and series navigation.
+The masthead opens a keyboard-accessible global full-text search dialog.
+`/posts/` also filters the complete archive by theme, title, excerpt, and tag
+in the selected interface language. The filter reads the shared category
+catalog, keeps state in the URL, and retains the server-rendered timeline and
+pagination for browsing. Its side navigation links to Read later.
 
 `_plugins/content_catalog.rb` supplies the shared visible-content policy for
 language archives, series visibility, reading duration
@@ -191,7 +194,7 @@ duplicate positions stop the build.
 
 Articles no longer use `sidebar` or hand-maintained navigation URL lists.
 `_data/navigation.yml` contains the main menu and menus used by ordinary pages.
-On desktop and mobile, the floating series button opens a translucent panel
+On desktop and mobile, the floating series button opens a paper-colored panel
 with the complete list in the article's language, highlights the current
 article, and keeps the reading position.
 On mobile, articles with a series share one reading-navigation button with
@@ -314,10 +317,17 @@ optional Rouge line numbers, and inline code share the site reading styles.
 
 ## Interface Styles
 
-Homepage Hero actions are declared in `index.html` and styled through
-`.page__hero-actions`. On mobile, the two actions intentionally form a centered,
-equal-width column. Keep their translated labels concise and do not add
-per-button alignment or width styles in the page front matter.
+The local FaceReader V1 reference is in `docs/design/facereader-v1/`. Jekyll
+excludes that directory from publication. The shared Sass tokens are in
+`_sass/minimal-mistakes/_design-tokens.scss`. The editorial templates use those
+tokens for the masthead, archive, feature, topics, and long-form reading views.
+
+`/research/` links each country and city case to its published language
+edition. `_data/lcer.yml` records the scope and source revision of the
+within-study comparison. `_plugins/lcer_index.rb` verifies both published
+tables before rendering the figures. `/series/lcer/` remains the ordered
+series index. The research centre uses the source papers for their methods
+and notes and reports the status of downloadable workpapers and version history.
 
 ## GitHub Pages
 

@@ -1,0 +1,110 @@
+---
+layout: default
+permalink: /research/
+nav_section: research
+title: 研究中心
+title_i18n:
+  zh: 研究中心
+  en: Research centre
+description: 生命周期综合汲取率（LCER）的国家与城市案例，研究口径及公开来源。
+sitemap: true
+---
+{% assign project = site.data.series.lcer %}
+{% assign comparison = site.data.lcer.comparison %}
+{% assign cover_post = site.data.series_index.lcer.zh | first %}
+{% assign cover = cover_post.header.overlay_image | default: cover_post.header.image %}
+<main id="main" class="fr-wrap">
+  {% include editorial-page-head.html kicker="Research / LCER" zh="研究中心" en="Research centre" subtitle=project.en lead_zh=project.description_zh lead_en=project.description_en %}
+  <section class="fr-research-banner{% unless cover %} fr-feature--text{% endunless %}">
+    <div>
+      <p class="fr-eyebrow" lang="en">Flagship Research</p>
+      <h2 data-fr-i18n-zh="{{ project.zh | escape }} · LCER" data-fr-i18n-en="{{ project.en | escape }}">{{ project.zh }} · LCER</h2>
+      <p data-fr-i18n-zh="从家庭现金流出发，追踪税费、社保、福利、住房与教育在整个生命周期中的影响。" data-fr-i18n-en="Trace taxes, social insurance, benefits, housing, and education through a household’s lifetime cash flow.">从家庭现金流出发，追踪税费、社保、福利、住房与教育在整个生命周期中的影响。</p>
+      <a href="#methodology" class="fr-arrow" data-fr-i18n-zh="阅读研究方法" data-fr-i18n-en="Read the method">阅读研究方法</a>
+    </div>
+    {% include editorial-cover.html image=cover loading="eager" %}
+  </section>
+
+  <nav class="fr-research-nav" aria-label="研究中心导航" data-fr-i18n-aria-label-zh="研究中心导航" data-fr-i18n-aria-label-en="Research navigation">
+    <a href="#overview" data-fr-i18n-zh="概览" data-fr-i18n-en="Overview">概览</a>
+    <a href="#countries" data-fr-i18n-zh="国家与城市" data-fr-i18n-en="Country and city cases">国家与城市</a>
+    <a href="#methodology" data-fr-i18n-zh="方法" data-fr-i18n-en="Methods">方法</a>
+    <a href="#sources" data-fr-i18n-zh="数据来源" data-fr-i18n-en="Sources">数据来源</a>
+    <a href="#versions" data-fr-i18n-zh="版本" data-fr-i18n-en="Versions">版本</a>
+  </nav>
+
+  <section class="fr-section fr-research-overview" id="overview">
+    {% include editorial-section-heading.html kicker="Comparative Research" zh="比较研究" en="Comparative research" %}
+    <div class="fr-research-layout">
+      {% if site.data.lcer_sources %}
+        {% include lcer-chart.html comparison=comparison %}
+      {% else %}
+        <p class="fr-chart" data-fr-i18n-zh="可比数据尚未接入。已发表的案例见下方档案。" data-fr-i18n-en="Comparable data is pending. Published case studies are listed below.">可比数据尚未接入。已发表的案例见下方档案。</p>
+      {% endif %}
+      <aside class="fr-method" id="methodology">
+        <p class="fr-eyebrow" lang="en">Methodology</p>
+        <h3 data-fr-i18n-zh="研究口径与估算边界" data-fr-i18n-en="Scope and limitations">研究口径与估算边界</h3>
+        {% if site.data.lcer_sources %}
+          <p data-fr-i18n-zh="{{ comparison.basis.zh | escape }}" data-fr-i18n-en="{{ comparison.basis.en | escape }}">{{ comparison.basis.zh }}</p>
+          <ul>
+            <li data-fr-i18n-zh="{{ comparison.household.zh | escape }}" data-fr-i18n-en="{{ comparison.household.en | escape }}">{{ comparison.household.zh }}</li>
+            <li data-fr-i18n-zh="实际贴现率 {{ comparison.real_discount_rate }}%。" data-fr-i18n-en="{{ comparison.real_discount_rate }}% real discount rate.">实际贴现率 {{ comparison.real_discount_rate }}%。</li>
+            <li data-fr-i18n-zh="{{ comparison.limits.zh | escape }}" data-fr-i18n-en="{{ comparison.limits.en | escape }}">{{ comparison.limits.zh }}</li>
+          </ul>
+        {% endif %}
+        <p data-fr-i18n-zh="跨国统一版本与可比性复核待接入。" data-fr-i18n-en="A harmonized cross-country version and comparability review are pending.">跨国统一版本与可比性复核待接入。</p>
+        <a class="fr-arrow" href="{{ '/about/' | relative_url }}#method" data-fr-i18n-zh="关于研究方法" data-fr-i18n-en="About the research methods">关于研究方法</a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="countries" class="fr-section">
+    {% include editorial-section-heading.html kicker="Country Profiles" zh="国家与城市研究档案" en="Country and city studies" link="/series/lcer/" link_zh="按专题顺序阅读" link_en="Read the series in order" %}
+    {% for language in site.data.series_index.lcer %}
+      {% assign lang = language[0] %}
+      <div class="fr-editorial-grid" data-fr-i18n-block="{{ lang }}" lang="{{ lang }}"{% if lang != 'zh' %} hidden{% endif %}>
+        {% for study in language[1] %}
+          {% assign label = study.series_label | replace: '：', ':' | split: ':' %}
+          <article class="fr-country">
+            <h3>{{ label.first | escape }}</h3>
+            {% if label.size > 1 %}<p>{{ label.last | strip | escape }}</p>{% endif %}
+            <p class="fr-meta"><time datetime="{{ study.date | date_to_xmlschema }}">{{ study.date | date: '%Y-%m-%d' }}</time></p>
+            <a class="fr-arrow" href="{{ study.url | relative_url }}" aria-label="{{ study.title | escape }}">{% if lang == 'en' %}Read the study{% else %}阅读研究{% endif %}</a>
+          </article>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </section>
+
+  <section class="fr-section" id="sources">
+    {% include editorial-section-heading.html kicker="Open Research" zh="数据、方法与版本" en="Data, methods, and versions" %}
+    <div class="fr-editorial-grid fr-research-resources">
+      <article>
+        <h3 data-fr-i18n-zh="定义与计算模型" data-fr-i18n-en="Definition and model">定义与计算模型</h3>
+        {% include lcer-source-link.html field="method_id" zh="查看日本篇的模型设定" en="Read the Japan model assumptions" %}
+        <p><a class="fr-arrow" href="{{ '/series/lcer/' | relative_url }}" data-fr-i18n-zh="浏览其他研究口径" data-fr-i18n-en="Browse methods in other studies">浏览其他研究口径</a></p>
+      </article>
+      <article>
+        <h3 data-fr-i18n-zh="数据与来源" data-fr-i18n-en="Data and sources">数据与来源</h3>
+        {% include lcer-source-link.html field="sources_id" zh="查看日本研究的原始出处" en="See the Japan study’s sources" %}
+        <p data-fr-i18n-zh="公开下载底稿待接入。" data-fr-i18n-en="Downloadable workpapers are pending.">公开下载底稿待接入。</p>
+      </article>
+      <article id="versions">
+        <h3 data-fr-i18n-zh="版本与修订" data-fr-i18n-en="Versions and revisions">版本与修订</h3>
+        {% if site.data.lcer_sources %}
+          {% assign revision_date = comparison.revision | date: '%Y-%m-%d' %}
+          <p data-fr-i18n-zh="图表依据日本篇 {{ revision_date }} 发表版本。" data-fr-i18n-en="The chart uses the Japan paper revision dated {{ revision_date }}.">图表依据日本篇 {{ revision_date }} 发表版本。</p>
+        {% endif %}
+        <p data-fr-i18n-zh="系列修订记录待接入。" data-fr-i18n-en="A series-wide revision log is pending.">系列修订记录待接入。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="fr-section fr-research-resources">
+    {% include editorial-section-heading.html zh="企业研究工具" en="Company research tools" %}
+    <div class="fr-editorial-grid">
+      <a class="fr-arrow" href="{{ '/leaders-scorecard/' | relative_url }}" data-fr-i18n-zh="LEADERS 企业评级" data-fr-i18n-en="LEADERS company scorecard">LEADERS 企业评级</a>
+      <a class="fr-arrow" href="{{ '/darwin-leaders-benchmark/' | relative_url }}" data-fr-i18n-zh="Darwin–LEADERS 对照样本" data-fr-i18n-en="Darwin–LEADERS benchmark">Darwin–LEADERS 对照样本</a>
+    </div>
+  </section>
+</main>

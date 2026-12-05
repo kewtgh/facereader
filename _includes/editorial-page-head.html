@@ -1,0 +1,11 @@
+<header class="fr-editorial-head">
+  <nav class="fr-crumb" aria-label="面包屑" data-fr-i18n-aria-label-zh="面包屑" data-fr-i18n-aria-label-en="Breadcrumb">
+    <a href="{{ '/' | relative_url }}" data-fr-i18n-zh="首页" data-fr-i18n-en="Home">首页</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page" data-fr-i18n-zh="{{ include.zh | escape }}" data-fr-i18n-en="{{ include.en | escape }}">{{ include.zh }}</span>
+  </nav>
+  {% if include.kicker %}<p class="fr-eyebrow" lang="en">{{ include.kicker }}</p>{% endif %}
+  <h1 id="page-title" class="page__title" data-fr-i18n-zh="{{ include.zh | escape }}" data-fr-i18n-en="{{ include.en | escape }}">{{ include.zh }}</h1>
+  {% if include.subtitle %}<p class="fr-channel-subtitle" lang="en">{{ include.subtitle }}</p>{% endif %}
+  {% if include.lead_zh %}<p class="fr-editorial-head__lead" data-fr-i18n-zh="{{ include.lead_zh | escape }}" data-fr-i18n-en="{{ include.lead_en | escape }}">{{ include.lead_zh }}</p>{% endif %}
+</header>

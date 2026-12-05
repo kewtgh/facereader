@@ -196,7 +196,7 @@
     applyLanguage(initialLanguage(), true);
 
     var resetArchive = document.querySelector("[data-fr-archive-reset-path]:not([hidden])");
-    if (resetArchive) window.location.replace(resetArchive.getAttribute("data-fr-archive-reset-path"));
+    if (resetArchive) window.location.replace(resetArchive.getAttribute("data-fr-archive-reset-path") + location.search + location.hash);
 
     document.querySelectorAll("[data-fr-ui-lang-option]").forEach(function (button) {
       button.addEventListener("click", function () {
@@ -204,7 +204,7 @@
         storeLanguage(nextLanguage);
         var archiveReset = document.querySelector('[data-fr-i18n-block="' + nextLanguage + '"][data-fr-archive-reset-path]');
         if (archiveReset) {
-          window.location.assign(archiveReset.getAttribute("data-fr-archive-reset-path"));
+          window.location.assign(archiveReset.getAttribute("data-fr-archive-reset-path") + location.search + location.hash);
           return;
         }
         applyLanguage(nextLanguage);

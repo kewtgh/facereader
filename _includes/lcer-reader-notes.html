@@ -1,0 +1,21 @@
+{% assign study = page.lcer_comparison %}
+{% assign is_english = false %}
+{% if include.lang == 'en' %}{% assign is_english = true %}{% endif %}
+{% if include.variant == 'abstract' %}
+  <section class="fr-abstract">
+    <h2 class="fr-eyebrow">{% if is_english %}Research abstract{% else %}研究摘要{% endif %}</h2>
+    <p>{{ study.household[include.lang] }} {{ study.basis[include.lang] }}</p>
+    <p>{% for city in study.cities %}{{ city[include.lang] }} {{ city.percent }}%{% unless forloop.last %}{% if is_english %}, {% else %}，{% endif %}{% endunless %}{% endfor %}</p>
+  </section>
+{% else %}
+  <aside class="fr-research-rail" aria-labelledby="research-notes">
+    <h2 id="research-notes" class="fr-eyebrow">{% if is_english %}Research notes{% else %}研究资料{% endif %}</h2>
+    <p class="fr-meta">
+      {% if is_english %}Base year{% else %}基准年{% endif %} · {{ study.base_year }}
+      <br>{% if is_english %}Source revision{% else %}发表版本{% endif %} · <time datetime="{{ study.revision }}">{{ study.revision | date: '%Y-%m-%d' }}</time>
+    </p>
+    <a href="#{{ study.method_id[include.lang] | uri_escape }}">{% if is_english %}Model assumptions{% else %}模型设定{% endif %}</a>
+    <a href="#{{ study.results_id[include.lang] | uri_escape }}">{% if is_english %}Results and limitations{% else %}结果与局限{% endif %}</a>
+    <a href="#{{ study.sources_id[include.lang] | uri_escape }}">{% if is_english %}Sources and notes{% else %}数据来源与注释{% endif %}</a>
+  </aside>
+{% endif %}

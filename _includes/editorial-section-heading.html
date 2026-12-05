@@ -1,0 +1,9 @@
+<header class="fr-section-head">
+  <div>
+    {% if include.kicker %}<p class="fr-eyebrow" lang="en">{{ include.kicker }}</p>{% endif %}
+    <h2 data-fr-i18n-zh="{{ include.zh | escape }}" data-fr-i18n-en="{{ include.en | escape }}">{{ include.zh }}</h2>
+  </div>
+  {% if include.link %}
+    <a class="fr-arrow" href="{{ include.link | relative_url }}" data-fr-i18n-zh="{{ include.link_zh | escape }}" data-fr-i18n-en="{{ include.link_en | escape }}">{{ include.link_zh }}</a>
+  {% endif %}
+</header>

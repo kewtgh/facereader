@@ -1,9 +1,9 @@
 {% assign archive_locale = include.locale | default: page.locale | default: site.locale %}
 {% assign archive_lang = archive_locale | slice: 0, 2 %}
-{% assign archive_text = site.data.ui-text[archive_locale] | default: site.data.ui-text[site.locale] %}
 <aside class="fr-archive-rail">
   <section>
-    <h2 data-fr-i18n-zh="专题系列" data-fr-i18n-en="Series">专题系列</h2>
+    <p class="fr-eyebrow" lang="en">Explore More</p>
+    <h2 data-fr-i18n-zh="按专题阅读" data-fr-i18n-en="Read by series">按专题阅读</h2>
     <ul>
       {% for pair in site.data.series %}
         {% assign series_id = pair[0] %}
@@ -27,4 +27,9 @@
       {% endfor %}
     </ul>
   </section>
+  {% unless page.url == '/reading-list/' %}
+    <section>
+      <a class="fr-arrow" href="{{ '/reading-list/' | relative_url }}" data-fr-i18n-zh="稍后阅读" data-fr-i18n-en="Read later">稍后阅读</a>
+    </section>
+  {% endunless %}
 </aside>

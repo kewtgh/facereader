@@ -1,0 +1,10 @@
+# Homepage selection from the previously featured essays.
+home_picks:
+  - Society-OrganizationalDomestication
+  - TheArtofWar-1shiji
+  - Psy-ToBeYourself-1
+
+# The editorial index links to published tags as written, including their aliases.
+concept_tags:
+  zh: [组织驯化, 权力, 制度成本, 领导力, 心理, 孙子兵法]
+  en: [Social Commentary, Institutional Costs, Household Wealth, Social Security, LCER, Wealth Distribution]

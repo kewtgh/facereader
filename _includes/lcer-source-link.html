@@ -1,0 +1,6 @@
+{%- for source_pair in site.data.lcer_sources -%}
+  {%- assign source_lang = source_pair[0] -%}
+  {%- assign source = source_pair[1] -%}
+  {%- assign fragment = site.data.lcer.comparison[include.field][source_lang] -%}
+  <a class="fr-arrow" data-fr-i18n-block="{{ source_lang }}" lang="{{ source_lang }}" href="{{ source.url | relative_url }}#{{ fragment | uri_escape }}"{% if source_lang != 'zh' %} hidden{% endif %}>{% if source_lang == 'en' %}{{ include.en }}{% else %}{{ include.zh }}{% endif %}</a>
+{%- endfor -%}

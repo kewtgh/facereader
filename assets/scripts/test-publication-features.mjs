@@ -1,3 +1,4 @@
+import { selectUiLanguage } from "./browser-language.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -24,7 +25,7 @@ export async function testPublicationFeatures({ browser, base, root, output }) {
     await page.goto(base + "/categories/#" + encodeURIComponent(key));
     await ready();
     for (const language of ["zh", "en", "zh"]) {
-      await page.locator(`[data-fr-ui-lang-option="${language}"]`).click();
+      await selectUiLanguage(page, language);
       await ready();
       const cards = page.locator("#category-detail-posts li");
       assert.equal(await cards.count(), expected(language).length);
@@ -56,7 +57,7 @@ export async function testPublicationFeatures({ browser, base, root, output }) {
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       for (const language of ["zh", "en"]) {
-        await page.locator(`[data-fr-ui-lang-option="${language}"]`).click();
+        await selectUiLanguage(page, language);
         await ready();
         await page.evaluate(() => document.fonts.ready);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));

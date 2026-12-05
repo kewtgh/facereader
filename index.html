@@ -1,5 +1,5 @@
 ---
-layout: splash
+layout: default
 permalink: /
 hidden: true
 title: "FaceReader-企业观察"
@@ -8,304 +8,65 @@ title_i18n:
   en: "Reading Companies and the World Through People"
 description: 从“人”出发解读企业与时代：识人、阅相与管理经典，观察组织气质与决策逻辑。
 sitemap: true
-
 header:
   overlay_image: /assets/img/page-header-image-vision10.jpg
-  overlay_filter: "rgba(51, 117, 255, 0.5)"
-  actions:
-    - label_key: "home_hero_primary_action"
-      url: "/posts/"
-      class: "btn--primary"
-    - label_key: "home_hero_secondary_action"
-      url: "/tags/"
-      class: "btn--secondary"
-
-excerpt_key: "home_hero_excerpt"
-
-feature_row:
-  - image_path: /assets/img/page-header-image-wit-500x300.jpg
-    alt: "创始人和团队的剪影"
-    title_key: "home_section_company_analysis"
-    excerpt_key: "home_section_company_intro"
-    url: "/categories/#阅相识人"
-    btn_class: "btn--primary"
-    btn_label_key: "home_btn_view_company_analysis"
-
-  - image_path: /assets/img/page-header-image-tech4-500x300.jpg
-    alt: "管理与商业经典书的封面"
-    title_key: "home_section_classic_reviews"
-    excerpt_key: "home_section_classic_intro"
-    url: "/categories/#经典解读"
-    btn_class: "btn--primary"
-    btn_label_key: "home_btn_view_classic_reviews"
-
-  - image_path: /assets/img/page-header-image-eye4-500x300.jpg
-    alt: "人物侧影与城市轮廓"
-    title_key: "home_section_personal_growth"
-    excerpt_key: "home_section_growth_intro"
-    url: "/categories/#人格成长"
-    btn_class: "btn--primary"
-    btn_label_key: "home_btn_view_personal_growth"
 ---
-
-{%- assign locale = page.locale | default: site.locale -%}
-{%- assign t = site.data['ui-text'][locale] | default: site.data['ui-text'][site.locale] -%}
-
-{%- comment -%} 顶部三张栏目卡片 {%- endcomment -%}
-{% include feature_row locale=locale class="feature__wrapper--home-primary" %}
-
-{%- comment -%} 从这里开始（阅读路径） {%- endcomment -%}
-<section class="home-section home-section--start-here">
-  <header class="home-section__header">
-    <h2 class="home-section__title" data-fr-i18n-key="home_start_here_title">{{ t.home_start_here_title }}</h2>
-    <p class="home-section__desc" data-fr-i18n-key="home_start_here_desc">{{ t.home_start_here_desc }}</p>
+{% assign project = site.data.series.lcer %}
+{% assign research = site.data.navigation.main | where: 'id', 'research' | first %}
+{% assign about = site.pages | where: 'url', '/about/' | first %}
+<main id="main" class="fr-wrap">
+  <header class="fr-home-head">
+    <p class="fr-eyebrow" lang="en">Independent Writing &amp; Research</p>
+    <h1 id="page-title" data-fr-i18n-zh="{{ page.title_i18n.zh | escape }}" data-fr-i18n-en="{{ page.title_i18n.en | escape }}">{{ page.title_i18n.zh }}</h1>
+    <p data-fr-i18n-zh="{{ about.excerpt_i18n.zh | escape }}" data-fr-i18n-en="{{ about.excerpt_i18n.en | escape }}">{{ about.excerpt_i18n.zh }}</p>
   </header>
 
-  <div class="entries-grid">
-    <article class="archive__item archive__item--home-card">
-      <div class="archive__item-teaser--home">
-        <img src="/assets/img/page-header-image-eye2-teaser.jpg" alt="{{ t.home_path_company_title }}" width="500" height="300" loading="lazy" decoding="async" data-fr-i18n-alt-key="home_path_company_title">
-      </div>
-      <h3 class="archive__item-title" data-fr-i18n-key="home_path_company_title">{{ t.home_path_company_title }}</h3>
-      <p class="archive__item-excerpt" data-fr-i18n-key="home_path_company_desc_1">{{ t.home_path_company_desc_1 }}</p>
-      <div class="home-chips">
-        <span class="home-chips__label" data-fr-i18n-key="home_recommended_entry" data-fr-i18n-suffix-zh="：" data-fr-i18n-suffix-en=":">{{ t.home_recommended_entry }}：</span>
-        <a class="home-chip" href="{{ '/categories/' | relative_url }}#阅相识人" data-fr-i18n-key="home_link_company_category">{{ t.home_link_company_category }}</a>
-        <a class="home-chip" href="{{ '/tags/' | relative_url }}?tag={{ 'CEO' | uri_escape }}#current-tag-anchor" data-fr-i18n-key="home_link_tag_ceo">{{ t.home_link_tag_ceo }}</a>
-        <a class="home-chip" href="{{ '/tags/' | relative_url }}?tag={{ '通用电气' | uri_escape }}#current-tag-anchor" data-fr-i18n-key="home_link_tag_cg">{{ t.home_link_tag_cg }}</a>
-      </div>
-    </article>
+  {% include editorial-feature.html project=project url=research.url variant="home" %}
 
-    <article class="archive__item archive__item--home-card">
-      <div class="archive__item-teaser--home">
-        <img src="/assets/img/page-content-image-wide-people4-teaser.jpg" alt="{{ t.home_path_org_title }}" width="500" height="300" loading="lazy" decoding="async" data-fr-i18n-alt-key="home_path_org_title">
-      </div>
-      <h3 class="archive__item-title" data-fr-i18n-key="home_path_org_title">{{ t.home_path_org_title }}</h3>
-      <p class="archive__item-excerpt" data-fr-i18n-key="home_path_org_desc_1">{{ t.home_path_org_desc_1 }}</p>
-      <div class="home-chips">
-        <span class="home-chips__label" data-fr-i18n-key="home_recommended_entry" data-fr-i18n-suffix-zh="：" data-fr-i18n-suffix-en=":">{{ t.home_recommended_entry }}：</span>
-        <a class="home-chip" href="{{ '/tags/' | relative_url }}?tag={{ '领导力' | uri_escape }}#current-tag-anchor" data-fr-i18n-key="home_link_category_mgmt">{{ t.home_link_category_mgmt }}</a>
-        <a class="home-chip" href="{{ '/tags/' | relative_url }}?tag={{ '中小企业的经营之道' | uri_escape }}#current-tag-anchor" data-fr-i18n-key="home_link_tag_leadership">{{ t.home_link_tag_leadership }}</a>
-        <a class="home-chip" href="{{ '/tags/' | relative_url }}?tag={{ '专业化管理' | uri_escape }}#current-tag-anchor" data-fr-i18n-key="home_link_tag_prof_mgmt">{{ t.home_link_tag_prof_mgmt }}</a>
-      </div>
-    </article>
+  <section class="fr-section">
+    {% include editorial-section-heading.html kicker="Selected Essays" zh="编辑推荐" en="Selected essays" link="/posts/" link_zh="浏览全部文章" link_en="Browse all articles" %}
+    <div class="fr-editorial-grid" data-fr-i18n-block="zh" lang="zh-CN">
+      {% for slug in site.data.editorial.home_picks %}
+        {% assign post = site.data.posts_by_language.zh | where: 'slug', slug | first %}
+        {% if post %}{% include editorial-story.html post=post %}{% endif %}
+      {% endfor %}
+    </div>
+    <div class="fr-editorial-grid" data-fr-i18n-block="en" lang="en-US" hidden>
+      {% assign english_picks = site.data.posts_by_language.en | where_exp: 'entry', 'entry.series != "lcer"' %}
+      {% for post in english_picks limit:3 %}{% include editorial-story.html post=post %}{% endfor %}
+    </div>
+  </section>
 
-    <article class="archive__item archive__item--home-card">
-      <div class="archive__item-teaser--home">
-        <img src="/assets/img/page-header-image-tech5-teaser.jpg" alt="{{ t.home_path_industry_title }}" width="500" height="300" loading="lazy" decoding="async" data-fr-i18n-alt-key="home_path_industry_title">
-      </div>
-      <h3 class="archive__item-title" data-fr-i18n-key="home_path_industry_title">{{ t.home_path_industry_title }}</h3>
-      <p class="archive__item-excerpt" data-fr-i18n-key="home_path_industry_desc_1">{{ t.home_path_industry_desc_1 }}</p>
-      <div class="home-chips">
-        <span class="home-chips__label" data-fr-i18n-key="home_recommended_entry" data-fr-i18n-suffix-zh="：" data-fr-i18n-suffix-en=":">{{ t.home_recommended_entry }}：</span>
-        <a class="home-chip" href="{{ '/tags/' | relative_url }}?tag={{ '新能源汽车' | uri_escape }}#current-tag-anchor" data-fr-i18n-key="home_link_category_ai">{{ t.home_link_category_ai }}</a>
-        <a class="home-chip" href="{{ '/tags/' | relative_url }}?tag={{ '人工智能' | uri_escape }}#current-tag-anchor" data-fr-i18n-key="home_link_tag_ai">{{ t.home_link_tag_ai }}</a>
-        <a class="home-chip" href="{{ '/tags/' | relative_url }}?tag={{ '半导体' | uri_escape }}#current-tag-anchor" data-fr-i18n-key="home_link_category_chip">{{ t.home_link_category_chip }}</a>
-      </div>
-    </article>
+  <section class="fr-section" id="fields">
+    {% include editorial-section-heading.html kicker="Explore by Theme" zh="六个阅读主题" en="Six reading themes" link="/categories/" link_zh="阅读地图" link_en="Reading map" %}
+    {% include editorial-topic-grid.html %}
+  </section>
 
-    <article class="archive__item archive__item--home-card">
-      <div class="archive__item-teaser--home">
-        <img src="/assets/img/page-header-image-tolive-teaser.jpg" alt="{{ t.home_path_society_title }}" width="500" height="300" loading="lazy" decoding="async" data-fr-i18n-alt-key="home_path_society_title">
-      </div>
-      <h3 class="archive__item-title" data-fr-i18n-key="home_path_society_title">{{ t.home_path_society_title }}</h3>
-      <p class="archive__item-excerpt" data-fr-i18n-key="home_path_society_desc_1">{{ t.home_path_society_desc_1 }}</p>
-      <div class="home-chips">
-        <span class="home-chips__label" data-fr-i18n-key="home_recommended_entry" data-fr-i18n-suffix-zh="：" data-fr-i18n-suffix-en=":">{{ t.home_recommended_entry }}：</span>
-        <a class="home-chip" href="{{ '/tags/' | relative_url }}?tag={{ '社会评论' | uri_escape }}#current-tag-anchor" data-fr-i18n-key="home_link_category_society">{{ t.home_link_category_society }}</a>
-        <a class="home-chip" href="{{ '/tags/' | relative_url }}?tag={{ '热点事件' | uri_escape }}#current-tag-anchor" data-fr-i18n-key="home_link_tag_hot">{{ t.home_link_tag_hot }}</a>
-        <a class="home-chip" href="{{ '/tags/' | relative_url }}?tag={{ '权力' | uri_escape }}#current-tag-anchor" data-fr-i18n-key="home_link_tag_commentary">{{ t.home_link_tag_commentary }}</a>
-      </div>
-    </article>
-
-    <article class="archive__item archive__item--home-card">
-      <div class="archive__item-teaser--home">
-        <img src="/assets/img/sunzi-teaser.jpg" alt="{{ t.home_path_classics_title }}" width="500" height="300" loading="lazy" decoding="async" data-fr-i18n-alt-key="home_path_classics_title">
-      </div>
-      <h3 class="archive__item-title" data-fr-i18n-key="home_path_classics_title">{{ t.home_path_classics_title }}</h3>
-      <p class="archive__item-excerpt" data-fr-i18n-key="home_path_classics_desc_1">{{ t.home_path_classics_desc_1 }}</p>
-      <div class="home-chips">
-        <span class="home-chips__label" data-fr-i18n-key="home_recommended_entry" data-fr-i18n-suffix-zh="：" data-fr-i18n-suffix-en=":">{{ t.home_recommended_entry }}：</span>
-        <a class="home-chip" href="{{ '/categories/' | relative_url }}#经典解读" data-fr-i18n-key="home_link_category_classics">{{ t.home_link_category_classics }}</a>
-        <a class="home-chip" href="{{ '/categories/' | relative_url }}#孙子兵法" data-fr-i18n-key="home_link_category_sunzi">{{ t.home_link_category_sunzi }}</a>
-      </div>
-    </article>
-
-    <article class="archive__item archive__item--home-card">
-      <div class="archive__item-teaser--home">
-        <img src="/assets/img/unsplash-image-10-teaser.jpg" alt="{{ t.home_path_life_title }}" width="500" height="300" loading="lazy" decoding="async" data-fr-i18n-alt-key="home_path_life_title">
-      </div>
-      <h3 class="archive__item-title" data-fr-i18n-key="home_path_life_title">{{ t.home_path_life_title }}</h3>
-      <p class="archive__item-excerpt" data-fr-i18n-key="home_path_life_desc_1">{{ t.home_path_life_desc_1 }}</p>
-      <div class="home-chips">
-        <span class="home-chips__label" data-fr-i18n-key="home_recommended_entry" data-fr-i18n-suffix-zh="：" data-fr-i18n-suffix-en=":">{{ t.home_recommended_entry }}：</span>
-        <a class="home-chip" href="{{ '/categories/' | relative_url }}#人格成长" data-fr-i18n-key="home_link_category_growth">{{ t.home_link_category_growth }}</a>
-        <a class="home-chip" href="{{ '/tags/' | relative_url }}?tag={{ '成长' | uri_escape }}#current-tag-anchor" data-fr-i18n-key="home_link_tag_growth">{{ t.home_link_tag_growth }}</a>
-        <a class="home-chip" href="{{ '/tags/' | relative_url }}?tag={{ '心理学' | uri_escape }}#current-tag-anchor" data-fr-i18n-key="home_link_tag_psy">{{ t.home_link_tag_psy }}</a>
-      </div>
-    </article>
-  </div>
-</section>
-
-{% include home-cta.html locale=locale %}
-
-{%- comment -%} 代表作精选（4 篇） {%- endcomment -%}
-<section class="home-section home-section--picks">
-  <header class="home-section__header">
-    <h2 class="home-section__title" data-fr-i18n-key="home_picks_title">{{ t.home_picks_title }}</h2>
-    <p class="home-section__desc" data-fr-i18n-key="home_picks_desc">{{ t.home_picks_desc }}</p>
-  </header>
-
-  <div class="entries-grid">
-    {% for i in (1..4) %}
-      {%- assign url_key = 'home_pick_' | append: i | append: '_url' -%}
-      {%- assign title_key = 'home_pick_' | append: i | append: '_title' -%}
-      {%- assign excerpt_key = 'home_pick_' | append: i | append: '_excerpt' -%}
-
-      {%- assign pick_url_raw = t[url_key] | default: '/posts/' -%}
-      {%- assign pick_title = t[title_key] | default: '' -%}
-      {%- assign pick_excerpt = t[excerpt_key] | default: '' -%}
-
-      {%- comment -%}
-        Build 2 URL forms:
-        - with baseurl (what you put in ui-text, e.g. /docs/...)
-        - without baseurl (what item.url usually is, e.g. /阅相识人/...)
-      {%- endcomment -%}
-      {%- assign base = site.baseurl | default: '' -%}
-      {%- assign pick_url_nobase = pick_url_raw -%}
-      {%- if base != '' and pick_url_raw contains base -%}
-        {%- assign pick_url_nobase = pick_url_raw | remove_first: base -%}
-      {%- endif -%}
-
-      {%- comment -%} encode per path segment (keep "/") for BOTH forms {%- endcomment -%}
-      {%- assign _parts = pick_url_raw | split: '/' -%}
-      {%- assign pick_url_encoded = '' -%}
-      {%- for _p in _parts -%}
-        {%- if _p == '' -%}{%- continue -%}{%- endif -%}
-        {%- assign _p_escaped = _p | uri_escape -%}
-        {%- assign pick_url_encoded = pick_url_encoded | append: '/' | append: _p_escaped -%}
-      {%- endfor -%}
-
-      {%- assign _parts2 = pick_url_nobase | split: '/' -%}
-      {%- assign pick_url_nobase_encoded = '' -%}
-      {%- for _p2 in _parts2 -%}
-        {%- if _p2 == '' -%}{%- continue -%}{%- endif -%}
-        {%- assign _p2_escaped = _p2 | uri_escape -%}
-        {%- assign pick_url_nobase_encoded = pick_url_nobase_encoded | append: '/' | append: _p2_escaped -%}
-      {%- endfor -%}
-
-      {%- comment -%} trailing slash variants (slice-based) {%- endcomment -%}
-      {%- assign pick_raw_slash = pick_url_raw -%}
-      {%- assign pick_raw_last = pick_raw_slash | slice: -1, 1 -%}
-      {%- unless pick_raw_last == '/' -%}
-        {%- assign pick_raw_slash = pick_raw_slash | append: '/' -%}
-      {%- endunless -%}
-
-      {%- assign pick_enc_slash = pick_url_encoded -%}
-      {%- assign pick_enc_last = pick_enc_slash | slice: -1, 1 -%}
-      {%- unless pick_enc_last == '/' -%}
-        {%- assign pick_enc_slash = pick_enc_slash | append: '/' -%}
-      {%- endunless -%}
-
-      {%- assign pick_nb_slash = pick_url_nobase -%}
-      {%- assign pick_nb_last = pick_nb_slash | slice: -1, 1 -%}
-      {%- unless pick_nb_last == '/' -%}
-        {%- assign pick_nb_slash = pick_nb_slash | append: '/' -%}
-      {%- endunless -%}
-
-      {%- assign pick_nb_enc_slash = pick_url_nobase_encoded -%}
-      {%- assign pick_nb_enc_last = pick_nb_enc_slash | slice: -1, 1 -%}
-      {%- unless pick_nb_enc_last == '/' -%}
-        {%- assign pick_nb_enc_slash = pick_nb_enc_slash | append: '/' -%}
-      {%- endunless -%}
-
-      {%- assign pick_doc = '' -%}
-
-      {%- comment -%}
-        Match helper:
-        compare against both item.url (no baseurl) and item.url|relative_url (with baseurl)
-      {%- endcomment -%}
-
-      {%- comment -%} 1) POSTS first {%- endcomment -%}
-      {%- for post in site.posts -%}
-        {%- assign u1 = post.url -%}
-        {%- assign u2 = post.url | relative_url -%}
-        {%- if u1 == pick_url_nobase or u1 == pick_nb_slash or u1 == pick_url_nobase_encoded or u1 == pick_nb_enc_slash
-           or u2 == pick_url_raw or u2 == pick_raw_slash or u2 == pick_url_encoded or u2 == pick_enc_slash -%}
-          {%- assign pick_doc = post -%}
-          {%- break -%}
-        {%- endif -%}
-      {%- endfor -%}
-
-      {%- comment -%} 2) documents {%- endcomment -%}
-      {%- if pick_doc == blank -%}
-        {%- for d in site.documents -%}
-          {%- assign u1 = d.url -%}
-          {%- assign u2 = d.url | relative_url -%}
-          {%- if u1 == pick_url_nobase or u1 == pick_nb_slash or u1 == pick_url_nobase_encoded or u1 == pick_nb_enc_slash
-             or u2 == pick_url_raw or u2 == pick_raw_slash or u2 == pick_url_encoded or u2 == pick_enc_slash -%}
-            {%- assign pick_doc = d -%}
-            {%- break -%}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endif -%}
-
-      {%- comment -%} 3) pages {%- endcomment -%}
-      {%- if pick_doc == blank -%}
-        {%- for p in site.pages -%}
-          {%- assign u1 = p.url -%}
-          {%- assign u2 = p.url | relative_url -%}
-          {%- if u1 == pick_url_nobase or u1 == pick_nb_slash or u1 == pick_url_nobase_encoded or u1 == pick_nb_enc_slash
-             or u2 == pick_url_raw or u2 == pick_raw_slash or u2 == pick_url_encoded or u2 == pick_enc_slash -%}
-            {%- assign pick_doc = p -%}
-            {%- break -%}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endif -%}
-
-      {%- comment -%} teaser priority {%- endcomment -%}
-      {%- assign teaser = '' -%}
-      {%- if pick_doc -%}
-        {%- assign teaser = pick_doc.header.teaser
-          | default: pick_doc.teaser
-          | default: pick_doc.header.overlay_image
-          | default: pick_doc.image -%}
-      {%- endif -%}
-      {%- assign teaser = teaser | default: '/assets/img/page-header-image-vision10.jpg' -%}
-
-      <article class="archive__item archive__item--home-card">
-        <div class="archive__item-teaser archive__item-teaser--home">
-          <img src="{{ teaser | relative_url }}" alt="{{ pick_title | escape }}" loading="lazy" decoding="async" data-fr-i18n-alt-key="{{ title_key }}">
+  <section class="fr-section fr-home-split home-section--posts">
+    <div>
+      {% include editorial-section-heading.html kicker="Latest Writing" zh="最近更新" en="Latest writing" link="/posts/" link_zh="查看全部" link_en="View all" %}
+      {% for language_posts in site.data.posts_by_language %}
+        {% assign lang = language_posts[0] %}
+        <div data-fr-i18n-block="{{ lang }}" lang="{{ lang }}"{% if lang != 'zh' %} hidden{% endif %}>
+          {% for post in language_posts[1] limit:8 %}
+            {% include reading-card.html post=post show_pillar=true compact=true %}
+          {% endfor %}
         </div>
+      {% endfor %}
+    </div>
+    <aside class="fr-home-about">
+      <p class="fr-eyebrow" lang="en">About the Publication</p>
+      <h2 data-fr-i18n-zh="关于 FaceReader" data-fr-i18n-en="About FaceReader">关于 FaceReader</h2>
+      <p data-fr-i18n-zh="{{ about.excerpt_i18n.zh | escape }}" data-fr-i18n-en="{{ about.excerpt_i18n.en | escape }}">{{ about.excerpt_i18n.zh }}</p>
+      <a class="fr-arrow" href="{{ '/about/' | relative_url }}" data-fr-i18n-zh="关于作者" data-fr-i18n-en="About the author">关于作者</a>
+    </aside>
+  </section>
 
-        <h3 class="archive__item-title">
-          <a href="{{ pick_url_raw | relative_url }}" data-fr-i18n-key="{{ title_key }}">{{ pick_title }}</a>
-        </h3>
-
-        <p class="archive__item-excerpt" data-fr-i18n-key="{{ excerpt_key }}">{{ pick_excerpt }}</p>
-      </article>
-    {% endfor %}
-  </div>
-</section>
-
-{%- comment -%} 最近更新 {%- endcomment -%}
-<section class="home-section home-section--posts">
-  <header class="home-section__header">
-    <h2 class="home-section__title" data-fr-i18n-key="home_recent_updates">{{ t.home_recent_updates }}</h2>
-    <a class="home-section__more" href="{{ '/posts/' | relative_url }}">
-      <span data-fr-i18n-key="home_view_all_posts" data-fr-i18n-suffix=" →">{{ t.home_view_all_posts }} →</span>
-    </a>
-  </header>
-
-  {% assign entries_layout = 'grid' %}
-  {% for language_posts in site.data.posts_by_language %}
-  {% assign recent_lang = language_posts[0] %}
-  {% assign recent_locale = 'zh-CN' %}
-  {% if recent_lang == 'en' %}{% assign recent_locale = 'en-US' %}{% endif %}
-  <div class="entries-{{ entries_layout }}" data-fr-i18n-block="{{ recent_lang }}" lang="{{ recent_locale }}"{% if recent_lang != 'zh' %} hidden{% endif %}>
-    {% for post in language_posts[1] limit: 8 %}
-      {% include archive-single.html locale=recent_locale type=entries_layout %}
-    {% endfor %}
-  </div>
-  {% endfor %}
-</section>
+  <section class="fr-reading-callout">
+    <div>
+      <h2 data-fr-i18n-zh="从这里开始读" data-fr-i18n-en="Start reading">从这里开始读</h2>
+      <p data-fr-i18n-zh="按主题、系列和关键词探索文章。" data-fr-i18n-en="Find articles by theme, series, and keyword.">按主题、系列和关键词探索文章。</p>
+    </div>
+    <a class="fr-button fr-button--outline" href="{{ '/series/' | relative_url }}#fields" data-fr-i18n-zh="探索阅读地图 →" data-fr-i18n-en="Explore the reading map →">探索阅读地图 →</a>
+  </section>
+</main>

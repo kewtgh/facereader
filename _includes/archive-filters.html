@@ -1,0 +1,12 @@
+<div class="fr-archive-tools" data-fr-archive-tools hidden>
+  <div class="fr-archive-chips" role="group" aria-label="按主题筛选" data-fr-i18n-aria-label-zh="按主题筛选" data-fr-i18n-aria-label-en="Filter by theme">
+    <button type="button" data-topic="" aria-pressed="true" data-fr-i18n-zh="全部" data-fr-i18n-en="All">全部</button>
+    {% for pillar in site.data.editorial_pillars %}
+      <button type="button" data-topic="{{ pillar.id }}" aria-pressed="false" data-fr-i18n-zh="{{ pillar.zh | escape }}" data-fr-i18n-en="{{ pillar.en | escape }}">{{ pillar.zh }}</button>
+    {% endfor %}
+  </div>
+  <form role="search" aria-label="归档筛选" data-fr-i18n-aria-label-zh="归档筛选" data-fr-i18n-aria-label-en="Archive filter">
+    <label class="visually-hidden" for="archive-filter" data-fr-i18n-zh="按标题、摘要或标签筛选" data-fr-i18n-en="Filter by title, excerpt, or tag">按标题、摘要或标签筛选</label>
+    <input id="archive-filter" type="search" name="q" maxlength="120" autocomplete="off" placeholder="搜索文章归档" data-fr-i18n-placeholder-zh="搜索文章归档" data-fr-i18n-placeholder-en="Search the archive">
+  </form>
+</div>

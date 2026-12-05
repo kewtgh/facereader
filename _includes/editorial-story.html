@@ -1,0 +1,17 @@
+{% assign entry = include.post %}
+{% assign entry_image = entry.header.overlay_image | default: entry.header.image | default: entry.header.teaser %}
+{% assign entry_lang = entry.article_language %}
+{% assign entry_locale = entry.locale | default: site.locale %}
+{% assign pillar = site.data.editorial_pillars | where: 'id', entry.editorial_pillar | first %}
+<article class="fr-story">
+  <a href="{{ entry.url | relative_url }}">
+    {% include editorial-cover.html image=entry_image %}
+    {% if pillar %}<p class="fr-eyebrow">{{ pillar[entry_lang] }}</p>{% endif %}
+    <h3>{{ entry.title | markdownify | strip_html | strip_newlines }}</h3>
+  </a>
+  {% if entry.catalog_excerpt != blank %}<p class="fr-story__summary">{{ entry.catalog_excerpt | truncate: 112 | escape }}</p>{% endif %}
+  <p class="fr-meta">
+    <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: '%Y-%m-%d' }}</time>
+    {% if entry.read_time %}<span aria-hidden="true"> · </span>{{ entry.reading_minutes }} {{ site.data.ui-text[entry_locale].minute_read }}{% endif %}
+  </p>
+</article>

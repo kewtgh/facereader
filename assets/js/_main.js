@@ -15,43 +15,6 @@ $(document).ready(function () {
     $button.toggleClass("open", shouldOpen).attr("aria-expanded", String(shouldOpen));
   });
 
-  var $searchContent = $(".search-content");
-  var $initialContent = $(".initial-content");
-  var $searchToggle = $(".search__toggle");
-
-  function setSearchVisibility(isVisible) {
-    $searchContent
-      .toggleClass("is--visible", isVisible)
-      .attr("aria-hidden", String(!isVisible));
-    $initialContent
-      .toggleClass("is--hidden", isVisible)
-      .attr("aria-hidden", String(isVisible));
-    $searchToggle.attr("aria-expanded", String(isVisible));
-    if (isVisible) {
-      document.dispatchEvent(new CustomEvent("facereader:search-open"));
-    }
-  }
-
-  // Close search screen with Esc key
-  $(document).keyup(function (e) {
-    if ((e.key === "Escape" || e.keyCode === 27) && $searchContent.hasClass("is--visible")) {
-      setSearchVisibility(false);
-      $searchToggle.first().trigger("focus");
-    }
-  });
-
-  // Search toggle
-  $searchToggle.on("click", function () {
-    var shouldOpen = !$searchContent.hasClass("is--visible");
-    setSearchVisibility(shouldOpen);
-    if (shouldOpen) {
-      // Wait for the opening transition before moving focus.
-      setTimeout(function () {
-        $searchContent.find("input").first().trigger("focus");
-      }, 400);
-    }
-  });
-
   // Smooth scrolling
   var scroll = new SmoothScroll('a[href*="#"]', {
     // Footnote IDs may contain colons/unicode. Keep their native fragment navigation

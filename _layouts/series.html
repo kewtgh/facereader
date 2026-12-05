@@ -4,21 +4,17 @@ layout: archive
 {% assign series_locale = page.locale | default: site.locale %}
 {% assign series_lang = series_locale | slice: 0, 2 %}
 {% assign current_series = site.data.series[page.series_id] %}
+{% if current_series %}
 <header class="fr-editorial-head fr-series-head">
   <span class="fr-editorial-head__kicker">Series / 阅读路径</span>
   <h1 id="page-title" class="page__title" data-fr-i18n-zh="{{ page.title_i18n.zh | default: page.title | escape }}" data-fr-i18n-en="{{ page.title_i18n.en | default: page.title | escape }}">{{ page.title }}</h1>
-  {% if current_series %}
-    <p class="fr-editorial-head__lead" data-fr-i18n-zh="{{ current_series.description_zh | escape }}" data-fr-i18n-en="{{ current_series.description_en | escape }}">{{ current_series.description_zh }}</p>
-  {% else %}
-    <p class="fr-editorial-head__lead" data-fr-i18n-zh="专题不是分类，而是一条从第一篇延伸到下一篇的阅读路径。" data-fr-i18n-en="A series is a reading path, connecting one essay to the next.">专题不是分类，而是一条从第一篇延伸到下一篇的阅读路径。</p>
-  {% endif %}
+  <p class="fr-editorial-head__lead" data-fr-i18n-zh="{{ current_series.description_zh | escape }}" data-fr-i18n-en="{{ current_series.description_en | escape }}">{{ current_series.description_zh }}</p>
   <nav class="fr-editorial-head__nav" aria-label="Series navigation">
-    <a href="{{ '/series/' | relative_url }}"{% unless current_series %} aria-current="page"{% endunless %} data-fr-i18n-zh="全部专题" data-fr-i18n-en="All series">全部专题</a>
+    <a href="{{ '/series/' | relative_url }}" data-fr-i18n-zh="全部专题" data-fr-i18n-en="All series">全部专题</a>
     <a href="{{ '/categories/' | relative_url }}" data-fr-i18n-zh="阅读地图" data-fr-i18n-en="Reading map">阅读地图</a>
   </nav>
 </header>
 
-{% if current_series %}
   {% assign series_posts = site.data.series_index[page.series_id].zh %}
   {% assign english_posts = site.data.series_index[page.series_id].en %}
   {% assign bilingual_series = false %}
@@ -61,29 +57,5 @@ layout: archive
     {% endif %}
   </section>
 {% else %}
-  <section class="fr-series-overview" aria-label="Series">
-    {% for pair in site.data.series %}
-      {% assign series_id = pair[0] %}
-      {% assign series = pair[1] %}
-      {% assign series_posts = site.data.series_index[series_id].zh %}
-      {% if series_posts.size == 0 %}{% assign series_posts = site.data.series_index[series_id].en %}{% endif %}
-      {% assign featured_post = series_posts | first %}
-      {% assign featured_image = featured_post.header.teaser | default: featured_post.header.overlay_image | default: site.teaser %}
-      <article class="fr-series-overview__item">
-        <span class="fr-pillar__number">{{ forloop.index | prepend: '0' | slice: -2, 2 }} / SERIES</span>
-        <h2><a href="{{ series.url | relative_url }}" data-fr-i18n-zh="{{ series.zh | escape }}" data-fr-i18n-en="{{ series.en | escape }}">{{ series.zh }}</a></h2>
-        <p data-fr-i18n-zh="{{ series.description_zh | escape }}" data-fr-i18n-en="{{ series.description_en | escape }}">{{ series.description_zh }}</p>
-        {% if featured_post %}
-          <a class="fr-pillar__preview" href="{{ series.url | relative_url }}">
-            {% if featured_image %}<img src="{{ featured_image | relative_url }}" alt="" loading="lazy" decoding="async">{% endif %}
-            <span class="fr-pillar__preview-copy">
-              <small data-fr-i18n-zh="从这里开始 · {{ series_posts.size }} 篇" data-fr-i18n-en="Start here · {{ series_posts.size }} essays">从这里开始 · {{ series_posts.size }} 篇</small>
-              <strong>{{ featured_post.title | escape }}</strong>
-            </span>
-          </a>
-        {% endif %}
-        <a class="fr-series-overview__more" href="{{ series.url | relative_url }}" data-fr-i18n-zh="查看完整专题 →" data-fr-i18n-en="View full series →">查看完整专题 →</a>
-      </article>
-    {% endfor %}
-  </section>
+  {% include editorial-topics.html %}
 {% endif %}

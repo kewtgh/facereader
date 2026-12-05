@@ -11,6 +11,7 @@ const env = {
 
 const command = process.env.RUBY || "ruby";
 const args = ["-S", "bundle", "exec", "ruby", "-EUTF-8", "-S", "jekyll", "build"];
+if (process.env.FR_SITE_ROOT) args.push("--destination", process.env.FR_SITE_ROOT);
 
 let child;
 

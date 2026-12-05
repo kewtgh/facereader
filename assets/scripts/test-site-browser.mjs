@@ -1,3 +1,4 @@
+import { selectUiLanguage } from "./browser-language.mjs";
 // Run after site:build. Uses an installed Playwright; does not download browsers.
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -6,6 +7,7 @@ import http from "node:http";
 import { createRequire } from "node:module";
 import { testPublicationFeatures } from "./test-publication-features.mjs";
 import { testReadingFeatures } from "./test-reading-features.mjs";
+import { testEditorialFeatures } from "./test-editorial-features.mjs";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const root = path.resolve(process.env.FR_SITE_ROOT || "_site");
@@ -76,7 +78,7 @@ try {
     assert.equal(await visitorPage.locator('.home-section--posts .archive__item:visible').evaluateAll((cards, language) => cards.every(card => card.lang.startsWith(language)), scenario.expected), true);
     if (!scenario.blockedStorage && !scenario.stored) assert.equal(await visitorPage.evaluate(() => localStorage.getItem('facereader.uiLanguage')), null);
     if (scenario.blockedStorage) {
-      await visitorPage.locator('[data-fr-ui-lang-option="en"]').click();
+      await selectUiLanguage(visitorPage, "en");
       assert.equal(await visitorPage.locator('html').getAttribute('data-fr-ui-lang'), 'en');
     }
     await visitor.close();
@@ -114,7 +116,7 @@ try {
     await page.setViewportSize({ width, height: 900 });
     for (const language of ['zh', 'en']) {
       await goto('/posts/');
-      await page.locator(`[data-fr-ui-lang-option="${language}"]`).click();
+      await selectUiLanguage(page, language);
       const visibleArchive = page.locator('.fr-posts-list > [data-fr-i18n-block]:visible');
       const pages = await visibleArchive.locator('.pagination a').evaluateAll(links => links.map(link => ({ url: link.getAttribute('href'), number: Number(link.textContent) })).filter(link => Number.isFinite(link.number)));
       const totalPages = Math.max(1, ...pages.map(link => link.number));
@@ -137,19 +139,19 @@ try {
       const recent = await page.locator('.home-section--posts .archive__item:visible a.u-url').evaluateAll(links => links.map(link => link.getAttribute('href')));
       assert.deepEqual(recent, [...seen].slice(0, 8));
       await page.locator('.home-section--posts').screenshot({ path: path.join(output, `language-recent-${language}-${width}.png`), animations: 'disabled' });
-      await page.locator(`[data-fr-ui-lang-option="${language === 'zh' ? 'en' : 'zh'}"]`).click();
+      await selectUiLanguage(page, language === "zh" ? "en" : "zh");
       assert.equal(await page.locator('.home-section--posts .archive__item:visible').evaluateAll((cards, language) => cards.every(card => card.lang.startsWith(language)), language === 'zh' ? 'en' : 'zh'), true);
       await noOverflow();
     }
   }
   await page.evaluate(() => localStorage.setItem('facereader.uiLanguage', 'zh'));
   await goto(`/posts/page/${lastChinesePage}/`);
-  await page.locator('[data-fr-ui-lang-option="en"]').click();
+  await selectUiLanguage(page, "en");
   await page.waitForURL(base + '/posts/');
   assert.equal(await page.locator('.fr-posts-card:visible').evaluateAll(cards => cards.every(card => card.lang.startsWith('en'))), true);
   await goto(`/posts/page/${lastChinesePage}/`);
   await page.waitForURL(base + '/posts/');
-  await page.locator('[data-fr-ui-lang-option="zh"]').click();
+  await selectUiLanguage(page, "zh");
   const noScript = await browser.newContext({ javaScriptEnabled: false });
   await noScript.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
   const fallbackPage = await noScript.newPage();
@@ -168,7 +170,7 @@ try {
         if ([1440, 390].includes(width)) await page.screenshot({ path: path.join(output, `notices-${width}.png`), fullPage: true, animations: "disabled" });
       }
       if (width === 390) {
-        assert.equal(await page.locator(".greedy-nav .site-title__compact").isVisible(), true, "Mobile brand name should not be ellipsized");
+        assert.equal(await page.locator(".fr-brand strong").isVisible(), true, "Mobile brand name should be visible");
       }
       if (width === 1440 && ["/posts/", "/categories/", article].includes(url)) {
         const label = url === article ? "article" : url.slice(1, -1);
@@ -279,7 +281,7 @@ try {
       await page.locator('#tag-posts-more').click();
       assert.equal(await page.locator('#tag-posts .tag-post-item:not([hidden])').count(), Math.min(24, expected));
     }
-    await page.locator('[data-fr-ui-lang-option="en"]').click();
+    await selectUiLanguage(page, "en");
     assert.equal(await page.locator('#current-tag').textContent(), selected);
     assert.match(await page.locator('#current-tag-count').textContent(), /essays/);
     await page.locator('#tag-filter-reset').click();
@@ -299,12 +301,12 @@ try {
   await page.screenshot({ path: path.join(output, 'tags-directory-desktop.png'), animations: 'disabled' });
   console.log('Teaser layout, tag search, counts, pagination, history, deep links and bilingual states passed.');
   await goto("/THIRD_PARTY_NOTICES/");
-  await page.locator('[data-fr-ui-lang-option="en"]').click();
+  await selectUiLanguage(page, "en");
   assert.equal(await page.locator("#page-title").textContent(), "Third-party Notices & Versions");
   assert.equal(await page.locator("[data-fr-site-version]").textContent(), siteVersion);
   await noOverflow();
   await page.screenshot({ path: path.join(output, "notices-en.png"), fullPage: true, animations: "disabled" });
-  await page.locator('[data-fr-ui-lang-option="zh"]').click();
+  await selectUiLanguage(page, "zh");
   await goto("/categories/");
   await page.locator("#category-filter").fill("孙子");
   assert.equal(await page.locator(".fr-category-directory li:not([hidden])").count(), 1);
@@ -334,11 +336,11 @@ try {
   await page.unroute("**/category-index.json*");
   console.log("Category search, failure/retry, and stale response checks passed.");
   await goto("/series/lcer/");
-  await page.locator('[data-fr-ui-lang-option="zh"]').click();
+  await selectUiLanguage(page, "zh");
   const zhSeriesCount = await page.locator('.fr-series-detail ul[data-fr-i18n-block="zh"] li').count();
   assert.ok(zhSeriesCount > 0);
   assert.equal(await page.locator('.fr-series-detail h2').textContent(), `${zhSeriesCount} 篇文章`);
-  await page.locator('[data-fr-ui-lang-option="en"]').click();
+  await selectUiLanguage(page, "en");
   const enSeriesCount = await page.locator('.fr-series-detail ul[data-fr-i18n-block="en"] li').count();
   assert.ok(enSeriesCount > 0);
   assert.equal(await page.locator('.fr-series-detail ul[data-fr-i18n-block="zh"]').isHidden(), true);
@@ -348,7 +350,7 @@ try {
   await goto("/series/leadership/");
   const leadershipCount = await page.locator(".fr-series-detail > ul li").count();
   assert.ok(leadershipCount > 1, "Traditional category series should show its article list");
-  await page.locator('[data-fr-ui-lang-option="zh"]').click();
+  await selectUiLanguage(page, "zh");
   assert.equal(await page.locator(".fr-series-detail > ul li").count(), leadershipCount);
   console.log("Bilingual and category-based series remain readable after language switching.");
   // All series views must share membership and order, with accessible mobile controls.
@@ -365,13 +367,13 @@ try {
     const desktopDialog = page.locator('#fr-series-panel .fr-mobile-toc__panel');
     await desktopDialog.waitFor({ state: 'visible' });
     const appearance = await desktopDialog.evaluate((element) => ({ background: getComputedStyle(element).backgroundColor, blur: getComputedStyle(element).backdropFilter }));
-    assert.match(appearance.background, /rgba\(.+, 0\.88\)/, 'Series panel should be translucent');
-    assert.match(appearance.blur, /blur\(/);
+    assert.equal(appearance.background, 'rgb(248, 247, 242)', 'Series panel should use the shared paper surface');
+    assert.equal(appearance.blur, 'none');
     await noOverflow();
     await page.screenshot({ path: path.join(output, 'series-desktop-' + language + '-' + seriesUrl.split('/')[2] + '.png'), animations: 'disabled' });
     await page.keyboard.press('Escape');
     await page.setViewportSize({ width: 390, height: 900 });
-    await page.locator('[data-fr-ui-lang-option="' + language + '"]').click();
+    await selectUiLanguage(page, language);
     await page.waitForTimeout(150);
     const trigger = page.locator('.fr-reader-tools__btn--toc');
     assert.equal(await page.locator('.fr-reader-tools__btn--series').isVisible(), false);
@@ -447,13 +449,15 @@ try {
 
   await goto("/about/");
   for (const language of ["en", "zh", "en", "zh"]) {
-    await page.locator(`[data-fr-ui-lang-option="${language}"]`).click();
+    await selectUiLanguage(page, language);
     const menus = await page.locator(".toc__menu").evaluateAll((menus) => menus.map((menu) => [...menu.querySelectorAll("a")].filter((a) => !a.hidden).map((a) => a.hash)));
-    assert.ok(menus.length >= 2);
-    menus.slice(1).forEach((menu) => assert.deepEqual(menu, menus[0]));
-    const links = await page.locator(".greedy-nav .visible-links a, .greedy-nav .hidden-links a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    assert.equal(menus.length, 1);
+    assert.ok(menus[0].length > 0);
+    assert.equal(new Set(menus[0]).size, menus[0].length, "Duplicate about page contents links");
+    const links = await page.locator("#site-nav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     assert.equal(new Set(links).size, links.length, "Duplicate header navigation");
-    assert.ok(links.includes("/tags/"));
+    assert.ok(links.includes("/research/") && links.includes("/series/"));
+    assert.equal(await page.locator('#footer a[href="/tags/"]').count(), 1);
   }
   await goto("/阅相识人/企业剖析/ai/AI-advancegroup-1/");
   assert.equal(await page.evaluate(() => jQuery.fn.jquery), "4.0.0");
@@ -503,7 +507,7 @@ try {
     [japanArticles[0], 1440, 'zh'], [japanArticles[0], 390, 'zh'], [japanArticles[1], 1440, 'en'], [japanArticles[1], 390, 'en']]) {
     await page.setViewportSize({ width, height: 900 });
     await goto(url);
-    await page.locator(`[data-fr-ui-lang-option="${language}"]`).click();
+    await selectUiLanguage(page, language);
     const caseSuffix = japanArticles.includes(url) ? '-japan' : '';
     if (caseSuffix) {
       assert.equal(await page.locator('.page__content a.footnote').count(), 16, 'Japan: every reference must render');
@@ -612,13 +616,14 @@ try {
   } finally { await touchContext.close(); }
   console.log('Mobile notes display in place with close, Escape, outside-click and touch support.');
   await goto(article);
-  await page.locator('[data-fr-ui-lang-option="en"]').click();
+  await selectUiLanguage(page, "en");
   assert.match(await page.locator(".e-content").getAttribute("lang"), /^zh/);
   await page.waitForFunction(() => document.querySelectorAll('.fr-article-toc .fr-article-toc__nav [aria-current="true"]').length === 1);
-  assert.equal(await page.locator('.fr-article-toc-mobile').count(), 0, "The in-flow TOC should be removed after the floating TOC is ready");
+  assert.equal(await page.locator('.fr-article-toc-mobile').getAttribute('open'), null);
   assert.equal(await page.locator('#fr-toc-panel .fr-mobile-toc__panel [aria-current="true"]').count(), 1);
   await page.setViewportSize({ width: 390, height: 900 });
   await page.waitForTimeout(150);
+  assert.equal(await page.locator('.fr-article-toc-mobile').isVisible(), true, "The in-flow TOC complements floating navigation");
   assert.equal(await page.locator('.fr-reader-tools__btn--toc').isVisible(), true);
   assert.equal(await page.locator('.fr-reader-tools__btn--toc span').textContent(), '≡');
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight / 2));
@@ -666,8 +671,8 @@ try {
   assert.equal(await page.locator(".leaders-result__head").count(), 0);
   await search("NVIDIA");
   await page.locator("#leaders-company-input").fill("Apple");
-  await page.locator('[data-fr-ui-lang-option="zh"]').click();
-  await page.locator('[data-fr-ui-lang-option="en"]').click();
+  await selectUiLanguage(page, "zh");
+  await selectUiLanguage(page, "en");
   assert.equal(await page.locator(".leaders-result__head h2").textContent(), "NVIDIA");
   await page.locator("#leaders-stage").selectOption("early");
   assert.equal(await page.locator(".leaders-result__head h2").textContent(), "NVIDIA");
@@ -741,6 +746,12 @@ try {
       throw error;
     }
     assert.equal(await page.locator(".search-content .algolia-hit__title").first().textContent(), "FaceReader search smoke");
+    assert.equal(await page.locator(".algolia-stats").textContent(), "1 result in 1 ms");
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 1050 });
+      await page.screenshot({ path: path.join(output, `editorial-search-${width}.png`), animations: "disabled" });
+      assert.ok(await page.locator("#site-search").evaluate(dialog => dialog.scrollWidth <= dialog.clientWidth + 1));
+    }
     rejectMockedSearch = true;
     await page.locator(".search-content .ais-SearchBox-input").fill("Recovery query");
     await page.locator(".search-content [data-fr-search-error]").waitFor();
@@ -758,6 +769,7 @@ try {
   }
   await testReadingFeatures({ browser, base, output, siteRoot: root });
   await testPublicationFeatures({ browser, base, root, output });
+  if (!process.env.FR_READING_ONLY) await testEditorialFeatures({ browser, base, root, output });
   console.log(`Browser regression passed. Screenshots: ${output}`);
 } finally {
   if (browser) await browser.close();

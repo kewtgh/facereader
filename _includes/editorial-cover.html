@@ -1,0 +1,4 @@
+{%- assign image = include.image -%}
+{%- if image -%}
+  <img class="{{ include.class | default: 'fr-cover' }}" src="{{ image | relative_url }}" alt="{{ include.alt | default: '' | escape }}" loading="{{ include.loading | default: 'lazy' }}" decoding="async"{% if include.loading == 'eager' %} fetchpriority="high"{% endif %}>
+{%- endif -%}

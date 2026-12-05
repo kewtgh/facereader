@@ -1,0 +1,39 @@
+# LCER figures published in section 8 of both editions of the Japan case study.
+# A comparison is scoped to cities in this one paper and its shared model.
+comparison:
+  translation_key: society-article-0009-2026
+  scope: within-study
+  revision: "2026-10-26T11:55:52-05:00"
+  base_year: 2021
+  real_discount_rate: 2
+  metric:
+    zh: 生命周期综合汲取率
+    en: Lifecycle Comprehensive Extraction Rate
+  title:
+    zh: 日本案例 · 东京与名古屋
+    en: Japan case study · Tokyo and Nagoya
+  results_id:
+    zh: 八最后238和212意味着什么
+    en: 8-what-do-238-and-212-ultimately-tell-us
+  method_id:
+    zh: 一同一个家庭生活在东京和名古屋
+    en: 1-the-same-family-living-in-tokyo-or-nagoya
+  sources_id:
+    zh: 注释
+    en: notes
+  household:
+    zh: 双职工、一孩，25 岁起工作，65 岁退休。
+    en: Two full-time workers, one child, working from age 25 to retirement at 65.
+  basis:
+    zh: 以家庭现金工资和雇主强制劳动成本的生命周期现值为分母。分子按原文扣回可归属的养老金和医疗福利。
+    en: The denominator is the present value of lifetime household cash earnings plus mandatory employer labor costs. The numerator deducts attributable pension and health benefits.
+  limits:
+    zh: 名古屋使用爱知县工资数据作代理。部分消费税、购房交易税费与其他难以归属到家庭的成本未完整纳入。
+    en: Aichi Prefecture is the wage proxy for Nagoya. Some excise and home purchase taxes and costs without reliable household-level estimates are outside the reported totals.
+  cities:
+    - zh: 东京
+      en: Tokyo
+      percent: 23.8
+    - zh: 名古屋
+      en: Nagoya
+      percent: 21.2
