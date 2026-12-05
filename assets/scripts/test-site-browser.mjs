@@ -297,9 +297,10 @@ try {
     await page.reload();
     assert.equal(await page.locator('#current-tag').textContent(), selected);
     await goto('/tags/?tag=unknown-tag-xyz');
-    assert.equal(await page.locator('#tag-posts-empty').isVisible(), true);
+    const emptyTag = page.locator('#tag-posts-empty');
+    await emptyTag.waitFor({ state: 'visible' });
     await page.locator('#tag-filter-reset').click();
-    assert.equal(await page.locator('#tag-posts-empty').isHidden(), true);
+    await emptyTag.waitFor({ state: 'hidden' });
   }
   await page.setViewportSize({ width: 1440, height: 900 });
   await goto('/tags/');
@@ -437,11 +438,14 @@ try {
     await dialog.locator('ol a').first().click();
     await page.waitForURL(base + expectedLinks[0]);
     assert.equal(await page.locator('.fr-article-series-rail a[aria-current="page"]').getAttribute('href'), expectedLinks[0]);
-    assert.equal(await page.locator('.fr-series-next a[rel="next"]').getAttribute('href'), expectedLinks[1]);
-    assert.equal(await page.locator('.fr-series-next a[rel="prev"]').count(), 0);
+    assert.equal(await page.locator('.fr-article-series-rail a[rel="next"]').getAttribute('href'), expectedLinks[1]);
+    assert.equal(await page.locator('.fr-article-series-rail a[rel="prev"]').count(), 0);
+    assert.ok(await page.locator('.fr-article-series-rail').evaluate(rail =>
+      rail.compareDocumentPosition(document.querySelector('.page__content')) & Node.DOCUMENT_POSITION_FOLLOWING));
   }
   await goto('/人格成长/人力资源/HR-Interview/');
   assert.equal(await page.locator('.fr-reader-tools__btn--series').count(), 0, 'Independent articles have no series button');
+  assert.equal(await page.locator('.fr-article-series-rail').count(), 0, 'Independent articles have no inline series panel');
   console.log('Series membership, mobile dialog, focus, reading position and adjacent links passed.');
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });

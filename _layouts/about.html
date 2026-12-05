@@ -1,26 +1,32 @@
 ---
 layout: default
 ---
-<main id="main" class="fr-wrap">
+<main id="main" class="fr-wrap fr-about-page">
   {% include editorial-page-head.html kicker="About" zh="关于 FaceReader" en="About FaceReader" lead_zh=site.brand.introduction.zh lead_en=site.brand.introduction.en %}
-  <article class="fr-about-body">
-    <h2 data-fr-i18n-zh="作者 Face Reader" data-fr-i18n-en="Face Reader, author">作者 Face Reader</h2>
-    <noscript><p><a href="#about-zh">中文自述</a> · <a href="#about-en" lang="en">English introduction</a></p></noscript>
-    <details class="fr-about-toc">
-      <summary data-fr-i18n-key="toc_label">文章目录</summary>
-      {% include toc.html html=content sanitize=true h_min=2 h_max=3 class="toc__menu" skip_no_ids=true %}
-    </details>
-    <div class="page__content">
-      {{ content }}
-    </div>
-    <section id="method">
-      <h2 data-fr-i18n-zh="研究方法" data-fr-i18n-en="Research methods">研究方法</h2>
-      <ul>
-        <li data-fr-i18n-block="zh"><a href="#我怎么写">我怎么写</a></li>
-        <li data-fr-i18n-block="en" hidden><a href="#how-i-write">How I write</a></li>
-        {% assign research = site.data.navigation.main | where: 'id', 'research' | first %}
-        <li><a href="{{ research.url | relative_url }}" data-fr-i18n-zh="生命周期综合汲取率专题" data-fr-i18n-en="Lifecycle Comprehensive Extraction Rate">生命周期综合汲取率专题</a></li>
-      </ul>
-    </section>
-  </article>
+  {% assign about_headings = content | append: '<h2 id="method">研究方法</h2>' %}
+  {% capture about_toc %}{% include toc.html html=about_headings sanitize=true h_min=2 h_max=3 class="toc__menu" skip_no_ids=true %}{% endcapture %}
+  <div class="fr-about-body">
+    <aside class="fr-about-aside">
+      <details class="fr-about-toc toc">
+        <summary class="nav__title" data-fr-i18n-key="toc_label">文章目录</summary>
+        {{ about_toc }}
+      </details>
+    </aside>
+    <article class="fr-about-prose">
+      <h2 data-fr-i18n-zh="作者 Face Reader" data-fr-i18n-en="Face Reader, author">作者 Face Reader</h2>
+      <noscript><p><a href="#about-zh">中文自述</a> · <a href="#about-en" lang="en">English introduction</a></p></noscript>
+      <div class="page__content">
+        {{ content }}
+      </div>
+      <section aria-labelledby="method">
+        <h2 id="method" data-fr-i18n-zh="研究方法" data-fr-i18n-en="Research methods">研究方法</h2>
+        <ul>
+          <li data-fr-i18n-block="zh"><a href="#我怎么写">我怎么写</a></li>
+          <li data-fr-i18n-block="en" hidden><a href="#how-i-write">How I write</a></li>
+          {% assign research = site.data.navigation.main | where: 'id', 'research' | first %}
+          <li><a href="{{ research.url | relative_url }}" data-fr-i18n-zh="生命周期综合汲取率专题" data-fr-i18n-en="Lifecycle Comprehensive Extraction Rate">生命周期综合汲取率专题</a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
 </main>

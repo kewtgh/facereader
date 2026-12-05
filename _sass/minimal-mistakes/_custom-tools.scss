@@ -165,7 +165,7 @@
 
 .fr-score-card {
   display: grid;
-  grid-template-columns: minmax(280px, 360px) minmax(280px, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.1rem;
   width: min(100%, 820px);
   margin: 0.85rem auto 1.8rem;
@@ -214,7 +214,6 @@
 @media (max-width: 760px) {
   .fr-score-card {
     grid-template-columns: 1fr;
-    width: 100%;
   }
 
   .page__content table.fr-score-table {

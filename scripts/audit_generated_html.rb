@@ -159,6 +159,7 @@ series_cases = [
   ["人格成长/不靠谱领导力/manage-leadership5/index.html", "/series/leadership/"],
   ["人格成长/不靠谱领导力/manage-leadership12/index.html", "/series/leadership/"],
   ["经典解读/孙子兵法/TheArtofWar-5bingshi/index.html", "/series/sunzi/"],
+  ["阅相识人/企业剖析/新能源汽车/NEV-nio/index.html", "/series/manufacture/"],
   ["社会杂论/Society-tobeslaveforever/index.html", "/series/lcer/"]
 ]
 series_cases.each do |relative_path, series_url|
@@ -167,11 +168,24 @@ series_cases.each do |relative_path, series_url|
 
   document = Nokogiri::HTML(file.read(encoding: "UTF-8"))
   links = document.css(".fr-article-series-rail ol a")
-  series_size = document.at_css(".fr-article-series-rail__head h2 small")&.text.to_s.to_i
+  progress = document.at_css(".fr-article-series-rail__head h2 small")&.text.to_s.match(/\A(\d+)\s*\/\s*(\d+)\z/)
+  position, series_size = progress ? progress.captures.map(&:to_i) : [0, 0]
+  ordered_links = document.css("#fr-series-list ol a")
   expected_links = [series_size, 4].min
   add_error(errors, file, "adjacent series links are incomplete") unless
-    series_size.positive? && links.length == expected_links
-  add_error(errors, file, "current series article is not marked") unless links.any? { |link| link["aria-current"] == "page" }
+    position.between?(1, series_size) && links.length == expected_links && ordered_links.length == series_size
+  current = links.find { |link| link["aria-current"] == "page" }
+  add_error(errors, file, "current series article is not marked at the stated position") unless
+    position.positive? && current && current["href"] == ordered_links[position - 1]&.[]("href")
+  if position.between?(1, series_size)
+    { "prev" => position > 1 ? ordered_links[position - 2] : nil,
+      "next" => ordered_links[position] }.each do |relation, expected|
+      actual = links.find { |link| link["rel"] == relation }
+      add_error(errors, file, "wrong #{relation} link in the series panel") unless actual&.[]("href") == expected&.[]("href")
+    end
+  end
+  add_error(errors, file, "series panel missing before the article body") unless
+    document.at_css(".page__inner-wrap > .fr-article-series-rail ~ .page__content")
   add_error(errors, file, "series points to the wrong collection") unless
     document.at_css(".fr-article-series-rail__all")&.[]("href") == series_url
   add_error(errors, file, "series list is obstructing the TOC") if

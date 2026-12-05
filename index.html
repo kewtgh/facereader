@@ -40,32 +40,30 @@ header:
     {% include editorial-topic-grid.html %}
   </section>
 
-  <section class="fr-section fr-home-split home-section--posts">
-    <div>
-      {% include editorial-section-heading.html kicker="Latest Writing" zh="最近更新" en="Latest writing" link="/posts/" link_zh="查看全部" link_en="View all" %}
-      {% for language_posts in site.data.posts_by_language %}
-        {% assign lang = language_posts[0] %}
-        <div data-fr-i18n-block="{{ lang }}" lang="{{ lang }}"{% if lang != 'zh' %} hidden{% endif %}>
-          {% for post in language_posts[1] limit:8 %}
-            {% include reading-card.html post=post show_pillar=true compact=true %}
-          {% endfor %}
-          {% if language_posts[1] == empty %}<p>{% if lang == 'en' %}No English articles have been published yet.{% else %}暂无中文文章。{% endif %}</p>{% endif %}
-        </div>
-      {% endfor %}
-    </div>
-    <aside class="fr-home-about">
-      <p class="fr-eyebrow" lang="en">About the Publication</p>
-      <h2 data-fr-i18n-zh="关于 FaceReader" data-fr-i18n-en="About FaceReader">关于 FaceReader</h2>
-      <p data-fr-i18n-zh="{{ brand.introduction.zh | escape }}" data-fr-i18n-en="{{ brand.introduction.en | escape }}">{{ brand.introduction.zh }}</p>
-      <a class="fr-arrow" href="{{ '/about/' | relative_url }}" data-fr-i18n-zh="关于作者" data-fr-i18n-en="About the author">关于作者</a>
-    </aside>
+  <section class="fr-section home-section--posts">
+    {% include editorial-section-heading.html kicker="Latest Writing" zh="最近更新" en="Latest writing" link="/posts/" link_zh="查看全部" link_en="View all" %}
+    {% for language_posts in site.data.posts_by_language %}
+      {% assign lang = language_posts[0] %}
+      <div class="fr-home-latest" data-fr-i18n-block="{{ lang }}" lang="{{ lang }}"{% if lang != 'zh' %} hidden{% endif %}>
+        {% for post in language_posts[1] limit:8 %}
+          {% include reading-card.html post=post show_pillar=true compact=true %}
+        {% endfor %}
+        {% if language_posts[1] == empty %}<p>{% if lang == 'en' %}No English articles have been published yet.{% else %}暂无中文文章。{% endif %}</p>{% endif %}
+      </div>
+    {% endfor %}
   </section>
 
-  <section class="fr-reading-callout">
-    <div>
-      <h2 data-fr-i18n-zh="从这里开始读" data-fr-i18n-en="Start reading">从这里开始读</h2>
-      <p data-fr-i18n-zh="按主题、系列和关键词探索文章。" data-fr-i18n-en="Find articles by theme, series, and keyword.">按主题、系列和关键词探索文章。</p>
+  <section class="fr-section fr-home-about">
+    {% include editorial-section-heading.html zh="关于 FaceReader" en="About FaceReader" link="/about/" link_zh="关于作者" link_en="About the author" %}
+    <p class="fr-lead" data-fr-i18n-zh="{{ brand.introduction.zh | escape }}" data-fr-i18n-en="{{ brand.introduction.en | escape }}">{{ brand.introduction.zh }}</p>
+  </section>
+
+  <section class="fr-section fr-reading-callout">
+    {% include editorial-section-heading.html zh="从这里开始读" en="Start reading" %}
+    <div class="fr-topic-grid">
+      <a href="{{ '/categories/' | relative_url }}"><h3 data-fr-i18n-zh="阅读地图" data-fr-i18n-en="Reading map">阅读地图</h3><p data-fr-i18n-zh="按主题探索" data-fr-i18n-en="Explore by theme">按主题探索</p></a>
+      <a href="{{ '/series/' | relative_url }}"><h3 data-fr-i18n-zh="系列专题" data-fr-i18n-en="Series">系列专题</h3><p data-fr-i18n-zh="按专题连续阅读" data-fr-i18n-en="Read essays in sequence">按专题连续阅读</p></a>
+      <a href="{{ research.url | relative_url }}"><h3 data-fr-i18n-zh="研究中心" data-fr-i18n-en="Research centre">研究中心</h3><p data-fr-i18n-zh="探索长期研究" data-fr-i18n-en="Explore long-term research">探索长期研究</p></a>
     </div>
-    <a class="fr-button fr-button--outline" href="{{ '/series/' | relative_url }}#fields" data-fr-i18n-zh="探索阅读地图 →" data-fr-i18n-en="Explore the reading map →">探索阅读地图 →</a>
   </section>
 </main>
