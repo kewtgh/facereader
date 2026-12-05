@@ -1,19 +1,18 @@
 @use "design-tokens" as d;
-@use "sass:color";
 
 $fr-card-bg: d.$surface;
-$fr-card-border: d.$line;
+$fr-card-border: d.$card-border;
 $fr-card-shadow: none;
 $fr-card-radius: d.$radius;
 
-$fr-ink: d.$ink;
-$fr-action-color: d.$green;
-$fr-action-hover: color.adjust(d.$green, $lightness: -8%);
-$fr-warm-accent: d.$rust;
-$fr-accent-text: d.$rust;
+$fr-ink: d.$heading;
+$fr-action-color: d.$action;
+$fr-action-hover: d.$action-hover;
+$fr-warm-accent: d.$warm-accent;
+$fr-accent-text: d.$accent-text;
 $fr-muted-text: d.$muted;
 
-$fr-panel-bg: d.$surface;
-$fr-panel-border: d.$line;
-$fr-panel-text: d.$ink;
-$fr-panel-muted: d.$muted;
+$fr-panel-bg: d.$panel-background;
+$fr-panel-border: d.$panel-border;
+$fr-panel-text: d.$panel-text;
+$fr-panel-muted: d.$panel-muted;

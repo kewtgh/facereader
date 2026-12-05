@@ -1,12 +1,13 @@
 @use "design-tokens" as d;
 
-.page__footer { clear: both; border-top: 1px solid d.$line; color: d.$muted; background: d.$paper; font: 12px/1.8 d.$sans; }
+.page__footer { clear: both; border-top: 1px solid d.$line; color: d.$muted; background: d.$footer; font: 12px/1.8 d.$sans; }
 .page__footer footer { @include d.shell; padding: 28px 0 34px; }
 .page__footer a { color: inherit; text-decoration: none; }
-.page__footer a:hover { color: d.$rust; text-decoration: underline; }
+.page__footer a:hover { color: d.$accent-text; text-decoration: underline; }
 .fr-footer-main { display: flex; align-items: start; justify-content: space-between; gap: 30px; }
 .fr-footer-main p { margin: 4px 0 8px; }
-.fr-footer-main .fr-footer-brand { font: 700 22px/1.4 Georgia, serif; color: d.$green; }
+.fr-footer-main .fr-footer-brand { display: inline-flex; align-items: center; gap: 10px; font: 700 22px/1.4 Georgia, serif; color: d.$heading; }
+.fr-footer-brand .fr-brand-logo { width: 56px; }
 .fr-footer-links, .page__footer-follow .social-icons, .page__footer-copyright { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .fr-footer-links a, .page__footer-follow a { display: inline-flex; align-items: center; min-height: 34px; }
 .page__footer-follow .social-icons { align-items: center; margin: 4px 0; padding: 0; list-style: none; }

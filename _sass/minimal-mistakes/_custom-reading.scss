@@ -1,5 +1,6 @@
 @use "support" as *;
 @use "sass:color";
+@use "design-tokens" as d;
 @use "fr-tokens" as *;
 
 /* =====================================================
@@ -188,8 +189,8 @@
   border-collapse: separate !important;
   border-spacing: 0 !important;
   margin: 1.6rem 0 2rem !important;
-  background: color.mix(#ffffff, $background-color, 97%) !important;
-  border: 1px solid color.mix(#000, $border-color, 9%) !important;
+  background: d.$table-surface !important;
+  border: 1px solid d.$table-frame !important;
   border-radius: 0.5rem !important;
   overflow-x: auto;
   overflow-y: hidden;
@@ -198,8 +199,8 @@
 }
 
 .page__content table:not(.rouge-table) thead th {
-  background: #fff3c4 !important; /* ✅浅黄表头 */
-  color: #223042 !important;
+  background: d.$table-heading !important;
+  color: d.$heading !important;
   font-weight: 700 !important;
   font-size: 0.9rem !important;
   padding: 0.6rem 0.65rem !important;
@@ -211,17 +212,17 @@
   padding: 0.55rem 0.65rem !important;
   font-size: 0.9rem !important;
   text-align: start;
-  border-bottom: 1px solid color.mix(#000, $border-color, 7%) !important;
+  border-bottom: 1px solid d.$table-rule !important;
   background: transparent !important;
 }
 
 /* 极淡斑马纹 */
 .page__content table:not(.rouge-table) tbody tr:nth-child(even) td {
-  background: rgba(34, 48, 66, 0.03) !important;
+  background: d.$table-stripe !important;
 }
 
 .page__content table:not(.rouge-table) tbody tr:hover td {
-  background: rgba(255, 210, 90, 0.22) !important;
+  background: d.$table-hover !important;
 }
 
 .page__content table:not(.rouge-table) tbody tr:last-child td {
@@ -419,15 +420,15 @@
   margin: 1.65rem 0;
   padding: 1.05rem 1.2rem;
   border: 1px solid rgba($fr-action-color, 0.24);
-  border-inline-start: 5px solid color.mix($primary-color, $fr-warm-accent, 68%) !important;
-  background: color.mix($background-color, #cddfe5, 70%);
+  border-inline-start: 5px solid d.$quote-border !important;
+  background: d.$quote-background;
   border-radius: 0.4rem;
   font-family: $serif;
   font-weight: 500;
   font-style: normal;
   font-size: 1.02em;
   line-height: 1.82;
-  color: #2f4352 !important;
+  color: d.$quote-text !important;
   box-shadow: 0 5px 16px rgba(34, 48, 66, 0.05);
 }
 .page__content blockquote p { margin: 0.35rem 0; }
@@ -500,7 +501,7 @@
   padding: 0.85rem 1rem;
   border: 1px solid $border-color;
   border-radius: 0.55rem;
-  background: color.mix(#e5edf6, $background-color, 60%);
+  background: d.$note-popup;
   box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2), 0 0 0 1px rgba($fr-action-color, 0.12);
   color: $text-color;
   font-family: $sans-serif;
@@ -566,7 +567,7 @@
   padding: 1rem 1.1rem 0.7rem;
   border-top: 2px solid rgba($fr-warm-accent, 0.46);
   border-radius: 0.4rem;
-  background: color.mix($background-color, #ead9bd, 88%);
+  background: d.$note-surface;
   color: $fr-panel-muted;
 }
 
@@ -581,7 +582,7 @@
 }
 
 .page__content .footnotes li::marker {
-  color: $fr-warm-accent;
+  color: d.$accent-text;
   font-weight: 800;
 }
 

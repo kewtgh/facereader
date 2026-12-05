@@ -1,5 +1,6 @@
 @use "support" as *;
 @use "sass:color";
+@use "design-tokens" as d;
 @use "fr-tokens" as *;
 
 /* =====================================================
@@ -249,8 +250,8 @@
   padding: 0.12em 0.36em;
   border: 1px solid rgba($fr-action-color, 0.18);
   border-radius: 0.3rem;
-  background: color.mix($background-color, #d5e2e7, 72%);
-  color: #254b61;
+  background: d.$inline-code-surface;
+  color: d.$inline-code-text;
   font-size: 0.9em;
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -270,7 +271,7 @@
   margin: 1.25rem 0 1.5rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 0.5rem;
-  background: #0f172a;
+  background: d.$code-surface;
   box-shadow: 0 7px 20px rgba(15, 23, 42, 0.14);
   overflow: hidden;
 }
@@ -290,8 +291,8 @@
   padding: 1rem 1.1rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 0.5rem;
-  background: #0f172a;
-  color: #e5e7eb;
+  background: d.$code-surface;
+  color: d.$code-text;
   font-size: 0.86rem;
   line-height: 1.65;
   tab-size: 2;

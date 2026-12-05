@@ -11,8 +11,11 @@
 <header class="masthead">
   <div class="fr-wrap masthead__inner-wrap">
     <a class="fr-brand" href="{{ '/' | relative_url }}">
-      <strong>{{ site.brand.name | escape }}</strong>
-      <span data-fr-i18n-zh="{{ site.brand.label.zh | escape }}" data-fr-i18n-en="{{ site.brand.label.en | escape }}">{{ site.brand.label[lang] | default: site.brand.label.zh }}</span>
+      {% include brand-logo.html loading="eager" %}
+      <div class="fr-brand-copy">
+        <strong>{{ site.brand.name | escape }}</strong>
+        <span data-fr-i18n-zh="{{ site.brand.label.zh | escape }}" data-fr-i18n-en="{{ site.brand.label.en | escape }}">{{ site.brand.label[lang] | default: site.brand.label.zh }}</span>
+      </div>
     </a>
     <div class="fr-header-actions">
       {% if site.search %}

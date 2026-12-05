@@ -1,0 +1,3 @@
+{% if site.logo %}
+  <img class="fr-brand-logo" src="{{ site.logo | relative_url }}" width="500" height="300" alt="" loading="{{ include.loading | default: 'lazy' }}" decoding="async">
+{% endif %}

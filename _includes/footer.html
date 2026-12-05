@@ -2,7 +2,7 @@
 {% assign footer_lang = locale | slice: 0, 2 %}
 <div class="fr-footer-main">
   <div>
-    <a class="fr-footer-brand" href="{{ '/' | relative_url }}">{{ site.brand.name | escape }}</a>
+    <a class="fr-footer-brand" href="{{ '/' | relative_url }}">{% include brand-logo.html %}{{ site.brand.name | escape }}</a>
     <p data-fr-i18n-zh="{{ site.subtitle_i18n.zh | escape }}" data-fr-i18n-en="{{ site.subtitle_i18n.en | escape }}">{{ site.subtitle_i18n[footer_lang] | default: site.subtitle }}</p>
   </div>
   <nav class="fr-footer-links" aria-label="站点链接" data-fr-i18n-aria-label-zh="站点链接" data-fr-i18n-aria-label-en="Site links">

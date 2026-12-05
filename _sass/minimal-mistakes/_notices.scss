@@ -49,10 +49,10 @@
   }
 
   a {
-    color: color.mix(#000, $notice-color, 10%);
+    color: $link-color;
 
     &:hover {
-      color: color.mix(#000, $notice-color, 50%);
+      color: $text-color;
     }
   }
 

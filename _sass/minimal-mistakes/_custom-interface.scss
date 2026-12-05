@@ -1,6 +1,7 @@
 @use "support" as *;
 @use "sass:color";
 @use "fr-tokens" as *;
+@use "design-tokens" as d;
 
 [data-fr-i18n-block][hidden] { display: none !important; }
 
@@ -28,7 +29,7 @@ article.page[lang^="en"] .page__content > p,
 
 /* Markdown 行内语义：以暖棕、青绿、蓝色和浅金区分不同强调层级。 */
 .page__content :where(p, li, dd, blockquote) :is(strong, b) {
-  color: #74420f;
+  color: d.$reader-strong;
   font-weight: 800;
   text-decoration-line: underline;
   text-decoration-color: rgba($fr-warm-accent, 0.42);
@@ -38,25 +39,25 @@ article.page[lang^="en"] .page__content > p,
 }
 
 article.page:not([lang^="en"]) .page__content :where(p, li, dd, blockquote) em {
-  color: #2f6f68;
+  color: d.$reader-emphasis;
   font-weight: 650;
   font-style: normal;
   text-decoration-line: underline;
   text-decoration-style: dotted;
-  text-decoration-color: rgba(#2f6f68, 0.58);
+  text-decoration-color: rgba(d.$reader-emphasis, 0.58);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.18em;
 }
 
 article.page .page__content [data-fr-i18n-block="en"] :where(p, li, dd, blockquote) em {
-  color: #2f6f68;
+  color: d.$reader-emphasis;
   font-weight: 600;
   font-style: italic;
   text-decoration: none;
 }
 
 article.page[lang^="en"] .page__content :where(p, li, dd, blockquote) em {
-  color: #2f6f68;
+  color: d.$reader-emphasis;
   font-weight: 600;
 }
 
@@ -259,14 +260,14 @@ article.page[lang^="en"] .page__content :where(p, li, dd, blockquote) em {
   height: 2.55rem;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
-  background: rgba(34, 48, 66, 0.88);
-  color: #ffffff;
+  background: d.$reader-control;
+  color: d.$on-action;
   box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
   cursor: pointer;
 }
 
 .fr-reader-tools__btn {
-  opacity: 0.55;
+  opacity: 0.6;
   transition: opacity 0.16s ease, background-color 0.16s ease;
 }
 
@@ -283,7 +284,7 @@ article.page[lang^="en"] .page__content :where(p, li, dd, blockquote) em {
 .fr-reader-tools__btn:focus,
 .fr-mobile-toc__close:hover,
 .fr-mobile-toc__close:focus {
-  background: color.mix(#223042, $primary-color, 78%);
+  background: d.$reader-control-hover;
 }
 
 .fr-reader-tools__btn > span,
@@ -463,9 +464,6 @@ article.page[lang^="en"] .page__content :where(p, li, dd, blockquote) em {
 
 .fr-article .fr-mobile-series .fr-mobile-toc__panel {
   bottom: calc(10.15rem + env(safe-area-inset-bottom, 0px));
-  background: rgba($fr-panel-bg, 0.88);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
 }
 
 @media (min-width: 1360px) {

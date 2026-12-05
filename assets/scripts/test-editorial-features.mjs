@@ -36,9 +36,14 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
             const header = document.querySelector(".masthead__inner-wrap");
             const content = document.querySelector(".fr-essay .page__content");
             const title = document.querySelector("h1");
+            const logo = header.querySelector(".fr-brand-logo");
+            const brand = header.querySelector(".fr-brand").getBoundingClientRect();
+            const navigation = header.querySelector("#site-nav").getBoundingClientRect();
             return {
               main: Math.round(main.getBoundingClientRect().width), header: Math.round(header.getBoundingClientRect().height),
               paper: getComputedStyle(document.body).backgroundColor, scrollWidth: document.documentElement.scrollWidth,
+              logo: [logo.getAttribute("src"), logo.naturalWidth, logo.naturalHeight, logo.getBoundingClientRect().width],
+              brandFits: !navigation.width || brand.right <= navigation.left + 1,
               body: content?.getBoundingClientRect().width, titleSize: parseInt(getComputedStyle(title).fontSize, 10),
               proseSize: content && parseFloat(getComputedStyle(content).fontSize),
               proseLine: content && parseFloat(getComputedStyle(content).lineHeight),
@@ -49,7 +54,9 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
           const gutter = width <= 760 ? 36 : width <= 1050 ? 48 : 80;
           assert.equal(geometry.main, Math.min(1200, width - gutter), `${route} main width`);
           assert.equal(geometry.header, width <= 760 ? 68 : width <= 1050 ? 82 : 92, `${route} masthead height`);
-          assert.equal(geometry.paper, "rgb(248, 247, 242)");
+          assert.equal(geometry.paper, "rgb(246, 243, 236)");
+          assert.deepEqual(geometry.logo.slice(0, 3), ["/assets/img/logo-facereader.png", 500, 300]);
+          assert.ok(geometry.logo[3] > 0 && geometry.brandFits, `Brand and navigation overlap at ${width}px in ${language}`);
           assert.equal(await page.locator("h1").count(), 1);
           if (route === japan) {
             if (width >= 1280) assert.equal(geometry.body, 780);
@@ -86,6 +93,8 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
     await page.locator(".search__toggle").focus();
     await page.keyboard.press("Enter");
     assert.equal(await page.locator("#site-search").evaluate(dialog => dialog.open), true);
+    assert.equal(await page.locator("#site-search .fr-brand-logo").getAttribute("src"), "/assets/img/logo-facereader.png");
+    assert.equal(await page.locator("#footer .fr-brand-logo").getAttribute("src"), "/assets/img/logo-facereader.png");
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => document.activeElement.matches(".search__toggle") && !document.querySelector("#site-search").open);
     await selectUiLanguage(page, "zh");

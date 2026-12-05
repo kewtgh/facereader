@@ -1,13 +1,79 @@
-// FaceReader V1. Derived from docs/design/facereader-v1/assets/style.css.
-$paper: #f8f7f2;
-$surface: #fdfcf8;
-$ink: #232722;
-$muted: #666c64;
-$green: #27483e;
-$green-secondary: #436456;
-$soft: #eaede4;
-$line: #d9dcd2;
-$rust: #a05c43;
+@use "sass:color";
+@use "sass:math";
+
+// Serialize the same 8-bit sRGB colors reported by Chromium.
+@function srgb8($value) {
+  @return rgb(
+    math.round(color.channel($value, "red", $space: rgb)),
+    math.round(color.channel($value, "green", $space: rgb)),
+    math.round(color.channel($value, "blue", $space: rgb))
+  );
+}
+
+// Sunrise and FaceReader component colors verified against ab45930.
+$canvas: #f6f3ec;
+$ink: #262626;
+$heading: #223042;
+$dark-ink: #1e2329;
+$primary: #243447;
+$action: #2f5f9f;
+$on-action: #fff;
+$action-hover: srgb8(color.adjust($action, $lightness: -8%));
+$brand-accent: #b86b1b;
+$warm-accent: #a8642a;
+$accent-text: #8a4c10;
+$muted: #64615c;
+$panel-muted: #646b74;
+$surface: srgb8(color.mix(#fff, $canvas, 92%));
+$-line-source: color.mix(#000, $canvas, 18%);
+$line: srgb8($-line-source);
+$card-border: srgb8(color.mix(#000, $-line-source, 7%));
+$footer: srgb8(color.mix($canvas, #fff, 75%));
+$selection: srgb8(color.mix($action, #fff, 14%));
+$selected-ink: srgb8(color.mix($action, $ink, 82%));
+$control-border: $panel-muted;
+$dialog-shade: rgba(#000, .55);
+$-link-source: color.mix($brand-accent, $primary, 25%);
+$link: srgb8($-link-source);
+$link-hover: srgb8(color.mix($brand-accent, $-link-source, 40%));
+$link-visited: srgb8(color.mix($brand-accent, $-link-source, 55%));
+$panel-background: rgba(#fff, .45);
+$panel-border: rgba($heading, .08);
+$panel-text: rgba($heading, .86);
+
+// The historical reading palette is scoped to article pages.
+$quote-background: srgb8(color.mix($canvas, #cddfe5, 70%));
+$quote-text: #2f4352;
+$quote-border: srgb8(color.mix($primary, $warm-accent, 68%));
+$table-surface: srgb8(color.mix(#fff, $canvas, 97%));
+$table-heading: #fff3c4;
+$table-rule: $card-border;
+$table-frame: srgb8(color.mix(#000, $-line-source, 9%));
+$table-stripe: rgba($heading, .03);
+$table-hover: rgba(#ffd25a, .22);
+$note-surface: srgb8(color.mix($canvas, #ead9bd, 88%));
+$note-popup: srgb8(color.mix(#e5edf6, $canvas, 60%));
+$reader-panel: srgb8(color.mix(#fff, $canvas, 45%));
+$reader-control: rgba($heading, .88);
+$reader-control-hover: srgb8(color.mix($heading, $primary, 78%));
+$reader-strong: #74420f;
+$reader-emphasis: #2f6f68;
+$inline-code-surface: srgb8(color.mix($canvas, #d5e2e7, 72%));
+$inline-code-text: #254b61;
+$code-surface: #0f172a;
+$code-text: #e5e7eb;
+
+@mixin reading-colors {
+  --fr-reading-background: #{$canvas};
+  --fr-reading-text: #{$ink};
+  --fr-reading-heading: #{$heading};
+  --fr-reading-muted: #{$panel-muted};
+  --fr-reading-rule: #{$line};
+  --fr-reading-action: #{$action};
+  --fr-reading-selected: #{$selection};
+  --fr-reading-panel: #{$reader-panel};
+  --fr-reading-note: #{$note-surface};
+}
 $serif: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, Georgia, serif;
 $sans: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
 $max-width: 1200px;
@@ -58,7 +124,7 @@ $radius: 2px;
 }
 
 @mixin eyebrow {
-  color: $green;
+  color: $action;
   font: 700 11px/1.6 $sans;
   letter-spacing: .16em;
   text-transform: uppercase;

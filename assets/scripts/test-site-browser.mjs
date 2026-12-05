@@ -372,7 +372,7 @@ try {
     const desktopDialog = page.locator('#fr-series-panel .fr-mobile-toc__panel');
     await desktopDialog.waitFor({ state: 'visible' });
     const appearance = await desktopDialog.evaluate((element) => ({ background: getComputedStyle(element).backgroundColor, blur: getComputedStyle(element).backdropFilter }));
-    assert.equal(appearance.background, 'rgb(248, 247, 242)', 'Series panel should use the shared paper surface');
+    assert.equal(appearance.background, 'rgb(250, 248, 245)', 'Series panel should use the Sunrise reading surface');
     assert.equal(appearance.blur, 'none');
     await noOverflow();
     await page.screenshot({ path: path.join(output, 'series-desktop-' + language + '-' + seriesUrl.split('/')[2] + '.png'), animations: 'disabled' });
