@@ -126,10 +126,7 @@ LEADERS 企业评分把组织管理能力拆成七项：领袖气质、决策力
 
 搜索结果会优先显示标题、摘要、发布日期、分类和标签。标签页按主题组展示，每个标签带有文章数量；选择标签后会显示对应说明和文章列表。
 
-<div class="about-entry-actions about-entry-actions--inline">
-  <a class="btn btn--secondary" href="{{ '/tags/' | relative_url }}">浏览标签</a>
-  <a class="btn btn--secondary" href="{{ '/categories/' | relative_url }}">浏览分类</a>
-</div>
+{% include about-discovery-links.html language="zh" %}
 
 ### 使用边界
 
@@ -244,10 +241,7 @@ LEADERS 企业评分把组织管理能力拆成七项：领袖气质、决策力
 
   <p>Search results prioritize title, excerpt, publish date, categories, and tags. The tag page groups tags by theme and shows article counts. Selecting a tag displays its description and related posts.</p>
 
-  <div class="about-entry-actions about-entry-actions--inline">
-    <a class="btn btn--secondary" href="{{ '/tags/' | relative_url }}">Browse tags</a>
-    <a class="btn btn--secondary" href="{{ '/categories/' | relative_url }}">Browse categories</a>
-  </div>
+  {% include about-discovery-links.html language="en" %}
 
   <h3 id="boundaries">Boundaries</h3>
 
