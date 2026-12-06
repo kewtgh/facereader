@@ -32,4 +32,9 @@
       <a class="fr-arrow" href="{{ '/reading-list/' | relative_url }}" data-fr-i18n-zh="稍后阅读" data-fr-i18n-en="Read later">稍后阅读</a>
     </section>
   {% endunless %}
+  {% if page.url contains '/posts/' and page.url != '/en/posts/' %}
+    <section>
+      <a class="fr-arrow" href="{{ '/en/posts/' | relative_url }}" hreflang="en" data-fr-i18n-zh="英文文章" data-fr-i18n-en="English articles">英文文章</a>
+    </section>
+  {% endif %}
 </aside>

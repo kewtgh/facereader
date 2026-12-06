@@ -4,7 +4,7 @@
 
   const menu = header.querySelector(".fr-menu-toggle");
   const nav = document.getElementById("site-nav");
-  const mobile = matchMedia("(max-width: 760px)");
+  const mobile = matchMedia("(max-width: 680px)");
 
   function setMenu(open) {
     header.classList.toggle("fr-menu-open", open);

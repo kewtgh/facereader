@@ -268,7 +268,7 @@ if reading_list_file.file?
     footer.at_css('#privacy-settings, a[href="/search/"], a[href="/reading-list/"]')
   %w[zh en].each do |language|
     add_error(errors, reading_list_file, "footer language feed is missing") unless
-      footer.at_css(%(.page__footer-follow a[href="/feed/#{language}.xml"]))
+      footer.at_css(%(.fr-footer-subscribe a[href="/feed/#{language}.xml"]))
   end
 else
   add_error(errors, reading_list_file, "reading list was not generated")

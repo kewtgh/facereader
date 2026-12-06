@@ -211,10 +211,19 @@
 
     if (aboutHeadings.size) {
       var aboutToc = document.querySelector(".fr-about-toc");
-      var desktopToc = window.matchMedia("(width > 1050px)");
+      var desktopToc = window.matchMedia("(width > 900px)");
       function updateAboutTocLayout() { aboutToc.open = desktopToc.matches; }
       updateAboutTocLayout();
       desktopToc.addEventListener("change", updateAboutTocLayout);
+      aboutToc.addEventListener("click", function (event) {
+        var link = event.target.closest(".toc__menu a");
+        if (desktopToc.matches || !link) return;
+        var heading = [...aboutHeadings.keys()].find(function (target) { return aboutHeadings.get(target) === link; });
+        if (!heading) return;
+        aboutToc.open = false;
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+      });
       var aboutScrollFrame = 0;
       window.addEventListener("scroll", function () {
         if (aboutScrollFrame) return;

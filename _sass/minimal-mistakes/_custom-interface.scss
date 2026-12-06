@@ -146,44 +146,12 @@ article.page[lang^="en"] .page__content :where(p, li, dd, blockquote) em {
   font-size: 0.82rem;
 }
 
-.tag-group-title {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  align-items: baseline;
-}
-
 .tag-group-list.hidden,
 .tag-group-list[aria-hidden="true"] {
   display: none;
   visibility: hidden;
 }
 
-.tag-group-toggle {
-  display: flex;
-  width: 100%;
-  align-items: baseline;
-  gap: 0.45rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  font: inherit;
-  text-align: start;
-}
-
-.tag-group-toggle::after {
-  content: "▾";
-  margin-inline-start: auto;
-  transition: transform 160ms ease;
-}
-
-.tag-group-toggle[aria-expanded="false"]::after {
-  transform: rotate(-90deg);
-}
-
-.tag-group-toggle:focus-visible,
 .tag-filter-btn:focus-visible {
   outline: 2px solid $fr-action-color;
   outline-offset: 3px;

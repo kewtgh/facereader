@@ -25,20 +25,21 @@
   </div>
 </section>
 
-<section class="fr-section" id="concepts">
-  {% include editorial-section-heading.html kicker="Concept Index" zh="思想索引" en="Concept index" link="/tags/" link_zh="全部标签" link_en="All tags" %}
+<section class="fr-publication-section" id="concepts">
+  {% include editorial-section-heading.html zh="思想索引" en="Concept index" lead_zh="从常用概念查找相关文章。" lead_en="Find articles through recurring concepts." link="/tags/" link_zh="全部标签" link_en="All tags" %}
   {% for language in site.data.editorial.concept_tags %}
-    <div class="fr-topic-grid fr-topic-grid--concepts" data-fr-i18n-block="{{ language[0] }}" lang="{{ language[0] }}"{% if language[0] != 'zh' %} hidden{% endif %}>
+    <div class="fr-concept-grid" data-fr-i18n-block="{{ language[0] }}" lang="{{ language[0] }}"{% if language[0] != 'zh' %} hidden{% endif %}>
       {% for tag in language[1] %}
         {% assign tagged = site.data.public_tags[tag] | where: 'article_language', language[0] %}
         {% if tagged.size > 0 %}
           <a href="{{ '/tags/' | relative_url }}?tag={{ tag | url_encode }}#current-tag-anchor">
-            <h3>{{ tag | escape }}</h3>
+            <strong>{{ tag | escape }}</strong>
             {% if language[0] == 'zh' and site.data.tag_descriptions[tag] %}
-              <p>{{ site.data.tag_descriptions[tag] | escape }}</p>
+              <small>{{ site.data.tag_descriptions[tag] | escape }}</small>
             {% else %}
-              <p>{{ tagged.size }} {% if language[0] == 'zh' %}篇文章{% else %}articles{% endif %}</p>
+              <small>{{ tagged.size }} {% if language[0] == 'zh' %}篇文章{% else %}articles{% endif %}</small>
             {% endif %}
+            {% include editorial-icon.html name="arrow" %}
           </a>
         {% endif %}
       {% endfor %}
@@ -46,7 +47,7 @@
   {% endfor %}
 </section>
 
-<section class="fr-section" id="fields">
-  {% include editorial-section-heading.html kicker="Reading Map" zh="阅读地图" en="Reading map" link="/categories/" link_zh="浏览全部分类" link_en="Browse categories" %}
+<section class="fr-publication-section" id="fields">
+  {% include editorial-section-heading.html zh="阅读地图" en="Reading map" lead_zh="六个主题汇集精选文章和分类。" lead_en="Explore selected essays and categories across six themes." link="/categories/" link_zh="浏览全部分类" link_en="Browse categories" %}
   {% include editorial-topic-grid.html %}
 </section>

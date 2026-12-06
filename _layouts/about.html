@@ -1,14 +1,14 @@
 ---
 layout: default
 ---
-<main id="main" class="fr-wrap fr-about-page">
-  {% include editorial-page-head.html kicker="About" zh="关于 FaceReader" en="About FaceReader" lead_zh=site.brand.introduction.zh lead_en=site.brand.introduction.en %}
-  {% assign about_headings = content | append: '<h2 id="method">研究方法</h2>' %}
+<main id="main" class="fr-wrap fr-publication fr-about-page">
+  {% include editorial-page-head.html publication=true kicker="About" zh="关于 FaceReader" en="About FaceReader" lead_zh=site.brand.introduction.zh lead_en=site.brand.introduction.en %}
+  {% assign about_headings = content | append: '<h2 id="method">研究方法</h2><h2 id="contact-author">联系作者</h2>' %}
   {% capture about_toc %}{% include toc.html html=about_headings sanitize=true h_min=2 h_max=3 class="toc__menu" skip_no_ids=true %}{% endcapture %}
   <div class="fr-about-body">
     <aside class="fr-about-aside">
-      <details class="fr-about-toc toc">
-        <summary class="nav__title" data-fr-i18n-key="toc_label">文章目录</summary>
+      <details class="fr-about-toc">
+        <summary data-fr-i18n-key="toc_label">文章目录</summary>
         {{ about_toc }}
       </details>
     </aside>
@@ -25,6 +25,17 @@ layout: default
           <li data-fr-i18n-block="en" hidden><a href="#how-i-write">How I write</a></li>
           {% assign research = site.data.navigation.main | where: 'id', 'research' | first %}
           <li><a href="{{ research.url | relative_url }}" data-fr-i18n-zh="生命周期综合汲取率专题" data-fr-i18n-en="Lifecycle Comprehensive Extraction Rate">生命周期综合汲取率专题</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="contact-author">
+        <h2 id="contact-author" data-fr-i18n-zh="联系作者" data-fr-i18n-en="Contact the author">联系作者</h2>
+        <ul class="fr-about-contacts">
+          <li><a href="mailto:facereader@witbacon.com" data-fr-i18n-zh="发送邮件" data-fr-i18n-en="Send email">发送邮件</a></li>
+          {% for link in site.footer.links %}
+            {% if link.label and link.url %}
+              <li><a href="{{ link.url }}" rel="nofollow noopener noreferrer{% if link.rel %} {{ link.rel }}{% endif %}">{{ link.label | escape_once | strip }}</a></li>
+            {% endif %}
+          {% endfor %}
         </ul>
       </section>
     </article>

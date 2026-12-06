@@ -1,8 +1,14 @@
-<div class="fr-topic-grid">
+<div class="fr-theme-grid">
   {% for pillar in site.data.editorial_pillars %}
-    <a href="{{ '/categories/' | relative_url }}#{{ pillar.id }}">
-      <h3 data-fr-i18n-zh="{{ pillar.zh | escape }}" data-fr-i18n-en="{{ pillar.en | escape }}">{{ pillar.zh }}</h3>
-      <p data-fr-i18n-zh="{{ pillar.description_zh | escape }}" data-fr-i18n-en="{{ pillar.description_en | escape }}">{{ pillar.description_zh }}</p>
+    {% assign pillar_posts = site.data.editorial_pillar_posts[pillar.id] %}
+    <a class="fr-theme-tile"{% if pillar_posts.en.size == 0 %} data-fr-theme-no-en{% endif %} href="{% unless page.url == '/categories/' %}{{ '/categories/' | relative_url }}{% endunless %}#{{ pillar.id }}">
+      <span class="fr-theme-icon">{% include editorial-icon.html name=pillar.id %}</span>
+      <span class="fr-theme-copy">
+        <span class="fr-theme-kicker" data-fr-i18n-block="zh"><span lang="en">{{ pillar.en | escape }}</span></span>
+        <strong data-fr-i18n-zh="{{ pillar.zh | escape }}" data-fr-i18n-en="{{ pillar.en | escape }}">{{ pillar.zh }}</strong>
+        <span data-fr-i18n-zh="{{ pillar.description_zh | escape }}" data-fr-i18n-en="{{ pillar.description_en | escape }}">{{ pillar.description_zh }}</span>
+      </span>
+      {% include editorial-icon.html name="arrow" %}
     </a>
   {% endfor %}
 </div>

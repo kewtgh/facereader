@@ -49,16 +49,14 @@
 
   @each $buttoncolor, $color in $buttoncolors {
     &--#{$buttoncolor} {
-      @include yiq-contrasted($color);
+      &, &:visited {
+        @include yiq-contrasted($color);
+      }
       @if ($buttoncolor == inverse) {
         border: 1px solid $border-color;
       }
       @if ($buttoncolor == light-outline) {
         border: 1px solid #fff;
-      }
-
-      &:visited {
-        @include yiq-contrasted($color);
       }
 
       &:hover {
@@ -101,31 +99,3 @@
     font-size: $type-size-7;
   }
 }
-
-/* Tags page toggle button */
-.tags-toggle-btn {
-  margin: 1.5rem auto;
-  display: block;
-  font-size: 0.9rem;
-
-  &.btn {
-    padding: 0.6rem 1.2rem;
-  }
-}
-
-.tag-clear-btn {
-  padding: 4px 12px;
-  font-size: 0.85rem;
-  border-radius: 999px;   // 胶囊形状
-  background-color: #f7f7f7;
-  border: 1px solid #ddd;
-  color: #555;
-  transition: all 0.2s ease;
-}
-
-.tag-clear-btn:hover {
-  background-color: #eaeaea;
-  border-color: #ccc;
-  color: #333;
-}
-

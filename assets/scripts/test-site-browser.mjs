@@ -175,7 +175,7 @@ try {
         if ([1440, 390].includes(width)) await page.screenshot({ path: path.join(output, `notices-${width}.png`), fullPage: true, animations: "disabled" });
       }
       if (width === 390) {
-        assert.equal(await page.locator(".fr-brand strong").isVisible(), true, "Mobile brand name should be visible");
+        assert.equal(await page.locator(".masthead .fr-brand strong").isVisible(), true, "Mobile brand name should be visible");
       }
       if (width === 1440 && ["/posts/", "/categories/", article].includes(url)) {
         const label = url === article ? "article" : url.slice(1, -1);

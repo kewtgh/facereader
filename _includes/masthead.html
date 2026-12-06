@@ -8,14 +8,14 @@
 {% if page.url contains '/posts/' %}{% assign section = 'posts' %}{% endif %}
 {% if page.url contains '/series/' %}{% assign section = 'series' %}{% endif %}
 {% if page.url == '/series/lcer/' %}{% assign section = 'research' %}{% endif %}
-<header class="masthead">
-  <div class="fr-wrap masthead__inner-wrap">
+<header class="masthead" id="top">
+  <div class="masthead__inner-wrap">
     <a class="fr-brand" href="{{ '/' | relative_url }}">
       {% include brand-logo.html loading="eager" %}
-      <div class="fr-brand-copy">
+      <span class="fr-brand-copy">
         <strong>{{ site.brand.name | escape }}</strong>
         <span data-fr-i18n-zh="{{ site.brand.label.zh | escape }}" data-fr-i18n-en="{{ site.brand.label.en | escape }}">{{ site.brand.label[lang] | default: site.brand.label.zh }}</span>
-      </div>
+      </span>
     </a>
     <div class="fr-header-actions">
       {% if site.search %}
@@ -28,6 +28,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
+  </div>
+  <div class="fr-nav-band">
     <nav id="site-nav" class="fr-primary-nav" aria-label="主导航" data-fr-i18n-aria-label-zh="主导航" data-fr-i18n-aria-label-en="Primary navigation">
       {% for link in site.data.navigation.main %}
         {% assign title_key = 'title_' | append: lang %}
@@ -35,7 +37,10 @@
           <span data-fr-i18n-zh="{{ link.title_zh | escape }}" data-fr-i18n-en="{{ link.title_en | escape }}">{{ link[title_key] }}</span>
         </a>
       {% endfor %}
+      <span class="fr-nav-publication" data-fr-i18n-zh="{{ site.brand.publication_zh | escape }}" data-fr-i18n-en="{{ site.brand.publication | escape }}">{% if lang == 'en' %}{{ site.brand.publication }}{% else %}{{ site.brand.publication_zh }}{% endif %}</span>
     </nav>
+  </div>
+  <div class="fr-header-language">
     {% include masthead-language-switcher.html locale=locale %}
   </div>
 </header>

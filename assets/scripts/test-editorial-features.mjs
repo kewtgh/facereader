@@ -23,7 +23,7 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
   try {
     const japan = bySlug("Society-lcer-japan");
     const japanEn = bySlug("Society-lcer-japan-en");
-    const routes = ["/", "/posts/", "/series/", "/about/", "/research/", japan];
+    const routes = ["/", "/posts/", "/series/", "/categories/", "/about/", "/research/", japan];
     for (const [width, height] of [[1440, 1050], [1280, 900], [768, 1024], [390, 844], [360, 800]]) {
       await page.setViewportSize({ width, height });
       for (const route of routes) {
@@ -38,12 +38,13 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
             const title = document.querySelector("h1");
             const logo = header.querySelector(".fr-brand-logo");
             const brand = header.querySelector(".fr-brand").getBoundingClientRect();
-            const navigation = header.querySelector("#site-nav").getBoundingClientRect();
+            const navigation = document.querySelector("#site-nav").getBoundingClientRect();
+            const tools = header.querySelector(".fr-header-actions").getBoundingClientRect();
             return {
               main: Math.round(main.getBoundingClientRect().width), header: Math.round(header.getBoundingClientRect().height),
               paper: getComputedStyle(document.body).backgroundColor, scrollWidth: document.documentElement.scrollWidth,
               logo: [logo.getAttribute("src"), logo.naturalWidth, logo.naturalHeight, logo.getBoundingClientRect().width],
-              brandFits: !navigation.width || brand.right <= navigation.left + 1,
+              brandFits: brand.right <= tools.left && (!navigation.width || navigation.top >= brand.bottom),
               body: content?.getBoundingClientRect().width, titleSize: parseInt(getComputedStyle(title).fontSize, 10),
               proseSize: content && parseFloat(getComputedStyle(content).fontSize),
               proseLine: content && parseFloat(getComputedStyle(content).lineHeight),
@@ -51,9 +52,10 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
             };
           });
           assert.ok(geometry.scrollWidth <= width, `${route}, ${width}px, ${language}: ${JSON.stringify(geometry)}`);
-          const gutter = width <= 760 ? 36 : width <= 1050 ? 48 : 80;
+          const publication = route !== "/posts/" && route !== japan;
+          const gutter = publication ? (width <= 680 ? 36 : width <= 850 ? 44 : 64) : (width <= 760 ? 36 : width <= 1050 ? 48 : 80);
           assert.equal(geometry.main, Math.min(1200, width - gutter), `${route} main width`);
-          assert.equal(geometry.header, width <= 760 ? 68 : width <= 1050 ? 82 : 92, `${route} masthead height`);
+          assert.equal(geometry.header, width <= 680 ? 70 : width <= 850 ? 72 : 86, `${route} masthead height`);
           assert.equal(geometry.paper, "rgb(246, 243, 236)");
           assert.deepEqual(geometry.logo.slice(0, 3), ["/assets/img/logo-facereader.png", 500, 300]);
           assert.ok(geometry.logo[3] > 0 && geometry.brandFits, `Brand and navigation overlap at ${width}px in ${language}`);
@@ -145,11 +147,11 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
     const researchTools = page.locator(".fr-research-tools article");
     assert.deepEqual(await researchTools.locator("a").evaluateAll(links => links.map(link => link.getAttribute("href"))),
       ["/leaders-scorecard/", "/darwin-leaders-benchmark/"]);
-    assert.match(await researchTools.nth(0).locator("p").textContent(), /LEADERS management scorecard/);
-    assert.match(await researchTools.nth(1).locator("p").textContent(), /15-company half-year benchmark/);
+    assert.match(await researchTools.nth(0).locator("p:not(.fr-tool-position)").textContent(), /LEADERS management scorecard/);
+    assert.match(await researchTools.nth(1).locator("p:not(.fr-tool-position)").textContent(), /15-company half-year benchmark/);
     await selectUiLanguage(page, "zh");
-    assert.match(await researchTools.nth(0).locator("p").textContent(), /企业管理能力画像/);
-    assert.match(await researchTools.nth(1).locator("p").textContent(), /半年度对照样本/);
+    assert.match(await researchTools.nth(0).locator("p:not(.fr-tool-position)").textContent(), /企业管理能力画像/);
+    assert.match(await researchTools.nth(1).locator("p:not(.fr-tool-position)").textContent(), /半年度对照样本/);
     const source = await page.locator(".fr-chart .fr-arrow:visible").getAttribute("href");
     assert.equal(source.split("#")[0], japan);
     await page.locator(".fr-chart .fr-arrow:visible").click();
@@ -219,8 +221,15 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
         await goto(url);
         assert.equal(await page.locator(".fr-article-author").count(), 0);
         assert.ok((await page.locator(".fr-article-byline > span").textContent()).trim());
-        assert.ok(await page.locator('#footer a[href="/about/"]').count());
+        assert.equal(await page.locator('#site-nav a[href="/about/"]').count(), 1);
+        assert.equal(await page.locator('#footer a[href="/about/#contact-author"]').count(), 1);
         assert.ok(await page.locator("[data-fr-save-article]").count());
+        const paragraph = await page.locator(".page__content > p").evaluateAll(paragraphs => {
+          const bodyText = paragraphs.find(node => node.textContent.trim().length > 20 && !node.querySelector("img"));
+          const style = getComputedStyle(bodyText);
+          return { indent: parseFloat(style.textIndent), size: parseFloat(style.fontSize) };
+        });
+        assert.equal(paragraph.indent, slug === "japan-en" ? 0 : 2 * paragraph.size, `${slug} paragraph indent at ${width}px`);
         const comments = page.locator(".page__comments");
         if (await comments.count()) {
           await comments.evaluate(node => node.scrollIntoView({ block: "center" }));
@@ -229,6 +238,8 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
       }
     }
     await goto("/about/");
+    assert.deepEqual(await page.locator(".fr-about-contacts a").evaluateAll(links => links.map(link => link.getAttribute("href"))),
+      ["mailto:facereader@witbacon.com", "https://x.com/", "https://facebook.com/", "https://linkedin.com/"]);
     for (const language of ["en", "zh"]) {
       await selectUiLanguage(page, language);
       const inactive = page.locator(".fr-about-body [data-fr-i18n-block][hidden]");
@@ -253,7 +264,7 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
       const box = element.getBoundingClientRect();
       return [prose.width, box.width, box.left - prose.right, getComputedStyle(element).position, box.top];
     });
-    assert.deepEqual(layout, [780, 216, 36, "sticky", 24]);
+    assert.deepEqual(layout, [856, 288, 56, "sticky", 26]);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     assert.ok(await aside.evaluate(element => element.getBoundingClientRect().bottom <= document.querySelector("#footer").getBoundingClientRect().top));
 

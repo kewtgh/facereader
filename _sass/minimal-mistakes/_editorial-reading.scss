@@ -55,7 +55,11 @@
   overflow-wrap: anywhere;
 }
 .fr-essay .page__content > p { margin: 0 0 19px; }
-.fr-essay .page__content :is(p, li), .fr-about-body .page__content :is(p, li) { line-height: inherit; text-indent: 0; }
+.fr-essay .page__content :is(p, li), .fr-about-body .page__content :is(p, li) { line-height: inherit; }
+.fr-about-body .page__content :is(p, li) { text-indent: 0; }
+.fr-essay .page__content > p:has(> img:only-child, > a:only-child > img:only-child) {
+  text-indent: 0;
+}
 .fr-essay .page__content .footnotes { font-size: var(--fr-note-size); }
 .fr-essay .page__content .footnotes :is(p, li) { line-height: 1.75; }
 .fr-essay .page__content :is(h1, h2, h3, h4), .fr-about-body .page__content :is(h2, h3, h4) {
@@ -71,22 +75,18 @@
 .fr-essay .page__content h3 { margin: 23px 0 10px; font-size: max(var(--fr-h3-size), 1em + 2px); }
 .fr-essay .page__content h4 { margin: 18px 0 8px; font-size: max(19px, 1em); }
 .fr-essay .page__content :is(h1, h2, h3, h4) { font-family: var(--fr-reading-font); }
-.fr-essay .page__content h2::after { content: none; }
-.fr-about-body .page__content h2 { padding-bottom: .25em; border-bottom: 1px solid d.$line; }
+.fr-essay .page__content h2::after, .fr-about-body .page__content h2::after { content: none; }
 .fr-about-body :is(h2, h3) { scroll-margin-top: 24px; }
-.fr-essay .page__content blockquote, .fr-about-body .page__content blockquote {
+.fr-essay .page__content blockquote { font-family: var(--fr-reading-font); }
+.fr-about-body .page__content blockquote {
   margin: 22px 0;
   padding: 12px 19px;
   border: 0;
   border-radius: 0;
   font: .95em/1.85 var(--fr-reading-font);
 }
-.fr-essay .page__content blockquote::before, .fr-about-body .page__content blockquote::before { content: none; }
 .fr-essay .page__content > figure { max-width: 100%; }
-.fr-essay .page__content .fr-table-scroll { border-radius: 0; }
 .fr-essay .page__content table.fr-content-table {
-  border-radius: 0 !important;
-  box-shadow: none;
   font: var(--fr-note-size)/1.65 d.$sans;
 }
 .fr-essay .page__content table.fr-content-table th,
