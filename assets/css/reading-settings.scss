@@ -8,6 +8,21 @@ search: false
   src: local("KaiTi"), local("Kaiti SC"), local("STKaiti"), local("AR PL KaitiM GB");
   font-display: swap;
 }
+:root {
+  --fr-cjk-serif: "Source Han Serif SC", "Source Han Serif CN", "Source Han Serif SC VF", "Source Han Serif CN VF", #{d.$serif};
+  --fr-cjk-sans: "Source Han Sans SC", "Source Han Sans CN", "Source Han Sans SC VF", "Source Han Sans CN VF", #{d.$sans};
+  --fr-english-serif: Georgia, "Times New Roman", "Liberation Serif", var(--fr-cjk-serif);
+  --fr-reading-font: var(--fr-cjk-serif);
+}
+[data-fr-page-language="en"], [data-fr-reading-font="georgia"] { --fr-reading-font: var(--fr-english-serif); }
+[data-fr-reading-font="serif"] { --fr-reading-font: var(--fr-cjk-serif); }
+[data-fr-reading-font="sans"] { --fr-reading-font: var(--fr-cjk-sans); }
+[data-fr-reading-font="kai"] { --fr-reading-font: "FaceReader Kaiti", var(--fr-cjk-serif); }
+[data-fr-reading-font="arial"] { --fr-reading-font: Arial, Helvetica, "Liberation Sans", var(--fr-cjk-sans); }
+:is(.fr-essay, .fr-reading-preview) { --fr-reading-size-offset: 0px; }
+[data-fr-reading-size="comfortable"] { --fr-reading-size-offset: 2px; }
+[data-fr-reading-size="large"] { --fr-reading-size-offset: 5px; }
+
 .fr-reading-sample { font: 700 18px/1 Georgia, serif; }
 .fr-reading-dialog {
   width: min(640px, calc(100vw - 32px));

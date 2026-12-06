@@ -290,7 +290,8 @@
 .fr-pillar h2 { margin: 2px 0 0; font-size: 25px; line-height: 1.38; }
 .fr-pillar__number { margin-inline-start: auto; align-self: start; color: design.$muted; font: 26px/1.3 Georgia, serif; }
 .fr-pillar__description { margin: 17px 0 19px; color: design.$muted; font-size: 16px; line-height: 1.7; }
-.fr-pillar__feature { padding: 15px 17px; border-radius: 4px; background: design.$publication-blue; }
+.fr-pillar__feature { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 4px; background: design.$publication-blue; }
+.fr-pillar__thumb { flex: none; width: clamp(64px, 8vw, 96px); height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: design.$radius; }
 .fr-pillar__feature h3 { margin: 5px 0 0; font-size: 21px; line-height: 1.5; }
 .fr-pillar__more, .fr-pillar__categories, .fr-category-directory ul, .fr-category-detail ul { margin: 0; padding: 0; list-style: none; }
 .fr-pillars li, .fr-category-directory li { margin: 0; }
@@ -488,6 +489,8 @@
 }
 @media (max-width: design.$compact) {
   .fr-map-themes__all { margin-inline-start: 0; }
+  .fr-pillar__feature { display: flow-root; }
+  .fr-pillar__thumb { float: inline-start; margin-inline-end: 12px; margin-block-end: 3px; }
   .fr-category-directory ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {

@@ -79,16 +79,16 @@ body { background: d.$canvas; font: 15px/1.75 d.$sans; }
 .fr-section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 20px; }
 .fr-section-head h2 { margin: 4px 0 0; font-size: 25px; line-height: 1.38; letter-spacing: -.035em; }
 .fr-section-head .fr-arrow { flex: 0 0 auto; }
-.fr-editorial-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.fr-editorial-grid { gap: d.$gap; }
+.fr-editorial-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px; }
 .fr-story { min-width: 0; overflow-wrap: anywhere; }
-.fr-story--series { padding-top: 15px; border-top: 1px solid d.$line; }
 .fr-story a, .fr-posts-card h3 a { color: d.$ink; text-decoration: none; }
 .fr-story a:hover, .fr-posts-card h3 a:hover { color: d.$accent-text; }
-.fr-story .fr-eyebrow { margin-top: 14px; }
-.fr-story h3 { margin: 8px 0; font-size: var(--fr-list-title-size); line-height: 1.45; }
+.fr-story .fr-cover + .fr-eyebrow { margin-top: 14px; }
+.fr-story h3 { margin: 8px 0; font-size: var(--fr-h2-size); line-height: 1.4; }
 .fr-story__summary { margin: 5px 0 8px; color: d.$muted; font-size: var(--fr-summary-size); line-height: 1.7; }
 .fr-story .fr-meta { margin: 0; }
+.fr-editorial-grid__more h3 { font-size: 21px; }
+.fr-editorial-grid__more .fr-story + .fr-story { margin-top: 18px; padding-top: 16px; border-top: 1px solid d.$line; }
 // Shared theme index and compact discovery links.
 #main.fr-publication { @include d.publication-shell; padding-bottom: 64px; }
 .fr-publication > .fr-editorial-head, .fr-categories .fr-editorial-head { padding: 42px 0 32px; border: 0; }
@@ -219,6 +219,7 @@ body { background: d.$canvas; font: 15px/1.75 d.$sans; }
 @media (max-width: d.$publication-tablet) {
   .fr-publication > .fr-editorial-head, .fr-categories .fr-editorial-head { padding-top: 30px; }
   .fr-concept-grid:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fr-editorial-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .fr-welcome { gap: 24px; padding: 28px; }
   .fr-welcome__about { padding: 0; }
   .fr-welcome__guide { padding-inline-start: 24px; }
@@ -350,8 +351,6 @@ body { background: d.$canvas; font: 15px/1.75 d.$sans; }
   .fr-section-head { gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
   .fr-section-head h2 { font-size: 22px; }
   .fr-section-head .fr-arrow { font-size: 12px; }
-  .fr-editorial-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .fr-story .fr-cover { aspect-ratio: 2.1 / 1; }
   .fr-archive-rail { border-inline-start: 0; border-top: 1px solid d.$line; padding: 18px 0 0; }
   .fr-archive-tools { padding-block: 15px; }
   .fr-archive-tools form, .fr-archive-tools input { width: 100%; }

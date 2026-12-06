@@ -3,13 +3,27 @@
 {% assign entry_lang = entry.article_language %}
 {% assign entry_locale = entry.locale | default: site.locale %}
 {% assign pillar = site.data.editorial_pillars | where: 'id', entry.editorial_pillar | first %}
+{% assign summary_chars = 140 %}
+{% assign summary_words = 24 %}
+{% if include.compact %}
+  {% assign summary_chars = 100 %}
+  {% assign summary_words = 17 %}
+{% endif %}
 <article class="fr-story">
   <a href="{{ entry.url | relative_url }}">
-    {% include editorial-cover.html image=entry_image %}
+    {% unless include.compact %}{% include editorial-cover.html image=entry_image %}{% endunless %}
     {% if pillar %}<p class="fr-eyebrow">{{ pillar[entry_lang] }}</p>{% endif %}
-    <h3>{{ entry.title | markdownify | strip_html | strip_newlines }}</h3>
+    <h3>{{ entry.catalog_title | default: entry.title | escape }}</h3>
   </a>
-  {% if entry.catalog_excerpt != blank %}<p class="fr-story__summary">{{ entry.catalog_excerpt | truncate: 112 | escape }}</p>{% endif %}
+  {% if entry.catalog_excerpt != blank %}
+    <p class="fr-story__summary">
+      {%- if entry_lang == 'en' -%}
+        {{ entry.catalog_excerpt | truncatewords: summary_words | escape }}
+      {%- else -%}
+        {{ entry.catalog_excerpt | truncate: summary_chars | escape }}
+      {%- endif -%}
+    </p>
+  {% endif %}
   <p class="fr-meta">
     <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: '%Y-%m-%d' }}</time>
     {% if entry.read_time %}<span aria-hidden="true"> · </span>{{ entry.reading_minutes }} {{ site.data.ui-text[entry_locale].minute_read }}{% endif %}
