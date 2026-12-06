@@ -12,54 +12,54 @@ dialog.search-content {
   max-height: min(820px, calc(var(--fr-search-height, 100dvh) - 76px));
   padding: 0;
   overflow: hidden;
-  border: 1px solid d.$line;
+  border: 1px solid d.site(line);
   border-radius: 12px;
-  background: d.$publication-surface;
-  color: d.$ink;
-  box-shadow: 0 22px 70px d.$panel-border;
+  background: d.site(publication-surface);
+  color: d.site(ink);
+  box-shadow: 0 22px 70px d.site(panel-border);
 }
 dialog.search-content[open], .search-content__inner-wrap, .algolia-page { display: flex; flex-direction: column; }
-dialog.search-content::backdrop { background: d.$dialog-shade; }
+dialog.search-content::backdrop { background: d.site(shade); }
 .search-content .search-content__inner-wrap, .search-content .algolia-page { min-height: 0; }
 .fr-search-head, .algolia-searchbox, .fr-search-footer { flex: none; }
 .fr-search-head { display: flex; align-items: center; gap: 10px; padding: 20px var(--fr-search-pad) 12px; }
-.fr-search-head h2 { margin: 0; color: d.$heading; font-size: 25px; }
+.fr-search-head h2 { margin: 0; color: d.site(heading); font-size: 25px; }
 .fr-search-head .fr-brand-logo { width: 44px; }
 .fr-search-close {
   display: flex; align-items: center; justify-content: center; gap: 6px;
   min-width: 44px; min-height: 44px; margin-inline-start: auto; padding: 6px;
-  border: 0; border-radius: 4px; background: transparent; color: d.$muted;
+  border: 0; border-radius: 4px; background: transparent; color: d.site(muted);
   font: 14px/1.5 d.$sans; cursor: pointer;
 }
 .fr-search-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.fr-search-close:hover { background: d.$publication-blue; }
-.fr-search-close kbd { padding: 2px 4px; border: 1px solid d.$line; border-radius: 4px; background: d.$canvas; font: 12px/1.4 d.$sans; }
+.fr-search-close:hover { background: d.site(publication-blue); }
+.fr-search-close kbd { padding: 2px 4px; border: 1px solid d.site(line); border-radius: 4px; background: d.site(canvas); font: 12px/1.4 d.$sans; }
 .search-content .search-input { margin: 0 var(--fr-search-pad) 12px; width: auto; }
 .algolia-searchbox { padding-inline: var(--fr-search-pad, 0); }
 .algolia-page .ais-SearchBox-form {
   display: flex; align-items: center; gap: 8px; min-height: 54px;
-  margin: 0; padding: 0 7px; border: 1px solid d.$control-border;
-  border-radius: 6px; background: d.$surface;
+  margin: 0; padding: 0 7px; border: 1px solid d.site(control-border);
+  border-radius: 6px; background: d.site(surface);
 }
-.algolia-page .ais-SearchBox-form:focus-within { outline: 2px solid d.$action; outline-offset: 1px; }
+.algolia-page .ais-SearchBox-form:focus-within { outline: 2px solid d.site(action); outline-offset: 1px; }
 .algolia-page .ais-SearchBox-input {
   flex: 1; min-width: 0; min-height: 46px; margin: 0; padding: 0;
   border: 0; outline: 0; box-shadow: none; background: transparent;
-  color: d.$ink; font: 18px/1.5 d.$sans;
+  color: d.site(ink); font: 18px/1.5 d.$sans;
 }
 .algolia-page .ais-SearchBox-input:focus { box-shadow: none; }
 .algolia-page .ais-SearchBox-input::-webkit-search-cancel-button { display: none; }
 .algolia-page .ais-SearchBox-form button {
   min-width: 44px; min-height: 44px; padding: 0 6px; border: 0; border-radius: 4px;
-  background: transparent; color: d.$action; font: 13px/1.5 d.$sans; cursor: pointer;
+  background: transparent; color: d.site(action); font: 13px/1.5 d.$sans; cursor: pointer;
 }
-.algolia-page .ais-SearchBox-form button:hover { background: d.$selection; }
-.fr-search-hint { margin: 8px 0 12px; color: d.$muted; font: 13px/1.5 d.$sans; }
+.algolia-page .ais-SearchBox-form button:hover { background: d.site(selection); }
+.fr-search-hint { margin: 8px 0 12px; color: d.site(muted); font: 13px/1.5 d.$sans; }
 .fr-search-scroll { min-height: 0; padding: 0 var(--fr-search-pad, 0) 10px; }
 .search-content .fr-search-scroll { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .fr-search-scroll:focus-visible { outline-offset: -2px; }
-.algolia-stats { padding: 12px 0 10px; border-top: 1px solid d.$line; color: d.$muted; font: 13px/1.55 d.$sans; }
-.fr-search-footer { margin: 0; padding: 11px var(--fr-search-pad); border-top: 1px solid d.$line; background: d.$publication-panel; color: d.$muted; text-align: end; font: 12px/1.5 d.$sans; }
+.algolia-stats { padding: 12px 0 10px; border-top: 1px solid d.site(line); color: d.site(muted); font: 13px/1.55 d.$sans; }
+.fr-search-footer { margin: 0; padding: 11px var(--fr-search-pad); border-top: 1px solid d.site(line); background: d.site(publication-panel); color: d.site(muted); text-align: end; font: 12px/1.5 d.$sans; }
 [data-fr-search-error] { display: flex; flex-wrap: wrap; gap: 8px; padding: 5px 0 15px; }
 @media (max-width: d.$publication-mobile) {
   dialog.search-content {

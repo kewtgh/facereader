@@ -7,7 +7,7 @@
 {% include copyright.html locale=locale %}
 {% assign direction = page.direction | default: layout.direction | default: site.direction %}
 {% unless direction %}{% if site.rtl %}{% assign direction = 'rtl' %}{% else %}{% assign direction = 'ltr' %}{% endif %}{% endunless %}
-<html lang="{{ locale | replace: '_', '-' | default: "en" }}" class="no-js" dir="{{ direction | escape }}"{% if page.collection == 'posts' or page.url contains '/en/' %} data-fr-page-language="{{ locale | slice: 0, 2 }}"{% endif %}>
+<html lang="{{ locale | replace: '_', '-' | default: "en" }}" class="no-js" dir="{{ direction | escape }}" data-site-theme="classic"{% if page.collection == 'posts' or page.url contains '/en/' %} data-fr-page-language="{{ locale | slice: 0, 2 }}"{% endif %}>
   <head>
     {% include head.html locale=locale %}
     {% include head/custom.html locale=locale %}

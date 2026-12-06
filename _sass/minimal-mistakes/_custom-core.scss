@@ -28,7 +28,7 @@ body { line-height: 1.7; }
   flex-wrap: wrap;
   gap: 8px 12px;
   margin: 0 0 12px;
-  color: design.$panel-muted;
+  color: design.site(panel-muted);
   font: 13px/1.4 design.$sans;
 }
 .page-language-switcher ul {
@@ -37,9 +37,9 @@ body { line-height: 1.7; }
   margin: 0;
   padding: 3px;
   list-style: none;
-  border: 1px solid design.$line;
+  border: 1px solid design.site(line);
   border-radius: 5px;
-  background: design.$publication-surface;
+  background: design.site(publication-surface);
 }
 .page-language-switcher :is(a, .is-current) {
   display: flex;
@@ -50,12 +50,12 @@ body { line-height: 1.7; }
   min-height: 44px;
   padding: 7px 12px;
   border-radius: 3px;
-  color: design.$action;
+  color: design.site(action);
   font-size: 15px;
   text-decoration: none;
 }
-.page-language-switcher a:hover { background: design.$canvas; }
-.page-language-switcher .is-current { color: design.$selected-ink; background: design.$selection; font-weight: 600; }
+.page-language-switcher a:hover { background: design.site(canvas); }
+.page-language-switcher .is-current { color: design.site(selected-ink); background: design.site(selection); font-weight: 600; }
 .page-language-switcher [aria-hidden] { font-size: 12px; }
 .fr-article-toolbar .page-language-switcher { margin: 0; }
 @media (max-width: design.$mobile) {
@@ -157,7 +157,7 @@ body { line-height: 1.7; }
   width: min(360px, 78%);
   height: 1px;
   margin: 0.35rem auto 0;
-  background: rgba(34, 48, 66, 0.10);
+  background: design.alpha(design.site(heading), 0.10);
 }
 
 /* ---- B) Markdown 常见兜底：img + em / img + br + em ---- */
@@ -219,8 +219,8 @@ body { line-height: 1.7; }
  * 2) ✅ 作者栏：淡化 + 略微缩窄 + 与专题栏统一卡片语言
  * ===================================================== */
 .layout--single .sidebar .h-card {
-  background: $fr-panel-bg !important;
-  border: 1px solid $fr-panel-border !important;
+  background: design.site(panel-background) !important;
+  border: 1px solid design.site(panel-border) !important;
   border-radius: $fr-card-radius !important;
   box-shadow: none !important;
   padding: 1.1rem 0.95rem 1.05rem !important;
@@ -241,13 +241,13 @@ body { line-height: 1.7; }
   font-size: 1.04rem;
   font-weight: 500;
   margin-bottom: 0.25rem;
-  color: color.mix($text-color, #000, 82%);
+  color: design.tint(design.site(ink), #000, 82%);
 }
 
 .layout--single .sidebar .author__bio {
   font-size: 1rem;
   line-height: 1.6;
-  color: $muted-text-color;
+  color: design.site(legacy-muted);
 }
 
 .layout--single .sidebar .author__urls-wrapper { margin-top: 0.85rem; }
@@ -295,8 +295,8 @@ body { line-height: 1.7; }
  * 3) ✅ 专题栏（About 也要生效）—— 不依赖 layout--about
  * ===================================================== */
 .sidebar .nav__list {
-  background: $fr-panel-bg !important;
-  border: 1px solid $fr-panel-border !important;
+  background: design.site(panel-background) !important;
+  border: 1px solid design.site(panel-border) !important;
   box-shadow: $fr-card-shadow;
   border-radius: $fr-card-radius !important;
   padding: 1.1rem 1.05rem 1.2rem !important;
@@ -338,4 +338,120 @@ body { line-height: 1.7; }
   .layout--single .page {
     width: calc(100% - 240px);
   }
+}
+
+/* Keep the three primary homepage actions aligned when translated copy wraps. */
+.feature__wrapper--home-primary .btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  width: 10em;
+  padding-inline: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+@include breakpoint($small) {
+  .feature__wrapper--home-primary {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .feature__wrapper--home-primary .feature__item,
+  .feature__wrapper--home-primary .archive__item,
+  .feature__wrapper--home-primary .archive__item-body {
+    display: flex;
+  }
+
+  .feature__wrapper--home-primary .archive__item,
+  .feature__wrapper--home-primary .archive__item-body {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .feature__wrapper--home-primary .archive__item-body {
+    flex: 1 1 auto;
+  }
+
+  .feature__wrapper--home-primary .archive__item-body > p:last-child {
+    margin-top: auto;
+  }
+}
+
+.leaders-floating-back {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 0.9rem;
+  border-radius: 999px;
+  background: design.site(heading);
+  color: #ffffff !important;
+  font-family: $sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22);
+}
+
+.leaders-floating-back:hover,
+.leaders-floating-back:focus {
+  background: design.tint(design.site(heading), design.site(primary), 78%);
+}
+
+.page__hero--overlay .page__hero-actions .btn,
+.page__hero--overlay .page__hero-actions .btn:visited {
+  text-decoration: none !important;
+}
+
+.page__hero--overlay .page__hero-actions .btn--light-outline,
+.page__hero--overlay .page__hero-actions .btn--light-outline:visited {
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff !important;
+}
+
+.page__hero--overlay .page__hero-actions .btn--light-outline:hover,
+.page__hero--overlay .page__hero-actions .btn--light-outline:focus {
+  background: rgba(255, 255, 255, 0.26);
+  color: #ffffff !important;
+}
+
+.sidebar .nav__items {
+  margin: 0;
+  padding-left: 0.2rem;
+  font-size: 1.1rem;
+  line-height: 1.72;
+}
+
+.sidebar .nav__items li { margin: 0.25rem 0; }
+
+.sidebar .nav__items a {
+  color: design.site(ink);
+  display: block;
+  width: 100%;
+  padding: 0.18rem 0.3rem;
+  border-radius: 0.35rem;
+  overflow-wrap: anywhere;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* hover */
+.sidebar .nav__items a:hover,
+.sidebar .nav__items a:focus {
+  background: design.site(action) !important;
+  color: #ffffff !important;
+}
+
+/* active/current：也别太深 */
+.sidebar .nav__items .active > a,
+.sidebar .nav__items a.active,
+.sidebar .nav__items a[aria-current="true"],
+.sidebar .nav__items a[aria-current="page"] {
+  background: design.tint(design.site(action), #ffffff, 16%) !important;
+  color: design.site(heading) !important;
+  font-weight: 700 !important;
 }

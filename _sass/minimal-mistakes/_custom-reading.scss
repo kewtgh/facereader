@@ -12,7 +12,7 @@
 .sidebar__right .toc,
 .sidebar .toc {
   background: rgba(255, 255, 255, 0.55) !important;
-  border: 1px solid rgba(34, 48, 66, 0.10) !important;
+  border: 1px solid d.alpha(d.site(heading), 0.10) !important;
   border-radius: 0.95rem !important;
   box-shadow: none !important;
   overflow: hidden;
@@ -22,12 +22,12 @@
 /* Title bar */
 .sidebar__right .toc__title,
 .sidebar .toc__title {
-  background: rgba(34, 48, 66, 0.06) !important;
-  color: rgba(34, 48, 66, 0.78) !important;
+  background: d.alpha(d.site(heading), 0.06) !important;
+  color: d.alpha(d.site(heading), 0.78) !important;
   font-weight: 800 !important;
   letter-spacing: 0;
   padding: 0.42rem 0.70rem !important;
-  border-bottom: 1px solid rgba(34, 48, 66, 0.10) !important;
+  border-bottom: 1px solid d.alpha(d.site(heading), 0.10) !important;
   margin: 0 !important;
 }
 
@@ -97,7 +97,7 @@
 .sidebar__right .toc__menu > li > a,
 .sidebar .toc__menu > li > a {
   padding-left: 0.70rem !important;
-  color: $fr-ink !important;
+  color: d.site(heading) !important;
   font-weight: 700;
 }
 
@@ -106,7 +106,7 @@
 .sidebar .toc__menu > li > ul > li > a {
   padding-left: 1.25rem !important;
   font-size: 0.76rem !important;
-  color: color.mix($fr-ink, $fr-warm-accent, 74%) !important;
+  color: d.tint(d.site(heading), d.site(warm-accent), 74%) !important;
   font-weight: 600;
   opacity: 0.94;
 }
@@ -116,7 +116,7 @@
 .sidebar .toc__menu > li > ul > li > ul > li > a {
   padding-left: 1.85rem !important;
   font-size: 0.74rem !important;
-  color: color.mix($fr-panel-muted, $fr-action-color, 72%) !important;
+  color: d.tint(d.site(panel-muted), d.site(action), 72%) !important;
   opacity: 0.90;
 }
 
@@ -125,7 +125,7 @@
 .sidebar .toc__menu > li > ul > li > ul > li > ul > li > a {
   padding-left: 2.35rem !important;
   font-size: 0.72rem !important;
-  color: $fr-panel-muted !important;
+  color: d.site(panel-muted) !important;
   opacity: 0.86;
 }
 
@@ -189,8 +189,8 @@
   border-collapse: separate !important;
   border-spacing: 0 !important;
   margin: 1.6rem 0 2rem !important;
-  background: d.$table-surface !important;
-  border: 1px solid d.$table-frame !important;
+  background: d.site(table-surface) !important;
+  border: 1px solid d.site(table-frame) !important;
   border-radius: 0.5rem !important;
   overflow-x: auto;
   overflow-y: hidden;
@@ -199,8 +199,8 @@
 }
 
 .page__content table:not(.rouge-table) thead th {
-  background: d.$table-heading !important;
-  color: d.$heading !important;
+  background: d.site(table-heading) !important;
+  color: d.site(heading) !important;
   font-weight: 700 !important;
   font-size: 0.9rem !important;
   padding: 0.6rem 0.65rem !important;
@@ -212,17 +212,17 @@
   padding: 0.55rem 0.65rem !important;
   font-size: 0.9rem !important;
   text-align: start;
-  border-bottom: 1px solid d.$table-rule !important;
+  border-bottom: 1px solid d.site(table-rule) !important;
   background: transparent !important;
 }
 
 /* 极淡斑马纹 */
 .page__content table:not(.rouge-table) tbody tr:nth-child(even) td {
-  background: d.$table-stripe !important;
+  background: d.site(table-stripe) !important;
 }
 
 .page__content table:not(.rouge-table) tbody tr:hover td {
-  background: d.$table-hover !important;
+  background: d.site(table-hover) !important;
 }
 
 .page__content table:not(.rouge-table) tbody tr:last-child td {
@@ -249,7 +249,7 @@
 }
 
 .page__content .fr-table-scroll:focus-visible {
-  outline: 2px solid $link-color;
+  outline: 2px solid d.site(link);
   outline-offset: 3px;
 }
 
@@ -271,27 +271,27 @@
 }
 
 .page__content table.leaders-compare__table thead th {
-  background: rgba(32, 94, 117, 0.08) !important;
-  color: color.mix($text-color, $primary-color, 76%) !important;
+  background: d.alpha(d.site(tool-accent), 0.08) !important;
+  color: d.tint(d.site(ink), d.site(primary), 76%) !important;
   text-align: left !important;
 }
 
 .page__content table.leaders-compare__table th,
 .page__content table.leaders-compare__table td {
   padding: 0.68rem 0.75rem !important;
-  border-bottom: 1px solid rgba(34, 48, 66, 0.08) !important;
+  border-bottom: 1px solid d.alpha(d.site(heading), 0.08) !important;
 }
 
 .page__content table.leaders-compare__table tbody td,
 .page__content table.leaders-compare__table tbody td:last-child {
-  color: color.mix($text-color, $muted-text-color, 84%) !important;
+  color: d.tint(d.site(ink), d.site(legacy-muted), 84%) !important;
   font-weight: 400 !important;
   text-align: left !important;
 }
 
 .page__content table.leaders-compare__table tbody td.is-best,
 .page__content table.leaders-compare__table tbody td.is-best:last-child {
-  color: $fr-action-color !important;
+  color: d.site(action) !important;
   font-family: $sans-serif;
   font-weight: 800 !important;
 }
@@ -305,15 +305,15 @@
   padding: 1.05rem 1.2rem;
   padding-inline-start: 2.2em;
   border: 0;
-  background: d.$quote-background;
+  background: d.site(quote-background);
   border-radius: d.$publication-radius;
   font-family: $serif;
   font-weight: 500;
   font-style: normal;
   font-size: 1.02em;
   line-height: 1.82;
-  color: d.$quote-text !important;
-  box-shadow: 0 5px 16px rgba(34, 48, 66, 0.05);
+  color: d.site(quote-text) !important;
+  box-shadow: 0 5px 16px d.alpha(d.site(heading), 0.05);
 }
 .page__content blockquote p { margin: 0.35rem 0; }
 .page__content blockquote p:last-child { margin-bottom: 0; }
@@ -322,14 +322,14 @@
   position: absolute;
   inset-block-start: .32em;
   inset-inline-start: .34em;
-  color: d.$quote-mark;
+  color: d.site(quote-mark);
   font: 700 1.85em/1 Georgia, serif;
 }
 
 .page__content blockquote cite {
   display: block;
   margin-top: 0.65rem;
-  color: $muted-text-color;
+  color: d.site(legacy-muted);
   font-family: $sans-serif;
   font-size: 0.84em;
   font-style: normal;
@@ -353,10 +353,10 @@
   height: 1.5em;
   margin-inline: 0.08em;
   padding: 0 0.2em;
-  border: 1px solid rgba($fr-action-color, 0.24);
+  border: 1px solid d.alpha(d.site(action), 0.24);
   border-radius: 0.35em;
-  background: rgba($fr-action-color, 0.08);
-  color: $fr-action-color;
+  background: d.alpha(d.site(action), 0.08);
+  color: d.site(action);
   font-family: $sans-serif;
   font-size: 0.85em;
   font-weight: 600;
@@ -366,17 +366,17 @@
 
 .page__content .footnote:hover,
 .page__content .footnote:focus-visible {
-  border-color: $fr-action-color;
-  background: rgba($fr-action-color, 0.16);
+  border-color: d.site(action);
+  background: d.alpha(d.site(action), 0.16);
 }
 
 .page__content sup:target .footnote {
-  outline: 2px solid $fr-action-color;
+  outline: 2px solid d.site(action);
   outline-offset: 2px;
 }
 
 .page__content .footnote:focus-visible {
-  outline: 2px solid $fr-action-color;
+  outline: 2px solid d.site(action);
   outline-offset: 2px;
 }
 
@@ -388,11 +388,11 @@
   max-height: min(45vh, 22rem);
   overflow-y: auto;
   padding: 0.85rem 1rem;
-  border: 1px solid $border-color;
+  border: 1px solid d.site(line);
   border-radius: 0.55rem;
-  background: d.$note-popup;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2), 0 0 0 1px rgba($fr-action-color, 0.12);
-  color: $text-color;
+  background: d.site(note-popup);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2), 0 0 0 1px d.alpha(d.site(action), 0.12);
+  color: d.site(ink);
   font-family: $sans-serif;
   font-size: 0.87rem;
   line-height: 1.6;
@@ -412,16 +412,16 @@
   border: 0;
   border-radius: 0.4rem;
   background: transparent;
-  color: $text-color;
+  color: d.site(ink);
   font-size: 1.4rem;
   cursor: pointer;
 }
 .fr-footnote-preview__close[hidden] { display: none; }
-.fr-footnote-preview__close:focus-visible { outline: 2px solid $fr-action-color; outline-offset: -2px; }
+.fr-footnote-preview__close:focus-visible { outline: 2px solid d.site(action); outline-offset: -2px; }
 .fr-footnote-preview__label {
   display: block;
   margin-bottom: 0.35rem;
-  color: $fr-action-color;
+  color: d.site(action);
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -454,10 +454,10 @@
 .page__content .footnotes {
   margin-top: 3rem;
   padding: 1rem 1.1rem 0.7rem;
-  border-top: 2px solid rgba($fr-warm-accent, 0.46);
+  border-top: 2px solid d.alpha(d.site(warm-accent), 0.46);
   border-radius: 0.4rem;
-  background: d.$note-surface;
-  color: $fr-panel-muted;
+  background: d.site(note-surface);
+  color: d.site(panel-muted);
 }
 
 .page__content .footnotes ol {
@@ -471,7 +471,7 @@
 }
 
 .page__content .footnotes li::marker {
-  color: d.$accent-text;
+  color: d.site(accent-text);
   font-weight: 800;
 }
 
@@ -487,15 +487,15 @@
   min-height: 1.5em;
   border-radius: 0.3em;
   margin-inline-start: 0.18em;
-  color: $fr-action-color;
+  color: d.site(action);
   font-weight: 800;
   text-decoration: none !important;
 }
 
 .page__content a.reversefootnote:hover,
 .page__content a.reversefootnote:focus-visible {
-  color: $fr-action-hover;
-  background: rgba($fr-action-color, 0.08);
+  color: d.site(action-hover);
+  background: d.alpha(d.site(action), 0.08);
 }
 
 .page__content .footnotes > ol.fr-footnotes-linked {
@@ -514,15 +514,15 @@
   top: 0;
   margin: 0;
   padding-inline: 0.15em;
-  border: 1px solid rgba($fr-action-color, 0.18);
-  background: rgba($fr-action-color, 0.06);
+  border: 1px solid d.alpha(d.site(action), 0.18);
+  background: d.alpha(d.site(action), 0.06);
   font-family: $sans-serif;
   font-size: 0.82rem;
   line-height: 1.65;
 }
 
 .page__content a.reversefootnote:focus-visible {
-  outline: 2px solid $fr-action-color;
+  outline: 2px solid d.site(action);
   outline-offset: 2px;
 }
 
@@ -568,14 +568,14 @@ html[lang^="en"] .page__hero--overlay .page__title {
 .page__hero--overlay .page__hero-actions .btn--primary {
   background-color: #ffffff;
   border-color: #ffffff;
-  color: $fr-action-color !important;
+  color: d.site(action) !important;
   box-shadow: 0 10px 24px rgba(255, 255, 255, 0.16);
 }
 .page__hero--overlay .page__hero-actions .btn--primary:hover,
 .page__hero--overlay .page__hero-actions .btn--primary:focus {
   background-color: #f7fbff;
   border-color: #f7fbff;
-  color: $fr-action-hover !important;
+  color: d.site(action-hover) !important;
   box-shadow: 0 12px 26px rgba(255, 255, 255, 0.20);
 }
 
@@ -594,7 +594,7 @@ html[lang^="en"] .page__hero--overlay .page__title {
 /* 首页 grid 卡片 */
 .entries-grid .archive__item {
   border-radius: $fr-card-radius;
-  border: 1px solid $fr-card-border;
+  border: 1px solid d.site(card-border);
   padding: 1rem 1rem 0.9rem;
   box-shadow: $fr-card-shadow;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -607,14 +607,14 @@ html[lang^="en"] .page__hero--overlay .page__title {
 /* 按钮基础（保留 的主色） */
 .btn--primary,
 .btn--primary:visited {
-  background-color: $fr-action-color;
-  border-color: $fr-action-color;
+  background-color: d.site(action);
+  border-color: d.site(action);
   color: #fff !important;
 }
 .btn--primary:hover,
 .btn--primary:focus {
-  background-color: $fr-action-hover;
-  border-color: $fr-action-hover;
+  background-color: d.site(action-hover);
+  border-color: d.site(action-hover);
   color: #fff !important;
 }
 .btn--secondary {
@@ -688,8 +688,8 @@ html[lang^="en"] .page__hero--overlay .page__title {
   margin-top: 2.5rem;
   margin-bottom: 1.15rem;
   padding-inline-start: 0.75rem;
-  border-inline-start: 5px solid $fr-warm-accent;
-  color: $fr-ink;
+  border-inline-start: 5px solid d.site(warm-accent);
+  color: d.site(heading);
   font-size: 1.82rem;
   font-weight: 800;
   line-height: 1.28;
@@ -708,8 +708,8 @@ html[lang^="en"] .page__hero--overlay .page__title {
   margin-top: 2.2rem;
   margin-bottom: 1rem;
   padding-bottom: 0.35rem;
-  color: $fr-ink;
-  border-bottom: 1px solid rgba(34, 48, 66, 0.15);
+  color: d.site(heading);
+  border-bottom: 1px solid d.alpha(d.site(heading), 0.15);
 }
 
 .page__content h2::after {
@@ -718,7 +718,7 @@ html[lang^="en"] .page__hero--overlay .page__title {
   bottom: -1px;
   width: 3.2rem;
   height: 3px;
-  background: $fr-warm-accent;
+  background: d.site(warm-accent);
   content: "";
 }
 
@@ -732,7 +732,7 @@ html[lang^="en"] .page__hero--overlay .page__title {
   margin-top: 1.7rem;
   margin-bottom: 0.85rem;
   padding-inline-start: 0.65rem;
-  border-inline-start: 3px solid rgba($fr-warm-accent, 0.74);
+  border-inline-start: 3px solid d.alpha(d.site(warm-accent), 0.74);
   color: #70461f;
 }
 
@@ -755,7 +755,7 @@ html[lang^="en"] .page__hero--overlay .page__title {
 .page__content h5 {
   margin-top: 1.15rem;
   margin-bottom: 0.55rem;
-  color: $fr-action-color;
+  color: d.site(action);
   font-size: 0.98rem;
   font-weight: 750;
   line-height: 1.48;
@@ -765,7 +765,7 @@ html[lang^="en"] .page__hero--overlay .page__title {
 .page__content h6 {
   margin-top: 1rem;
   margin-bottom: 0.5rem;
-  color: $fr-panel-muted;
+  color: d.site(panel-muted);
   font-size: 0.9rem;
   font-weight: 800;
   line-height: 1.5;
@@ -778,8 +778,8 @@ html[lang^="en"] .page__hero--overlay .page__title {
 
 /* 选中tag突出效果 */
 .tag-item.is-active {
-  border-color: $fr-warm-accent;
-  color: $fr-accent-text;
+  border-color: d.site(warm-accent);
+  color: d.site(accent-text);
   background: rgba(168, 100, 42, 0.08);
   font-weight: 600;
 }

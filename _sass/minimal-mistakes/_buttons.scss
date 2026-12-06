@@ -1,3 +1,4 @@
+@use "design-tokens" as d;
 @use "support" as *;
 @use "sass:color";
 /* ==========================================================================
@@ -50,17 +51,27 @@
   @each $buttoncolor, $color in $buttoncolors {
     &--#{$buttoncolor} {
       &, &:visited {
-        @include yiq-contrasted($color);
+        @if $buttoncolor == primary {
+          background-color: d.site(primary);
+          color: yiq-contrast-color($color);
+        } @else {
+          @include yiq-contrasted($color);
+        }
       }
       @if ($buttoncolor == inverse) {
-        border: 1px solid $border-color;
+        border: 1px solid d.site(line);
       }
       @if ($buttoncolor == light-outline) {
         border: 1px solid #fff;
       }
 
       &:hover {
-        @include yiq-contrasted(color.mix(#000, $color, 20%));
+        @if $buttoncolor == primary {
+          background-color: d.tint(#000, d.site(primary), 20%);
+          color: yiq-contrast-color($color);
+        } @else {
+          @include yiq-contrasted(color.mix(#000, $color, 20%));
+        }
       }
     }
   }

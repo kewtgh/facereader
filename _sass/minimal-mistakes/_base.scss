@@ -1,3 +1,4 @@
+@use "design-tokens" as d;
 @use "support" as *;
 @use "sass:color";
 /* ==========================================================================
@@ -15,7 +16,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  color: $text-color;
+  color: d.site(ink);
   font-family: $global-font-family;
   line-height: 1.5;
 
@@ -74,7 +75,7 @@ p {
 u,
 ins {
   text-decoration: none;
-  border-bottom: 1px solid $text-color;
+  border-bottom: 1px solid d.site(ink);
   a {
     color: inherit;
   }
@@ -105,7 +106,7 @@ abbr[title],
 abbr[data-original-title] {
   text-decoration: none;
   cursor: help;
-  border-bottom: 1px dotted $text-color;
+  border-bottom: 1px dotted d.site(ink);
 }
 
 /* blockquotes */
@@ -115,8 +116,8 @@ blockquote {
   margin-inline-end: 1em;
   padding-inline: 1em;
   font-style: italic;
-  border-inline-start: 0.25em solid $primary-color;
-  background-color: color.mix($background-color, $accent-color, 90%);
+  border-inline-start: 0.25em solid d.site(primary);
+  background-color: d.tint(d.site(canvas), d.site(brand-accent), 90%);
 
   cite {
     font-style: italic;
@@ -136,11 +137,11 @@ a {
   }
 
   &:visited {
-    color: $link-color-visited;
+    color: d.site(link-visited);
   }
 
   &:hover {
-    color: $link-color-hover;
+    color: d.site(link-hover);
     outline: 0;
   }
 }
@@ -171,7 +172,7 @@ hr {
   display: block;
   margin: 1em 0;
   border: 0;
-  border-top: 1px solid $border-color;
+  border-top: 1px solid d.site(line);
 }
 
 /* lists */
@@ -250,7 +251,7 @@ figure {
 
 figcaption {
   margin-bottom: 0.5em;
-  color: $muted-text-color;
+  color: d.site(legacy-muted);
   font-family: $caption-font-family;
   font-size: $type-size-6;
 
@@ -259,7 +260,7 @@ figcaption {
     transition: $global-transition;
 
     &:hover {
-      color: $link-color-hover;
+      color: d.site(link-hover);
     }
   }
 }

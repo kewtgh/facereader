@@ -1,3 +1,4 @@
+@use "design-tokens" as d;
 @use "support" as *;
 @use "sass:color";
 /* ==========================================================================
@@ -202,7 +203,7 @@ $text-alignments: left, right, start, end, center, justify;
   .fab,
   .far,
   .fal {
-    color: $text-color;
+    color: d.site(ink);
   }
 
   @each $color, $icons in (

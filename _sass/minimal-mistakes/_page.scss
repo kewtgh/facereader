@@ -1,3 +1,4 @@
+@use "design-tokens" as d;
 @use "support" as *;
 @use "sass:color";
 /* ==========================================================================
@@ -71,7 +72,7 @@ body {
   line-height: 1;
 
   a {
-    color: $text-color;
+    color: d.site(ink);
     text-decoration: none;
   }
 
@@ -88,7 +89,7 @@ body {
 .page__content {
   h2 {
     padding-bottom: 0.5em;
-    border-bottom: 1px solid $border-color;
+    border-bottom: 1px solid d.site(line);
   }
 
 	h1, h2, h3, h4, h5, h6 {
@@ -141,7 +142,7 @@ body {
     padding-top: 0.1rem;
     padding-bottom: 0.1rem;
     font-size: 0.8em;
-    background: $code-background-color;
+    background: d.site(soft-code);
     border-radius: $border-radius;
 
     &::before,
@@ -274,7 +275,7 @@ body {
 .page__share {
   margin-top: 2em;
   padding-top: 1em;
-  border-top: 1px solid $border-color;
+  border-top: 1px solid d.site(line);
 
   @include breakpoint(max-width $small) {
     .btn span {
@@ -302,7 +303,7 @@ body {
 
 .page__meta {
   margin-top: 2em;
-  color: $muted-text-color;
+  color: d.site(legacy-muted);
   font-family: $sans-serif;
   font-size: $type-size-6;
 
@@ -346,12 +347,12 @@ body {
   margin-bottom: 8px;
   padding: 5px 10px;
   text-decoration: none;
-  border: 1px solid color.mix(#000, $border-color, 25%);
+  border: 1px solid d.tint(#000, d.site(line), 25%);
   border-radius: $border-radius;
 
   &:hover {
     text-decoration: none;
-    color: $link-color-hover;
+    color: d.site(link-hover);
   }
 }
 
@@ -360,7 +361,7 @@ body {
   padding-bottom: 1em;
 
   &:not(:last-child) {
-    border-bottom: solid 1px $border-color;
+    border-bottom: solid 1px d.site(line);
   }
 
   .archive__item-title {
@@ -379,11 +380,11 @@ body {
 
 .taxonomy__title {
   margin-bottom: 0.5em;
-  color: $muted-text-color;
+  color: d.site(legacy-muted);
 }
 
 .taxonomy__count {
-  color: $muted-text-color;
+  color: d.site(legacy-muted);
 }
 
 .taxonomy__index {
@@ -409,14 +410,14 @@ body {
     justify-content: space-between;
     color: inherit;
     text-decoration: none;
-    border-bottom: 1px solid $border-color;
+    border-bottom: 1px solid d.site(line);
   }
 }
 
 .back-to-top {
   display: block;
   clear: both;
-  color: $muted-text-color;
+  color: d.site(legacy-muted);
   font-size: 0.6em;
   text-transform: uppercase;
   text-align: end;
@@ -439,7 +440,7 @@ body {
   margin-bottom: 10px;
   padding-top: 2rem;
   font-size: $type-size-6;
-  border-top: 1px solid $border-color;
+  border-top: 1px solid d.site(line);
   text-transform: uppercase;
 }
 
@@ -466,7 +467,7 @@ body {
   margin: 1em 0;
 
   &:not(:last-child) {
-    border-bottom: 1px solid $border-color;
+    border-bottom: 1px solid d.site(line);
   }
 }
 
@@ -490,7 +491,7 @@ body {
     width: 80px;
     height: 80px;
     padding: 5px;
-    border: 1px solid $border-color;
+    border: 1px solid d.site(line);
   }
 }
 
@@ -529,7 +530,7 @@ body {
   float: inline-start;
   margin-top: 2em;
   padding-top: 1em;
-  border-top: 1px solid $border-color;
+  border-top: 1px solid d.site(line);
 
   @include breakpoint($large) {
     float: inline-end;
@@ -581,8 +582,8 @@ body {
 
 .tag-item {
   padding: 0.3rem 0.7rem;
-  background: $background-color;
-  border: 1px solid $border-color;
+  background: d.site(canvas);
+  border: 1px solid d.site(line);
   border-radius: 4px;
   color: inherit;
   cursor: pointer;
@@ -591,7 +592,7 @@ body {
   text-decoration: none;
 
   &:hover {
-    background: $primary-color;
+    background: d.site(primary);
     color: #fff;
   }
 }

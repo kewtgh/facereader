@@ -32,5 +32,5 @@
 @use "minimal-mistakes/sidebar";
 @use "minimal-mistakes/print";
 
-/* Layout Custom */
-@use "minimal-mistakes/custom";
+/* Shared FaceReader styles that precede the research tool styles. */
+@use "minimal-mistakes/custom-core";

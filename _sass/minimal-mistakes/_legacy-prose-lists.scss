@@ -1,3 +1,4 @@
+@use "design-tokens" as d;
 @use "fr-tokens" as *;
 @use "reading-prose" as prose;
 
@@ -70,13 +71,13 @@ $legacy-format: "#{$legacy-list}:where(:not([style], [type]))";
 }
 
 .page__content :is(ul, ol)#{$legacy-list} > li::marker {
-  color: $fr-action-color;
+  color: d.site(action);
   font-weight: 800;
 }
 
 .page__content ul ul#{$legacy-list} > li::marker,
 .page__content ol ol#{$legacy-list} > li::marker {
-  color: $fr-warm-accent;
+  color: d.site(warm-accent);
 }
 
 .page__content ul ul ul#{$legacy-list} > li::marker,
@@ -86,7 +87,7 @@ $legacy-format: "#{$legacy-list}:where(:not([style], [type]))";
 
 .page__content ul ul ul ul#{$legacy-list} > li::marker,
 .page__content ol ol ol ol#{$legacy-list} > li::marker {
-  color: $fr-panel-muted;
+  color: d.site(panel-muted);
 }
 
 .page__content li > :is(ul, ol)#{$legacy-list} {
@@ -95,11 +96,11 @@ $legacy-format: "#{$legacy-list}:where(:not([style], [type]))";
 }
 
 .page__content li > ul#{$legacy-list} {
-  border-inline-start: 1px solid rgba($fr-action-color, 0.16);
+  border-inline-start: 1px solid d.alpha(d.site(action), 0.16);
 }
 
 .page__content li > ol#{$legacy-list} {
-  border-inline-start: 1px solid rgba($fr-warm-accent, 0.18);
+  border-inline-start: 1px solid d.alpha(d.site(warm-accent), 0.18);
 }
 
 .page__content ol ol#{$legacy-list},

@@ -1,3 +1,4 @@
+@use "design-tokens" as d;
 @use "support" as *;
 @use "sass:color";
 /* ==========================================================================
@@ -19,8 +20,8 @@ table {
 }
 
 thead {
-  background-color: $border-color;
-  border-bottom: 2px solid color.mix(#000, $border-color, 25%);
+  background-color: d.site(line);
+  border-bottom: 2px solid d.tint(#000, d.site(line), 25%);
 }
 
 th {
@@ -31,7 +32,7 @@ th {
 
 td {
   padding: 0.5em;
-  border-bottom: 1px solid color.mix(#000, $border-color, 25%);
+  border-bottom: 1px solid d.tint(#000, d.site(line), 25%);
 }
 
 tr,

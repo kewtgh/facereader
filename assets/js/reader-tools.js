@@ -52,17 +52,19 @@
     var form = dialog.querySelector("form");
     var size = form.elements["reading-size"];
     var font = form.elements["reading-font"];
+    var theme = form.elements["reading-theme"];
     var preview = dialog.querySelector(".fr-reading-preview");
     var status = document.querySelector("[data-fr-reading-status]");
     var kai = form.querySelector('[data-fr-reading-font="kai"]');
     var storageKey = "facereader.readingPreferences.v1";
-    var defaults = { size: "standard", font: "serif", englishFont: "georgia" };
+    var defaults = { size: "standard", font: "serif", englishFont: "georgia", theme: "follow" };
     var fontSetting = controls.lang.slice(0, 2) === "en" ? "englishFont" : "font";
     var kaiAvailable;
 
-    function apply(target, sizeValue, fontValue) {
+    function apply(target, sizeValue, fontValue, themeValue) {
       target.dataset.frReadingSize = sizeValue;
       target.dataset.frReadingFont = fontValue;
+      (target === document.body ? document.documentElement : target).dataset.frReadingTheme = themeValue;
     }
 
     function readPreferences() {
@@ -73,7 +75,8 @@
       return {
         size: ["comfortable", "large"].includes(stored.size) ? stored.size : defaults.size,
         font: ["sans", "kai"].includes(stored.font) ? stored.font : defaults.font,
-        englishFont: ["georgia", "arial"].includes(stored.englishFont) ? stored.englishFont : legacyEnglishFont
+        englishFont: ["georgia", "arial"].includes(stored.englishFont) ? stored.englishFont : legacyEnglishFont,
+        theme: stored.theme === "sunrise" ? "sunrise" : defaults.theme
       };
     }
 
@@ -88,15 +91,15 @@
 
     var committed = readPreferences() || defaults;
     var preferredFont = committed[fontSetting];
-    apply(document.body, committed.size, preferredFont === "kai" ? defaults.font : preferredFont);
+    apply(document.body, committed.size, preferredFont === "kai" ? defaults.font : preferredFont, committed.theme);
     if (preferredFont === "kai") {
       detectKai().then(function (available) {
-        if (available && committed.font === "kai") apply(document.body, committed.size, committed.font);
+        if (available && committed.font === "kai") apply(document.body, committed.size, committed.font, committed.theme);
       });
     }
 
     function updatePreview() {
-      apply(preview, size.value, font.value);
+      apply(preview, size.value, font.value, theme.value);
     }
 
     controls.hidden = false;
@@ -110,6 +113,7 @@
       }
       size.value = committed.size;
       font.value = committed[fontSetting] === "kai" && !available ? defaults.font : committed[fontSetting];
+      theme.value = committed.theme;
       updatePreview();
       dialog.showModal();
     });
@@ -118,17 +122,22 @@
       event.preventDefault();
       size.value = defaults.size;
       font.value = defaults[fontSetting];
+      theme.value = defaults.theme;
       updatePreview();
     });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       // Preserve the other language's most recent font across tabs.
-      committed = { ...(readPreferences() || committed), size: size.value, [fontSetting]: font.value };
-      apply(document.body, committed.size, committed[fontSetting]);
+      committed = { ...(readPreferences() || committed), size: size.value, [fontSetting]: font.value, theme: theme.value };
+      apply(document.body, committed.size, committed[fontSetting], committed.theme);
       var saved = true;
       try {
         if (Object.keys(defaults).every(function (key) { return committed[key] === defaults[key]; })) localStorage.removeItem(storageKey);
-        else localStorage.setItem(storageKey, JSON.stringify(committed));
+        else {
+          var snapshot = { ...committed };
+          if (snapshot.theme === defaults.theme) delete snapshot.theme;
+          localStorage.setItem(storageKey, JSON.stringify(snapshot));
+        }
       } catch (error) { saved = false; }
       status.dataset.persisted = String(saved);
       status.textContent = saved ? status.dataset.saved : status.dataset.unavailable;

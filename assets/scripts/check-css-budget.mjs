@@ -2,13 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 
-const cssPath = path.join(process.env.FR_SITE_ROOT || '_site', 'assets/css/main.css');
 const maxGzipBytes = 36 * 1024;
-const css = fs.readFileSync(cssPath);
-const gzipBytes = zlib.gzipSync(css).length;
-const brotliBytes = zlib.brotliCompressSync(css).length;
+const cssDirectory = path.join(process.env.FR_SITE_ROOT || '_site', 'assets/css');
+const shared = ['main.css', 'site-components.css'].map(name => fs.readFileSync(path.join(cssDirectory, name)));
+const rawBytes = shared.reduce((total, css) => total + css.length, 0);
+const gzipBytes = shared.reduce((total, css) => total + zlib.gzipSync(css).length, 0);
+const brotliBytes = shared.reduce((total, css) => total + zlib.brotliCompressSync(css).length, 0);
 
-console.log(`CSS bundle: ${css.length} raw / ${gzipBytes} gzip / ${brotliBytes} brotli bytes.`);
+console.log(`Shared CSS bundles: ${rawBytes} raw / ${gzipBytes} gzip / ${brotliBytes} brotli bytes.`);
 if (gzipBytes > maxGzipBytes) {
   console.error(`CSS gzip budget exceeded: ${gzipBytes} > ${maxGzipBytes} bytes.`);
   process.exitCode = 1;

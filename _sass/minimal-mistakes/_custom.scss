@@ -1,7 +1,4 @@
-// Keep this order: later modules intentionally override earlier rules.
-// Jekyll compiles all modules into the single assets/css/main.css bundle.
-@use "custom-core";
-@use "custom-leaders";
+// Keep this order: later modules intentionally override legacy and research tool rules.
 @use "custom-reading";
 @use "custom-interface";
 @use "custom-tools";

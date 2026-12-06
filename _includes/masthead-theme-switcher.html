@@ -1,0 +1,23 @@
+{%- assign theme_text = site.data.ui-text[include.locale] | default: site.data.ui-text[site.locale] -%}
+<div class="fr-site-theme" data-fr-site-theme-picker>
+  <button class="fr-site-theme-toggle" type="button" aria-expanded="false" aria-controls="site-theme-options">
+    <span class="fr-site-theme-swatch" aria-hidden="true"></span>
+    <span class="visually-hidden" data-fr-i18n-key="site_theme_label">{{ theme_text.site_theme_label | escape }}</span>
+    <span class="fr-site-theme-current" data-site-theme-label="classic" data-fr-i18n-key="site_theme_classic">{{ theme_text.site_theme_classic | escape }}</span>
+    <span class="fr-site-theme-current" data-site-theme-label="pine" data-fr-i18n-key="site_theme_pine">{{ theme_text.site_theme_pine | escape }}</span>
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>
+  </button>
+  <div class="fr-site-theme-options" id="site-theme-options" role="group" aria-label="{{ theme_text.site_theme_label | escape }}" data-fr-i18n-aria-label-key="site_theme_label" hidden>
+    <button type="button" data-fr-site-theme-option="classic" aria-pressed="true">
+      <span class="fr-site-theme-swatch fr-site-theme-swatch--classic" aria-hidden="true"></span>
+      <span data-fr-i18n-key="site_theme_classic">{{ theme_text.site_theme_classic | escape }}</span>
+      <span class="fr-site-theme-check" aria-hidden="true">✓</span>
+    </button>
+    <button type="button" data-fr-site-theme-option="pine" aria-pressed="false">
+      <span class="fr-site-theme-swatch fr-site-theme-swatch--pine" aria-hidden="true"></span>
+      <span data-fr-i18n-key="site_theme_pine">{{ theme_text.site_theme_pine | escape }}</span>
+      <span class="fr-site-theme-check" aria-hidden="true">✓</span>
+    </button>
+  </div>
+  <p class="fr-site-theme-status" role="status" aria-atomic="true"></p>
+</div>
