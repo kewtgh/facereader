@@ -46,39 +46,86 @@
   function readingPreferences() {
     var controls = document.querySelector("[data-fr-reading-preferences]");
     if (!controls) return;
-    var form = controls.querySelector("form");
-    var sizeControl = form.elements["reading-size"];
-    var fontControl = form.elements["reading-font"];
+    var dialog = controls.querySelector("dialog");
+    if (typeof dialog.showModal !== "function") return;
+    var opener = controls.querySelector("[data-fr-open-reading]");
+    var form = dialog.querySelector("form");
+    var size = form.elements["reading-size"];
+    var font = form.elements["reading-font"];
+    var preview = dialog.querySelector(".fr-reading-preview");
+    var status = document.querySelector("[data-fr-reading-status]");
+    var kai = form.querySelector('[data-fr-reading-font="kai"]');
     var storageKey = "facereader.readingPreferences.v1";
+    var defaults = { size: "standard", font: "serif" };
+    var kaiAvailable;
 
-    function apply(size, font) {
-      var readingSize = ["comfortable", "large"].includes(size) ? size : "standard";
-      var readingFont = font === "sans" ? font : "serif";
-      sizeControl.value = readingSize;
-      fontControl.value = readingFont;
-      document.body.dataset.frReadingSize = readingSize;
-      document.body.dataset.frReadingFont = readingFont;
+    function apply(target, preference) {
+      target.dataset.frReadingSize = preference.size;
+      target.dataset.frReadingFont = preference.font;
+    }
+
+    function detectKai() {
+      if (!kaiAvailable) {
+        kaiAvailable = document.fonts.load('22px "FaceReader Kaiti"', "永").then(function (faces) {
+          return faces.length > 0;
+        }, function () { return false; });
+      }
+      return kaiAvailable;
     }
 
     var stored;
     try { stored = JSON.parse(localStorage.getItem(storageKey)); } catch (error) { stored = null; }
-    apply(stored && stored.size, stored && stored.font);
+    var committed = {
+      size: ["comfortable", "large"].includes(stored?.size) ? stored.size : defaults.size,
+      font: ["sans", "kai"].includes(stored?.font) ? stored.font : defaults.font
+    };
+    apply(document.body, committed.font === "kai" ? { ...committed, font: defaults.font } : committed);
+    if (committed.font === "kai") {
+      detectKai().then(function (available) {
+        if (available && committed.font === "kai") apply(document.body, committed);
+      });
+    }
+
+    function updatePreview() {
+      apply(preview, { size: size.value, font: font.value });
+    }
+
     controls.hidden = false;
-    form.addEventListener("change", function () {
-      apply(sizeControl.value, fontControl.value);
-      try { localStorage.setItem(storageKey, JSON.stringify({ size: sizeControl.value, font: fontControl.value })); }
-      catch (error) { /* Preferences still apply to this page. */ }
+    opener.addEventListener("click", async function () {
+      var available = await detectKai();
+      if (dialog.open) return;
+      kai.hidden = !available;
+      kai.querySelector("input").disabled = !available;
+      dialog.querySelector("[data-fr-reading-font-missing]").hidden = available;
+      size.value = committed.size;
+      font.value = committed.font === "kai" && !available ? defaults.font : committed.font;
+      updatePreview();
+      dialog.showModal();
     });
-    form.addEventListener("reset", function () {
-      apply("standard", "serif");
-      try { localStorage.removeItem(storageKey); } catch (error) { /* Defaults still apply. */ }
+    form.addEventListener("change", updatePreview);
+    form.addEventListener("reset", function (event) {
+      event.preventDefault();
+      size.value = defaults.size;
+      font.value = defaults.font;
+      updatePreview();
     });
-    controls.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && controls.open) {
-        controls.open = false;
-        controls.querySelector("summary").focus();
-      }
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      committed = { size: size.value, font: font.value };
+      apply(document.body, committed);
+      var saved = true;
+      try {
+        if (committed.size === defaults.size && committed.font === defaults.font) localStorage.removeItem(storageKey);
+        else localStorage.setItem(storageKey, JSON.stringify(committed));
+      } catch (error) { saved = false; }
+      status.dataset.persisted = String(saved);
+      status.textContent = saved ? status.dataset.saved : status.dataset.unavailable;
+      dialog.close();
     });
+    dialog.querySelectorAll("[data-fr-close-reading]").forEach(function (button) {
+      button.addEventListener("click", function () { dialog.close(); });
+    });
+    dialog.addEventListener("close", function () { opener.focus({ preventScroll: true }); });
   }
 
   function text(key) {

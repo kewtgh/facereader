@@ -1,17 +1,14 @@
 @use "fr-tokens" as *;
 
 .fr-article-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin: 0 0 1.2rem; }
-.fr-article-save { display: flex; gap: .45rem; align-items: center; font-family: sans-serif; }
+.fr-article-save, .fr-article-actions { display: flex; gap: .45rem; align-items: center; font-family: sans-serif; }
+.fr-article-actions { flex-wrap: wrap; }
 .fr-article-action { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 44px; padding: .3rem .7rem; border: 1px solid $fr-card-border; border-radius: 999px; background: rgba(255,255,255,.45); color: $fr-panel-muted; font: inherit; font-size: .75rem; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .fr-article-action svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .fr-article-action:hover, .fr-article-action[aria-pressed=true] { color: $fr-action-color; border-color: rgba($fr-action-color,.4); background: rgba($fr-action-color,.07); text-decoration: none; }
 .fr-article-action[aria-pressed=true] svg { fill: rgba($fr-action-color,.14); }
 .fr-article-action:focus-visible, .fr-saved-entry__remove:focus-visible { outline: 2px solid $fr-action-color; outline-offset: 3px; }
 .fr-article-action:disabled { opacity: .55; cursor: default; }
-.fr-article-toolbar .fr-article-language { margin: 0; }
-.fr-article-toolbar .page-language-switcher { gap: .4rem; font-size: .75rem; }
-.fr-article-toolbar .page-language-switcher ul { gap: .25rem; }
-.fr-article-toolbar .page-language-switcher a, .fr-article-toolbar .page-language-switcher .is-current, .fr-article-toolbar .page-language-switcher .is-disabled { min-height: 44px; padding: .3rem .65rem; }
 .fr-article-toolbar__status { flex-basis: 100%; margin: 0; color: $fr-muted-text; font-size: .75rem; }
 .fr-saved-entry { position: relative; }
 .fr-saved-entry .fr-posts-card { padding-bottom: 2.7rem; }
@@ -22,11 +19,9 @@
 .fr-comment-consent button { min-height: 44px; }
 @media (max-width: 640px) {
   .fr-article-toolbar { gap: .4rem; }
-  .fr-article-toolbar .page-language-switcher__label { display: none; }
   .fr-article-save { gap: .3rem; }
   .fr-article-action { gap: .25rem; padding-inline: .5rem; font-size: .72rem; }
   .fr-article-action svg { width: 14px; height: 14px; }
-  .fr-article-toolbar .page-language-switcher a, .fr-article-toolbar .page-language-switcher .is-current, .fr-article-toolbar .page-language-switcher .is-disabled { padding-inline: .45rem; }
 }
 @media (max-width: 360px) {
   [data-fr-save-article] { width: 44px; padding: 0; }

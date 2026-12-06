@@ -14,10 +14,13 @@ const { validPath } = await import("./site-paths.mjs" + new URL(import.meta.url)
   var state = "idle";
   var resultCount = 0;
   var indexPromise;
+  var filter = document.getElementById("category-filter");
+  var sort = document.getElementById("category-sort");
+  var filterStatus = document.getElementById("category-filter-status");
   var directoryItems = Array.from(document.querySelectorAll(".fr-category-directory li"));
   var categories = new Map(directoryItems.map(function (item) {
     var link = item.querySelector("a");
-    return [decodeURIComponent(link.hash.slice(1)), link.textContent];
+    return [decodeURIComponent(link.hash.slice(1)), link.firstElementChild.textContent];
   }));
   function english() { return document.documentElement.getAttribute("data-fr-ui-lang") === "en"; }
   function updateStatus() {
@@ -30,11 +33,15 @@ const { validPath } = await import("./site-paths.mjs" + new URL(import.meta.url)
   }
   function countForLanguage(item) { return Number(item.getAttribute(english() ? "data-fr-category-count-en" : "data-fr-category-count-zh")) || 0; }
   function filterCategories() {
-    document.querySelectorAll(".fr-pillar").forEach(function (pillar) {
-      pillar.hidden = Number(pillar.getAttribute(english() ? "data-fr-pillar-count-en" : "data-fr-pillar-count-zh")) === 0;
+    document.querySelectorAll("[data-fr-pillar-count-en]").forEach(function (item) {
+      item.hidden = Number(item.getAttribute(english() ? "data-fr-pillar-count-en" : "data-fr-pillar-count-zh")) === 0;
     });
-    var query = document.getElementById("category-filter").value.trim().toLocaleLowerCase();
-    directoryItems.sort(function (a, b) { return countForLanguage(b) - countForLanguage(a) || a.textContent.localeCompare(b.textContent); });
+    var query = filter.value.trim().toLocaleLowerCase();
+    var collator = new Intl.Collator(english() ? "en" : "zh-CN");
+    directoryItems.sort(function (a, b) {
+      return (sort.value === "count" ? countForLanguage(b) - countForLanguage(a) : 0) ||
+        collator.compare(a.querySelector("a span").textContent, b.querySelector("a span").textContent);
+    });
     if (directoryItems.length) directoryItems[0].parentElement.append(...directoryItems);
     var count = 0;
     var total = 0;
@@ -42,13 +49,12 @@ const { validPath } = await import("./site-paths.mjs" + new URL(import.meta.url)
       var posts = countForLanguage(item);
       item.querySelector("[data-fr-category-count]").textContent = posts;
       if (posts) total++;
-      item.hidden = !posts || !item.querySelector("a").textContent.toLocaleLowerCase().includes(query);
+      item.hidden = !posts || !item.querySelector("a span").textContent.toLocaleLowerCase().includes(query);
       if (!item.hidden) count++;
     });
-    document.getElementById("category-filter-status").textContent = english()
-      ? (count ? count + " / " + total + " categories" : "No matching categories.")
-      : (count ? "显示 " + count + " / " + total + " 个分类" : "没有匹配的分类。");
-    document.querySelector(".fr-category-directory header small").textContent = english() ? "By article count · " + total + " categories" : "按文章数量排列 · " + total + " 个分类";
+    var visibleCount = count === total ? String(total) : count + " / " + total;
+    document.getElementById("category-count").textContent = english() ? visibleCount + " English categories" : visibleCount + " 个中文分类";
+    filterStatus.textContent = count ? "" : (english() ? "No matching categories." : "没有匹配的分类。");
   }
   function validImage(value) {
     if (validPath(value)) return true;
@@ -65,13 +71,21 @@ const { validPath } = await import("./site-paths.mjs" + new URL(import.meta.url)
     var currentRequest = ++requestId;
     var key;
     try { key = decodeURIComponent(location.hash.slice(1)); } catch (error) { key = ""; }
+    directoryItems.forEach(function (item) {
+      var link = item.querySelector("a");
+      if (decodeURIComponent(link.hash.slice(1)) === key) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
     if (!categories.has(key)) { state = "idle"; updateStatus(); detail.hidden = true; return; }
     title.textContent = categories.get(key);
     list.replaceChildren();
     detail.hidden = false;
     state = "loading";
     updateStatus();
-    if (scroll) detail.scrollIntoView({ block: "start" });
+    if (scroll) {
+      detail.scrollIntoView({ block: "start" });
+      title.focus({ preventScroll: true });
+    }
     if (!indexPromise) {
       var controller = new AbortController();
       var timer = setTimeout(function () { controller.abort(); }, 15000);
@@ -117,7 +131,8 @@ const { validPath } = await import("./site-paths.mjs" + new URL(import.meta.url)
     });
   }
   retry.addEventListener("click", function () { showCategory(false); });
-  document.getElementById("category-filter").addEventListener("input", filterCategories);
+  filter.addEventListener("input", filterCategories);
+  sort.addEventListener("change", filterCategories);
   document.addEventListener("facereader:ui-language", function () { filterCategories(); showCategory(false); });
   window.addEventListener("hashchange", function () { showCategory(true); });
   filterCategories(); showCategory(true);

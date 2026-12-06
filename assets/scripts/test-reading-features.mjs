@@ -160,14 +160,7 @@ export async function testReadingFeatures({ browser, base, output, siteRoot }) {
         }
         await goto(article.url);
         await noOverflow();
-        const [left, right] = await page.evaluate(() => [".fr-article-save", ".fr-article-language"].map(selector => {
-          const box = document.querySelector(selector).getBoundingClientRect();
-          return { x: box.x, y: box.y, width: box.width, height: box.height };
-        }));
-        assert.ok(Math.abs(left.y + left.height / 2 - right.y - right.height / 2) <= 2,
-          `Article actions and version must share one row: ${language} ${width}px ${JSON.stringify({ left, right })}`);
-        assert.ok(left.x + left.width <= right.x + 1, "Article actions must precede the version switcher without overlap");
-        const targets = await page.locator(".fr-article-action, .fr-article-toolbar .is-current").evaluateAll(elements => elements.map(element => element.getBoundingClientRect().height));
+        const targets = await page.locator(".fr-article-action:visible, .page-language-switcher a:visible, .page-language-switcher .is-current:visible").evaluateAll(elements => elements.map(element => element.getBoundingClientRect().height));
         assert.ok(targets.every(height => height >= 44), "Article toolbar controls need 44px touch targets");
         assert.equal(await save.locator("svg").count(), 1);
         if ([1440, 390, 320].includes(width)) await page.screenshot({ path: path.join(output, `article-tools-${language}-${width}.png`), animations: "disabled" });
