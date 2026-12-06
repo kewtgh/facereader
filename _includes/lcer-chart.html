@@ -4,22 +4,28 @@
 <figure class="fr-chart" aria-labelledby="lcer-chart-title">
   <figcaption>
     <h3 id="lcer-chart-title" data-fr-i18n-zh="{{ comparison.title.zh | escape }}" data-fr-i18n-en="{{ comparison.title.en | escape }}">{{ comparison.title.zh }}</h3>
-    <p class="fr-meta" data-fr-i18n-zh="{{ comparison.base_year }} 年基准 · 同一日本研究模型 · LCER 估算" data-fr-i18n-en="{{ comparison.base_year }} baseline · Same Japan study model · LCER estimates">{{ comparison.base_year }} 年基准 · 同一日本研究模型 · LCER 估算</p>
+    <p class="fr-meta" data-fr-i18n-zh="{{ comparison.base_year }} 基准年" data-fr-i18n-en="{{ comparison.base_year }} baseline">{{ comparison.base_year }} 基准年</p>
   </figcaption>
-  <dl class="fr-chart-values">
-    {% for city in comparison.cities %}
-      {% assign percent_width = city.percent | times: 100.0 | divided_by: axis_max %}
-      <div>
-        <dt data-fr-i18n-zh="{{ city.zh | escape }}" data-fr-i18n-en="{{ city.en | escape }}">{{ city.zh }}</dt>
-        <dd>
-          <span class="fr-chart-track" aria-hidden="true"><span style="width:{{ percent_width }}%"></span></span>
-          <span>{{ city.percent }}%</span>
-        </dd>
-      </div>
-    {% endfor %}
-  </dl>
-  <div class="fr-chart-axis" aria-hidden="true">
-    {% for tick in (0..axis_steps) %}<span>{{ tick | times: 10 }}%</span>{% endfor %}
+  <div class="fr-chart-plot">
+    <div class="fr-chart-axis" aria-hidden="true">
+      {% for tick in (0..axis_steps) %}<span>{{ tick | times: 10 }}{% if forloop.last %}%{% endif %}</span>{% endfor %}
+    </div>
+    <dl class="fr-chart-values">
+      {% for city in comparison.cities %}
+        {% assign percent_width = city.percent | times: 100.0 | divided_by: axis_max %}
+        <div>
+          <dt data-fr-i18n-zh="{{ city.zh | escape }}" data-fr-i18n-en="{{ city.en | escape }}">{{ city.zh }}</dt>
+          <dd>
+            <span class="fr-chart-track" aria-hidden="true"><span style="width:{{ percent_width }}%"></span></span>
+            <span>{{ city.percent }}%</span>
+          </dd>
+        </div>
+      {% endfor %}
+    </dl>
   </div>
-  {% include lcer-source-link.html field="results_id" zh="查看发表原表与估算限制" en="See the published table and limitations" %}
+  <div class="fr-chart-source">
+    {% assign revision_date = comparison.revision | date: '%Y-%m-%d' %}
+    <p data-fr-i18n-zh="日本篇 {{ revision_date }} 发表版本。图中估算采用同一模型。" data-fr-i18n-en="Japan study revision of {{ revision_date }}. Both estimates use the same model.">日本篇 {{ revision_date }} 发表版本。图中估算采用同一模型。</p>
+    {% include lcer-source-link.html field="results_id" zh="查看发表原表与估算限制" en="See the published table and limitations" %}
+  </div>
 </figure>

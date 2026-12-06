@@ -11,7 +11,7 @@ header:
 {% assign project = site.data.series.lcer %}
 {% assign research = site.data.navigation.main | where: 'id', 'research' | first %}
 {% assign brand = site.brand %}
-<main id="main" class="fr-wrap">
+<main id="main" class="fr-wrap fr-publication fr-home-page">
   <header class="fr-home-head">
     <p class="fr-eyebrow" lang="en">{{ brand.publication | escape }}</p>
     <h1 id="page-title" data-fr-i18n-zh="{{ brand.headline.zh | escape }}" data-fr-i18n-en="{{ brand.headline.en | escape }}">{{ brand.headline.zh }}</h1>
@@ -35,8 +35,8 @@ header:
     </div>
   </section>
 
-  <section class="fr-section" id="fields">
-    {% include editorial-section-heading.html kicker="Explore by Theme" zh="六个阅读主题" en="Six reading themes" link="/categories/" link_zh="阅读地图" link_en="Reading map" %}
+  <section class="fr-publication-section" id="fields">
+    {% include editorial-section-heading.html zh="六个阅读主题" en="Six reading themes" lead_zh="按主题探索文章，找到自己的阅读路径。" lead_en="Explore the articles by theme and find a reading path." link="/categories/" link_zh="阅读地图" link_en="Reading map" %}
     {% include editorial-topic-grid.html %}
   </section>
 
@@ -53,17 +53,21 @@ header:
     {% endfor %}
   </section>
 
-  <section class="fr-section fr-home-about">
-    {% include editorial-section-heading.html zh="关于 FaceReader" en="About FaceReader" link="/about/" link_zh="关于作者" link_en="About the author" %}
-    <p class="fr-lead" data-fr-i18n-zh="{{ brand.introduction.zh | escape }}" data-fr-i18n-en="{{ brand.introduction.en | escape }}">{{ brand.introduction.zh }}</p>
-  </section>
-
-  <section class="fr-section fr-reading-callout">
-    {% include editorial-section-heading.html zh="从这里开始读" en="Start reading" %}
-    <div class="fr-topic-grid">
-      <a href="{{ '/categories/' | relative_url }}"><h3 data-fr-i18n-zh="阅读地图" data-fr-i18n-en="Reading map">阅读地图</h3><p data-fr-i18n-zh="按主题探索" data-fr-i18n-en="Explore by theme">按主题探索</p></a>
-      <a href="{{ '/series/' | relative_url }}"><h3 data-fr-i18n-zh="系列专题" data-fr-i18n-en="Series">系列专题</h3><p data-fr-i18n-zh="按专题连续阅读" data-fr-i18n-en="Read essays in sequence">按专题连续阅读</p></a>
-      <a href="{{ research.url | relative_url }}"><h3 data-fr-i18n-zh="研究中心" data-fr-i18n-en="Research centre">研究中心</h3><p data-fr-i18n-zh="探索长期研究" data-fr-i18n-en="Explore long-term research">探索长期研究</p></a>
-    </div>
-  </section>
+  <div class="fr-welcome fr-publication-section">
+    <section class="fr-welcome__about">
+      <p class="fr-eyebrow" lang="en">About FaceReader</p>
+      <h2 data-fr-i18n-zh="关于 FaceReader" data-fr-i18n-en="About FaceReader">关于 FaceReader</h2>
+      <p class="fr-welcome__lead" data-fr-i18n-zh="{{ site.subtitle_i18n.zh | escape }}" data-fr-i18n-en="{{ site.subtitle_i18n.en | escape }}">{{ site.subtitle_i18n.zh }}</p>
+      <p class="fr-section-lead" data-fr-i18n-zh="{{ brand.introduction.zh | escape }}" data-fr-i18n-en="{{ brand.introduction.en | escape }}">{{ brand.introduction.zh }}</p>
+      <a class="fr-arrow" href="{{ '/about/' | relative_url }}" data-fr-i18n-zh="了解 FaceReader" data-fr-i18n-en="Learn about FaceReader">了解 FaceReader</a>
+    </section>
+    <section class="fr-welcome__guide">
+      <h2 data-fr-i18n-zh="从这里开始读" data-fr-i18n-en="Start reading">从这里开始读</h2>
+      <div class="fr-guide-links">
+        {% include editorial-guide-link.html icon="compass" url="/categories/" zh="阅读地图" en="Reading map" desc_zh="按主题探索" desc_en="Explore by theme" %}
+        {% include editorial-guide-link.html icon="classics" url="/series/" zh="系列专题" en="Series" desc_zh="按专题连续阅读" desc_en="Read essays in sequence" %}
+        {% include editorial-guide-link.html icon="chart" url=research.url zh="研究中心" en="Research centre" desc_zh="探索长期研究" desc_en="Explore long-term research" %}
+      </div>
+    </section>
+  </div>
 </main>

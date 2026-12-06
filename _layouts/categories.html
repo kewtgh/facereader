@@ -6,14 +6,10 @@ layout: archive
 {% assign category_text = site.data.ui-text[locale] | default: site.data.ui-text[site.locale] %}
 
 {{ content }}
-<header class="fr-editorial-head fr-map-head">
-  <div>
-    <span class="fr-editorial-head__kicker">Explore</span>
-    <h1 id="page-title" class="page__title" data-fr-i18n-zh="{{ page.title_i18n.zh | default: page.title | escape }}" data-fr-i18n-en="{{ page.title_i18n.en | default: page.title | escape }}">{{ page.title }}</h1>
-    <p class="fr-editorial-head__lead" data-fr-i18n-zh="不是按发布时间，而是按问题进入 FaceReader。六条主线，代表六种观察世界的入口。" data-fr-i18n-en="Explore FaceReader by question, not by publication date. Choose a topic to start reading.">不是按发布时间，而是按问题进入 FaceReader。六条主线，代表六种观察世界的入口。</p>
-  </div>
-  <p class="fr-map-head__note" data-fr-i18n-zh="分类告诉你一篇文章谈什么；专题告诉你一组文章怎样连续读。" data-fr-i18n-en="A category tells you what an essay explores; a series shows how to read essays together.">分类告诉你一篇文章谈什么；专题告诉你一组文章怎样连续读。</p>
-</header>
+{% include editorial-page-head.html publication=true kicker="Reading Map" zh=page.title_i18n.zh en=page.title_i18n.en lead_zh="从六个阅读主题进入文章与分类。" lead_en="Explore articles and categories through six reading themes." %}
+<nav class="fr-map-themes" aria-label="{{ category_text.explore_topic_label }}" data-fr-i18n-aria-label-key="explore_topic_label">
+  {% include editorial-topic-grid.html %}
+</nav>
 
 <section class="fr-pillars" aria-label="{{ category_text.explore_topic_label }}">
   {% for editorial_pillar in site.data.editorial_pillars %}
@@ -21,7 +17,7 @@ layout: archive
     {% assign pillar_zh_count = pillar_posts.zh.size %}
     {% assign pillar_en_count = pillar_posts.en.size %}
     <article class="fr-pillar" id="{{ editorial_pillar.id }}" data-fr-pillar-count-zh="{{ pillar_zh_count }}" data-fr-pillar-count-en="{{ pillar_en_count }}">
-      <span class="fr-pillar__number">{{ forloop.index | prepend: '0' | slice: -2, 2 }} / {{ editorial_pillar.en | upcase }}</span>
+      <span class="fr-theme-icon">{% include editorial-icon.html name=editorial_pillar.id %}</span>
       <h2 data-fr-i18n-zh="{{ editorial_pillar.zh }}" data-fr-i18n-en="{{ editorial_pillar.en }}">{{ editorial_pillar[category_lang] }}</h2>
       <p class="fr-pillar__description" data-fr-i18n-zh="{{ editorial_pillar.description_zh | escape }}" data-fr-i18n-en="{{ editorial_pillar.description_en | escape }}">{{ editorial_pillar.description_zh }}</p>
       {% include pillar-articles.html pillar=editorial_pillar language="zh" %}

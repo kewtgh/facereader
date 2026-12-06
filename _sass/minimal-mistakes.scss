@@ -2,7 +2,10 @@
 @use "minimal-mistakes/copyright";
 
 /* Tools and side-effect libraries */
-@use "minimal-mistakes/vendor/magnific-popup/magnific-popup";
+@use "minimal-mistakes/vendor/magnific-popup/magnific-popup" with (
+  $mfp-include-iframe-type: false,
+  $mfp-IE7support: false
+);
 
 /* Core CSS */
 @use "minimal-mistakes/reset";

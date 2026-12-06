@@ -1,0 +1,14 @@
+{% assign tool = include.tool %}
+<article class="fr-research-tool">
+  <span class="fr-tool-mark">{% include editorial-icon.html name=include.icon %}</span>
+  <div class="fr-tool-copy">
+    <span class="fr-theme-kicker" lang="en">{{ include.label }}</span>
+    <h3>{{ include.name }}</h3>
+    <p class="fr-tool-position" data-fr-i18n-zh="{{ tool.title_i18n.zh | escape }}" data-fr-i18n-en="{{ tool.title_i18n.en | escape }}">{{ tool.title_i18n.zh }}</p>
+    <p data-fr-i18n-zh="{{ tool.excerpt_i18n.zh | escape }}" data-fr-i18n-en="{{ tool.excerpt_i18n.en | escape }}">{{ tool.excerpt_i18n.zh | escape }}</p>
+    <a class="fr-button" href="{{ tool.url | relative_url }}">
+      <span data-fr-i18n-zh="{{ include.action_zh | escape }}" data-fr-i18n-en="{{ include.action_en | escape }}">{{ include.action_zh }}</span>
+      {% include editorial-icon.html name="arrow" %}
+    </a>
+  </div>
+</article>

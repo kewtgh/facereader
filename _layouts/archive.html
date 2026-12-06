@@ -15,7 +15,7 @@ layout: default
   {% endunless %}
 {% endif %}
 
-<div id="main" role="main">
+<div id="main" role="main"{% if page.url == '/series/' or page.layout == 'categories' %} class="fr-publication"{% endif %}>
   {% include sidebar.html locale=locale %}
 
   <div class="archive">

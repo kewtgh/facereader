@@ -35,13 +35,11 @@ export async function testReadingFeatures({ browser, base, output, siteRoot }) {
   }));
   async function checkFooter() {
     const footer = page.locator("#footer");
-    assert.equal(await footer.locator(".page__footer-follow").count(), 1);
-    for (const href of ["/feed/zh.xml", "/feed/en.xml", "https://x.com/", "https://facebook.com/", "https://linkedin.com/"]) {
-      assert.equal(await footer.locator(`.page__footer-follow a[href="${href}"]`).count(), 1, href);
-    }
-    assert.equal(await footer.locator('#privacy-settings, a[href="/search/"], a[href="/reading-list/"]').count(), 0);
-    const feedRows = await footer.locator('.page__footer-feeds a').evaluateAll(links => links.map(link => link.getBoundingClientRect().top));
-    assert.equal(feedRows[0], feedRows[1], "Chinese and English feeds must stay together");
+    const feeds = footer.locator(".fr-footer-subscribe a");
+    assert.deepEqual(await feeds.evaluateAll(links => links.map(link => [link.getAttribute("href"), link.hreflang])),
+      [["/feed/zh.xml", "zh"], ["/feed/en.xml", "en"]], "Language feeds must stay together");
+    assert.equal(await footer.locator('#privacy-settings, a[href="/search/"], a[href="/reading-list/"], a[href="/posts/"], a[href="/about/"]').count(), 0);
+    assert.equal(await footer.locator('a[href="/about/#contact-author"]').count(), 1);
   }
   let article;
   let english;
