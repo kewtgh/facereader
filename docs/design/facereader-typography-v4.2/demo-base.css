@@ -1,0 +1,51 @@
+/* Targeted prototype: map these semantic tokens to existing reading themes in production.
+   Do not import the demo shell or replace existing reading theme backgrounds. */
+.reader-prose {
+  --heading-h2: #243d55;
+  --heading-h3: #315c83;
+  --heading-h4: #805726;
+  --heading-h4-bg: #ece6d9;
+  --heading-h5: #262c30;
+  --heading-h6: #4e5a63;
+  --heading-mark: #7693aa;
+  --bullet-marker: #59656e;
+  --number-marker: #315c83;
+  font: 400 var(--reading-size, 21px)/1.85 var(--reading-font, "Noto Serif CJK SC", "Songti SC", SimSun, serif);
+  color: var(--ink, #262c30);
+  overflow-wrap: anywhere;
+}
+.reader-prose p { margin: 0 0 .9em; }
+/* H2, H3, H5, H6 inherited from V4, included for comparison only. */
+.reader-prose :is(h2,h3,h4,h5,h6) { font-family: inherit; line-height: 1.45; font-style: normal; text-decoration: none; border: 0; letter-spacing: normal; font-weight: 700; }
+.reader-prose h2 { font-size: 1.52em; color: var(--heading-h2); border-inline-start: 4px solid var(--heading-mark); padding-inline-start: 12px; margin: 1.65em 0 .65em; }
+.reader-prose h3 { font-size: 1.24em; color: var(--heading-h3); margin: 1.4em 0 .55em; padding: 0; }
+/* H4: a lightly tinted, standalone subheading, no extra line or marker. */
+.reader-prose h4 { display: block; font-size: 1.10em; font-weight: 700; color: var(--heading-h4); background: var(--heading-h4-bg); padding: .28em .58em; border-radius: 3px; margin: 1.48em 0 .65em; }
+.reader-prose h5 { font-size: 1em; color: var(--heading-h5); margin: 1.12em 0 .45em; padding: 0; }
+.reader-prose h6 { font-size: .88em; color: var(--heading-h6); font-weight: 650; margin: 1.1em 0 .4em; padding: 0; }
+.reader-prose :is(h2,h3,h4,h5,h6) a { color: inherit; }
+/* Body emphasis: no heading color, background, border, or font-size change. */
+.reader-prose :is(p,li,blockquote) :is(strong,b) { font-weight: 700; font-size: inherit; color: inherit; background: none; border: 0; padding: 0; }
+/* Keep native list semantics, numbering and hanging indentation. */
+.reader-prose :is(ul,ol) { padding-inline-start: 1.65em; margin-block: .5em 1.05em; }
+.reader-prose li { padding-inline-start: .15em; margin-block: .28em; line-height: inherit; }
+.reader-prose li > p { margin-block: .15em .4em; }
+.reader-prose li > :is(ul,ol) { margin-block: .32em .45em; padding-inline-start: 1.55em; }
+.reader-prose ul:not([type]) { list-style-type: disc; }
+.reader-prose :is(ul,ol) ul:not([type]) { list-style-type: circle; }
+.reader-prose :is(ul,ol) :is(ul,ol) ul:not([type]) { list-style-type: square; }
+.reader-prose ol:not([type]) { list-style-type: decimal; }
+.reader-prose ul > li::marker { color: var(--bullet-marker); }
+.reader-prose ol > li::marker { color: var(--number-marker); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Do not impose the plain-list rules on TOC, task lists or other special components.
+   Production must map scope/exclusions to its actual markup. */
+.reader-prose a:not([class]) { color: var(--heading-h3); text-underline-offset: .16em; }
+[data-theme="dark"] .reader-prose { --heading-h2:#c3d7ec;--heading-h3:#a9c8e5;--heading-h4:#e1bc8e;--heading-h4-bg:#38342f;--heading-h5:#e9e6df;--heading-h6:#b4c1ca;--heading-mark:#87a8c5;--bullet-marker:#b4c1ca;--number-marker:#a9c8e5; }
+/* Demo shell only */
+:root { color-scheme: light; --paper:#f7f3eb;--surface:#fbf8f1;--ink:#262c30;--muted:#596268;--line:#d7d5ce;--control:#315c83;--reading-size:21px;--reading-font:"Noto Serif CJK SC", "Songti SC", SimSun, serif; }
+:root[data-theme="dark"] {color-scheme:dark;--paper:#252b31;--surface:#2a3036;--ink:#e9e6df;--muted:#b4c1ca;--line:#4b545d;--control:#a9c8e5;}
+:root[data-size="large"] {--reading-size:24px;}
+:root[data-font="sans"] {--reading-font:"Noto Sans CJK SC", "Microsoft YaHei", sans-serif;}
+* {box-sizing:border-box} body {margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Noto Sans CJK SC",system-ui,sans-serif;} .shell {max-width:1192px;margin:auto;padding:30px 28px 48px;} .eyebrow {font-size:12px;font-weight:600;letter-spacing:.15em;color:var(--control);margin-bottom:6px;} .shell-title {font:700 32px/1.4 "Noto Serif CJK SC",serif;margin:0 0 8px;} .sub {color:var(--muted);margin:0 0 22px;} .toolbar {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:6px;margin-bottom:28px;} .toolbar label {font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;} .controls {display:flex;gap:10px;flex-wrap:wrap;} button {font:inherit;color:var(--control);background:transparent;border:1px solid var(--line);padding:6px 12px;border-radius:4px;cursor:pointer;} button[aria-pressed="true"] {background:var(--control);color:var(--paper);border-color:var(--control);} button:focus-visible {outline:2px solid var(--control);outline-offset:3px;} .layout {display:grid;grid-template-columns:minmax(0,800px) 268px;gap:40px;align-items:start;} article {min-width:0;} .reader-prose > :first-child {margin-top:0;} .legend {position:sticky;top:24px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;} .legend h2 {font-size:17px;margin:0 0 16px;} .legend dl {margin:0;} .legend dt {font-weight:700;color:var(--control);margin-top:15px;} .legend dd {font-size:14px;color:var(--muted);margin:3px 0 0;} .legend p {font-size:12px;color:var(--muted);margin:20px 0 0;} .sample-caption {font:13px/1.6 "Noto Sans CJK SC",sans-serif;color:var(--muted);margin:20px 0 12px;} .sample-caption:last-child {margin-bottom:0;}
+@media(max-width:900px) {.layout {grid-template-columns:1fr;gap:28px}.legend{position:static;}.shell{max-width:856px}}
+@media(max-width:600px) {:root{--reading-size:19px}:root[data-size="large"]{--reading-size:22px}.shell{padding:22px 18px 35px}.shell-title{font-size:26px}.toolbar{padding:10px 12px;gap:8px}.controls{gap:6px}button{font-size:13px;padding:6px 9px}.reader-prose h2{font-size:1.46em;border-inline-start-width:3px;padding-inline-start:10px}.reader-prose h3{font-size:1.23em}.reader-prose :is(ul,ol){padding-inline-start:1.4em}.reader-prose li>:is(ul,ol){padding-inline-start:1.35em}}

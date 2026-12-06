@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="warm" data-size="normal" data-font="serif">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FaceReader · 正文排版 V4.2</title><style>/* Targeted prototype: map these semantic tokens to existing reading themes in production.
+   Do not import the demo shell or replace existing reading theme backgrounds. */
+.reader-prose {
+  --heading-h2: #243d55;
+  --heading-h3: #315c83;
+  --heading-h4: #805726;
+  --heading-h4-bg: #ece6d9;
+  --heading-h5: #262c30;
+  --heading-h6: #4e5a63;
+  --heading-mark: #7693aa;
+  --bullet-marker: #59656e;
+  --number-marker: #315c83;
+  font: 400 var(--reading-size, 21px)/1.85 var(--reading-font, "Noto Serif CJK SC", "Songti SC", SimSun, serif);
+  color: var(--ink, #262c30);
+  overflow-wrap: anywhere;
+}
+.reader-prose p { margin: 0 0 .9em; }
+/* H2, H3, H5, H6 inherited from V4, included for comparison only. */
+.reader-prose :is(h2,h3,h4,h5,h6) { font-family: inherit; line-height: 1.45; font-style: normal; text-decoration: none; border: 0; letter-spacing: normal; font-weight: 700; }
+.reader-prose h2 { font-size: 1.52em; color: var(--heading-h2); border-inline-start: 4px solid var(--heading-mark); padding-inline-start: 12px; margin: 1.65em 0 .65em; }
+.reader-prose h3 { font-size: 1.24em; color: var(--heading-h3); margin: 1.4em 0 .55em; padding: 0; }
+/* H4: a lightly tinted, standalone subheading, no extra line or marker. */
+.reader-prose h4 { display: block; font-size: 1.10em; font-weight: 700; color: var(--heading-h4); background: var(--heading-h4-bg); padding: .28em .58em; border-radius: 3px; margin: 1.48em 0 .65em; }
+.reader-prose h5 { font-size: 1em; color: var(--heading-h5); margin: 1.12em 0 .45em; padding: 0; }
+.reader-prose h6 { font-size: .88em; color: var(--heading-h6); font-weight: 650; margin: 1.1em 0 .4em; padding: 0; }
+.reader-prose :is(h2,h3,h4,h5,h6) a { color: inherit; }
+/* Body emphasis: no heading color, background, border, or font-size change. */
+.reader-prose :is(p,li,blockquote) :is(strong,b) { font-weight: 700; font-size: inherit; color: inherit; background: none; border: 0; padding: 0; }
+/* Keep native list semantics, numbering and hanging indentation. */
+.reader-prose :is(ul,ol) { padding-inline-start: 1.65em; margin-block: .5em 1.05em; }
+.reader-prose li { padding-inline-start: .15em; margin-block: .28em; line-height: inherit; }
+.reader-prose li > p { margin-block: .15em .4em; }
+.reader-prose li > :is(ul,ol) { margin-block: .32em .45em; padding-inline-start: 1.55em; }
+.reader-prose ul:not([type]) { list-style-type: disc; }
+.reader-prose :is(ul,ol) ul:not([type]) { list-style-type: circle; }
+.reader-prose :is(ul,ol) :is(ul,ol) ul:not([type]) { list-style-type: square; }
+.reader-prose ol:not([type]) { list-style-type: decimal; }
+.reader-prose ul > li::marker { color: var(--bullet-marker); }
+.reader-prose ol > li::marker { color: var(--number-marker); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Do not impose the plain-list rules on TOC, task lists or other special components.
+   Production must map scope/exclusions to its actual markup. */
+.reader-prose a:not([class]) { color: var(--heading-h3); text-underline-offset: .16em; }
+[data-theme="dark"] .reader-prose { --heading-h2:#c3d7ec;--heading-h3:#a9c8e5;--heading-h4:#e1bc8e;--heading-h4-bg:#38342f;--heading-h5:#e9e6df;--heading-h6:#b4c1ca;--heading-mark:#87a8c5;--bullet-marker:#b4c1ca;--number-marker:#a9c8e5; }
+/* Demo shell only */
+:root { color-scheme: light; --paper:#f7f3eb;--surface:#fbf8f1;--ink:#262c30;--muted:#596268;--line:#d7d5ce;--control:#315c83;--reading-size:21px;--reading-font:"Noto Serif CJK SC", "Songti SC", SimSun, serif; }
+:root[data-theme="dark"] {color-scheme:dark;--paper:#252b31;--surface:#2a3036;--ink:#e9e6df;--muted:#b4c1ca;--line:#4b545d;--control:#a9c8e5;}
+:root[data-size="large"] {--reading-size:24px;}
+:root[data-font="sans"] {--reading-font:"Noto Sans CJK SC", "Microsoft YaHei", sans-serif;}
+* {box-sizing:border-box} body {margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Noto Sans CJK SC",system-ui,sans-serif;} .shell {max-width:1192px;margin:auto;padding:30px 28px 48px;} .eyebrow {font-size:12px;font-weight:600;letter-spacing:.15em;color:var(--control);margin-bottom:6px;} .shell-title {font:700 32px/1.4 "Noto Serif CJK SC",serif;margin:0 0 8px;} .sub {color:var(--muted);margin:0 0 22px;} .toolbar {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:6px;margin-bottom:28px;} .toolbar label {font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;} .controls {display:flex;gap:10px;flex-wrap:wrap;} button {font:inherit;color:var(--control);background:transparent;border:1px solid var(--line);padding:6px 12px;border-radius:4px;cursor:pointer;} button[aria-pressed="true"] {background:var(--control);color:var(--paper);border-color:var(--control);} button:focus-visible {outline:2px solid var(--control);outline-offset:3px;} .layout {display:grid;grid-template-columns:minmax(0,800px) 268px;gap:40px;align-items:start;} article {min-width:0;} .reader-prose > :first-child {margin-top:0;} .legend {position:sticky;top:24px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;} .legend h2 {font-size:17px;margin:0 0 16px;} .legend dl {margin:0;} .legend dt {font-weight:700;color:var(--control);margin-top:15px;} .legend dd {font-size:14px;color:var(--muted);margin:3px 0 0;} .legend p {font-size:12px;color:var(--muted);margin:20px 0 0;} .sample-caption {font:13px/1.6 "Noto Sans CJK SC",sans-serif;color:var(--muted);margin:20px 0 12px;} .sample-caption:last-child {margin-bottom:0;}
+@media(max-width:900px) {.layout {grid-template-columns:1fr;gap:28px}.legend{position:static;}.shell{max-width:856px}}
+@media(max-width:600px) {:root{--reading-size:19px}:root[data-size="large"]{--reading-size:22px}.shell{padding:22px 18px 35px}.shell-title{font-size:26px}.toolbar{padding:10px 12px;gap:8px}.controls{gap:6px}button{font-size:13px;padding:6px 9px}.reader-prose h2{font-size:1.46em;border-inline-start-width:3px;padding-inline-start:10px}.reader-prose h3{font-size:1.23em}.reader-prose :is(ul,ol){padding-inline-start:1.4em}.reader-prose li>:is(ul,ol){padding-inline-start:1.35em}}
+</style><style>/* V4.2: ordinary article prose only. Map the eligibility attributes to actual production markup. */
+.reader-prose{--prose-emphasis-ink:#563a23;--prose-bullet-ink:#3c4b56;--prose-number-ink:#315c83;--prose-list-inset:2.15em;--prose-nested-inset:1.65em;--prose-marker-font:"Noto Sans CJK SC",system-ui,sans-serif;}
+[data-theme="dark"] .reader-prose{--prose-emphasis-ink:#f0d1a7;--prose-bullet-ink:#c5d2df;--prose-number-ink:#a9c8e5;}
+.reader-prose :is(strong,b)[data-prose-emphasis]{color:var(--prose-emphasis-ink);font-size:inherit;font-family:inherit;font-weight:800;line-height:inherit;background:none;text-decoration:none;border:0;padding:0;}
+.reader-prose a :is(strong,b)[data-prose-emphasis]{color:inherit;}
+.reader-prose :is(ul,ol)[data-prose-list]{display:block;margin-block:.85em 1.12em;padding-inline-start:var(--prose-list-inset);padding-inline-end:0;list-style-position:outside;background:transparent;border:0;font-weight:400;color:inherit;}
+.reader-prose :is(ul,ol)[data-prose-list]>li{display:list-item;margin-block:0;padding-inline-start:.30em;font-size:inherit;font-weight:400;line-height:inherit;color:inherit;background:none;}
+.reader-prose :is(ul,ol)[data-prose-list]>li+li{margin-block-start:.48em;}
+.reader-prose :is(ul,ol)[data-prose-list]>li>p{margin-block:0 .4em;}
+.reader-prose :is(ul,ol)[data-prose-list]>li>p:last-child{margin-block-end:0;}
+.reader-prose :is(ul,ol)[data-prose-list]>li>:is(ul,ol)[data-prose-list]{margin-block:.36em .28em;padding-inline-start:var(--prose-nested-inset);}
+.reader-prose :is(ul,ol)[data-prose-list]>li>:is(ul,ol)[data-prose-list]>li+li{margin-block-start:.27em;}
+.reader-prose ul[data-prose-list]:not([type]){list-style-type:disc;}
+.reader-prose :is(ul,ol)[data-prose-list] ul[data-prose-list]:not([type]){list-style-type:circle;}
+.reader-prose :is(ul,ol)[data-prose-list] :is(ul,ol)[data-prose-list] ul[data-prose-list]:not([type]){list-style-type:square;}
+.reader-prose ul[data-prose-list]>li::marker{color:var(--prose-bullet-ink);font-size:1.13em;font-weight:700;}
+.reader-prose ol[data-prose-list]>li::marker{color:var(--prose-number-ink);font-family:var(--prose-marker-font);font-weight:700;font-size:.98em;font-variant-numeric:tabular-nums;}
+@media(max-width:600px){.reader-prose{--prose-list-inset:1.75em;--prose-nested-inset:1.30em;}.reader-prose :is(ul,ol)[data-prose-list]>li{padding-inline-start:.20em;}}
+</style>
+<style>.legend dt{color:var(--control)}.legend .sample{font:400 17px/1.65 var(--reading-font);padding:8px 0 0;color:var(--ink)}.legend .sample strong{color:var(--prose-emphasis-ink,#563a23);font-weight:800}.reader-prose .section-note{font:500 12px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:.08em;color:var(--muted);margin-top:24px;margin-bottom:10px}.reader-prose .section-note:first-child{margin-top:0}.legend .rule{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}.reader-prose .test-area{margin-top:28px}.legend{max-height:calc(100vh - 48px);overflow:auto}@media(max-width:900px){.legend{max-height:none}}</style></head>
+<body><main class="shell">
+<div class="eyebrow">FACEREADER / TYPOGRAPHY V4.2</div><h1 class="shell-title">强调与列表 · 阅读排版</h1><p class="sub">使用相同语句对照四级标题、句内加粗、无序列表及有序列表。</p>
+<div class="toolbar"><span>阅读效果预览</span><div class="controls" role="group" aria-label="预览设置"><button data-key="theme" data-value="warm" aria-pressed="true">暖色</button><button data-key="theme" data-value="dark" aria-pressed="false">深色</button><button data-key="font" data-value="serif" aria-pressed="true">宋体</button><button data-key="font" data-value="sans" aria-pressed="false">黑体</button><button data-key="size" data-value="normal" aria-pressed="true">标准</button><button data-key="size" data-value="large" aria-pressed="false">大字</button></div></div>
+<div class="layout"><article class="reader-prose" aria-label="文章排版示例">
+<div class="section-note">01 / 正文强调与四级标题</div>
+<h4>信息的传递与约束</h4>
+<p>分析组织行为时，<strong data-prose-emphasis>信息质量与反馈机制</strong>是两个重要因素。前者影响决策者掌握的事实，后者影响不同意见能否被听见。</p>
+<p><strong data-prose-emphasis>信息质量与反馈机制</strong></p>
+<p>即使整段只有加粗文字，也保持正文的字号、行高和起始位置，不应变成标题。</p>
+<div class="section-note">02 / 无序列表</div>
+<p>以下三个方面同等重要：</p>
+<ul data-prose-list><li><strong data-prose-emphasis>信息质量：</strong> 决策者是否获得完整、准确的信息。</li><li><strong data-prose-emphasis>反馈机制：</strong> 不同意见是否能够通过正式渠道进入决策过程，尤其是在组织层级较多、信息传递成本较高的情况下。</li><li><strong data-prose-emphasis>激励约束：</strong> 人们为什么选择表达或保持沉默。</li></ul>
+<div class="section-note">03 / 有序列表</div>
+<p>分析过程按照以下顺序展开：</p>
+<ol data-prose-list><li><strong data-prose-emphasis>建立事实：</strong> 收集公开信息并核对原始来源。</li><li><strong data-prose-emphasis>提出解释：</strong> 区分已确认的事实与尚待验证的假设。</li><li><strong data-prose-emphasis>复核判断：</strong> 根据新增证据重新检查结论。</li></ol>
+<div class="section-note">04 / 混合嵌套与长编号</div>
+<ol data-prose-list start="9"><li>检查证据的来源。<ul data-prose-list><li>公开文件和原始记录。<ul data-prose-list><li>核对原文与发布日期。</li></ul></li><li>不同来源之间的相互印证。</li></ul></li><li>保留原生双位数编号。<ol data-prose-list type="a"><li>按原始格式展示子步骤。</li><li>保留字母编号。</li></ol></li><li value="14">保留作者明确指定的编号。</li></ol>
+<div class="test-area"><h5>进一步说明</h5><p>当文章中包含 <strong data-prose-emphasis>多个强调重点</strong> 时，文字应该依然保持自然阅读节奏。<a href="#link-example"><strong data-prose-emphasis>加粗链接</strong></a> 仍然是链接，而不是标题。</p><ol data-prose-list reversed start="3"><li>倒序示例。</li><li>保留 reversed 属性。</li></ol><p id="link-example" class="sample-caption">内容为排版测试示例；真实文章不增加此类演示标签。</p></div>
+</article><aside class="legend"><h2>视觉区分规则</h2><dl><dt>四级标题（保留 V4.1）</dt><dd>暖棕标题、浅底色、独立段落，不新增装饰。</dd><dt>正文加粗</dt><dd>深棕强调色、较强字重；保持原有字体、字号与行高，不加底色或边框。</dd><dt>无序列表</dt><dd>醒目的实心圆点，独立缩进。多行文字在文字起始处对齐。</dd><dt>有序列表</dt><dd>品牌蓝色、较粗的原生数字标记，正文仍为正常字重。</dd><dt>嵌套列表</dt><dd>空心圆点、方形点、原生数字或字母。保留明确的层级间距。</dd></dl><p class="rule">关键：即使去掉颜色，也能通过圆点／数字、缩进及段落间距分辨列表类型。色值仅为视觉参考，生产须映射现有阅读主题。</p></aside></div></main>
+<script>const root=document.documentElement;for(const b of document.querySelectorAll('button[data-key]'))b.addEventListener('click',()=>{root.dataset[b.dataset.key]=b.dataset.value;for(const other of document.querySelectorAll('button[data-key="'+b.dataset.key+'"]'))other.setAttribute('aria-pressed',String(other===b));});</script></body></html>

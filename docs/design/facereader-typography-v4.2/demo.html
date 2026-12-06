@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="warm" data-size="normal" data-font="serif">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FaceReader · 正文排版 V4.2</title><link rel="stylesheet" href="demo-base.css"><link rel="stylesheet" href="typography-patch.css">
+<style>.legend dt{color:var(--control)}.legend .sample{font:400 17px/1.65 var(--reading-font);padding:8px 0 0;color:var(--ink)}.legend .sample strong{color:var(--prose-emphasis-ink,#563a23);font-weight:800}.reader-prose .section-note{font:500 12px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:.08em;color:var(--muted);margin-top:24px;margin-bottom:10px}.reader-prose .section-note:first-child{margin-top:0}.legend .rule{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}.reader-prose .test-area{margin-top:28px}.legend{max-height:calc(100vh - 48px);overflow:auto}@media(max-width:900px){.legend{max-height:none}}</style></head>
+<body><main class="shell">
+<div class="eyebrow">FACEREADER / TYPOGRAPHY V4.2</div><h1 class="shell-title">强调与列表 · 阅读排版</h1><p class="sub">使用相同语句对照四级标题、句内加粗、无序列表及有序列表。</p>
+<div class="toolbar"><span>阅读效果预览</span><div class="controls" role="group" aria-label="预览设置"><button data-key="theme" data-value="warm" aria-pressed="true">暖色</button><button data-key="theme" data-value="dark" aria-pressed="false">深色</button><button data-key="font" data-value="serif" aria-pressed="true">宋体</button><button data-key="font" data-value="sans" aria-pressed="false">黑体</button><button data-key="size" data-value="normal" aria-pressed="true">标准</button><button data-key="size" data-value="large" aria-pressed="false">大字</button></div></div>
+<div class="layout"><article class="reader-prose" aria-label="文章排版示例">
+<div class="section-note">01 / 正文强调与四级标题</div>
+<h4>信息的传递与约束</h4>
+<p>分析组织行为时，<strong data-prose-emphasis>信息质量与反馈机制</strong>是两个重要因素。前者影响决策者掌握的事实，后者影响不同意见能否被听见。</p>
+<p><strong data-prose-emphasis>信息质量与反馈机制</strong></p>
+<p>即使整段只有加粗文字，也保持正文的字号、行高和起始位置，不应变成标题。</p>
+<div class="section-note">02 / 无序列表</div>
+<p>以下三个方面同等重要：</p>
+<ul data-prose-list><li><strong data-prose-emphasis>信息质量：</strong> 决策者是否获得完整、准确的信息。</li><li><strong data-prose-emphasis>反馈机制：</strong> 不同意见是否能够通过正式渠道进入决策过程，尤其是在组织层级较多、信息传递成本较高的情况下。</li><li><strong data-prose-emphasis>激励约束：</strong> 人们为什么选择表达或保持沉默。</li></ul>
+<div class="section-note">03 / 有序列表</div>
+<p>分析过程按照以下顺序展开：</p>
+<ol data-prose-list><li><strong data-prose-emphasis>建立事实：</strong> 收集公开信息并核对原始来源。</li><li><strong data-prose-emphasis>提出解释：</strong> 区分已确认的事实与尚待验证的假设。</li><li><strong data-prose-emphasis>复核判断：</strong> 根据新增证据重新检查结论。</li></ol>
+<div class="section-note">04 / 混合嵌套与长编号</div>
+<ol data-prose-list start="9"><li>检查证据的来源。<ul data-prose-list><li>公开文件和原始记录。<ul data-prose-list><li>核对原文与发布日期。</li></ul></li><li>不同来源之间的相互印证。</li></ul></li><li>保留原生双位数编号。<ol data-prose-list type="a"><li>按原始格式展示子步骤。</li><li>保留字母编号。</li></ol></li><li value="14">保留作者明确指定的编号。</li></ol>
+<div class="test-area"><h5>进一步说明</h5><p>当文章中包含 <strong data-prose-emphasis>多个强调重点</strong> 时，文字应该依然保持自然阅读节奏。<a href="#link-example"><strong data-prose-emphasis>加粗链接</strong></a> 仍然是链接，而不是标题。</p><ol data-prose-list reversed start="3"><li>倒序示例。</li><li>保留 reversed 属性。</li></ol><p id="link-example" class="sample-caption">内容为排版测试示例；真实文章不增加此类演示标签。</p></div>
+</article><aside class="legend"><h2>视觉区分规则</h2><dl><dt>四级标题（保留 V4.1）</dt><dd>暖棕标题、浅底色、独立段落，不新增装饰。</dd><dt>正文加粗</dt><dd>深棕强调色、较强字重；保持原有字体、字号与行高，不加底色或边框。</dd><dt>无序列表</dt><dd>醒目的实心圆点，独立缩进。多行文字在文字起始处对齐。</dd><dt>有序列表</dt><dd>品牌蓝色、较粗的原生数字标记，正文仍为正常字重。</dd><dt>嵌套列表</dt><dd>空心圆点、方形点、原生数字或字母。保留明确的层级间距。</dd></dl><p class="rule">关键：即使去掉颜色，也能通过圆点／数字、缩进及段落间距分辨列表类型。色值仅为视觉参考，生产须映射现有阅读主题。</p></aside></div></main>
+<script>const root=document.documentElement;for(const b of document.querySelectorAll('button[data-key]'))b.addEventListener('click',()=>{root.dataset[b.dataset.key]=b.dataset.value;for(const other of document.querySelectorAll('button[data-key="'+b.dataset.key+'"]'))other.setAttribute('aria-pressed',String(other===b));});</script></body></html>

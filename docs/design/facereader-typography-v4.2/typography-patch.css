@@ -1,0 +1,18 @@
+/* V4.2: ordinary article prose only. Map the eligibility attributes to actual production markup. */
+.reader-prose{--prose-emphasis-ink:#563a23;--prose-bullet-ink:#3c4b56;--prose-number-ink:#315c83;--prose-list-inset:2.15em;--prose-nested-inset:1.65em;--prose-marker-font:"Noto Sans CJK SC",system-ui,sans-serif;}
+[data-theme="dark"] .reader-prose{--prose-emphasis-ink:#f0d1a7;--prose-bullet-ink:#c5d2df;--prose-number-ink:#a9c8e5;}
+.reader-prose :is(strong,b)[data-prose-emphasis]{color:var(--prose-emphasis-ink);font-size:inherit;font-family:inherit;font-weight:800;line-height:inherit;background:none;text-decoration:none;border:0;padding:0;}
+.reader-prose a :is(strong,b)[data-prose-emphasis]{color:inherit;}
+.reader-prose :is(ul,ol)[data-prose-list]{display:block;margin-block:.85em 1.12em;padding-inline-start:var(--prose-list-inset);padding-inline-end:0;list-style-position:outside;background:transparent;border:0;font-weight:400;color:inherit;}
+.reader-prose :is(ul,ol)[data-prose-list]>li{display:list-item;margin-block:0;padding-inline-start:.30em;font-size:inherit;font-weight:400;line-height:inherit;color:inherit;background:none;}
+.reader-prose :is(ul,ol)[data-prose-list]>li+li{margin-block-start:.48em;}
+.reader-prose :is(ul,ol)[data-prose-list]>li>p{margin-block:0 .4em;}
+.reader-prose :is(ul,ol)[data-prose-list]>li>p:last-child{margin-block-end:0;}
+.reader-prose :is(ul,ol)[data-prose-list]>li>:is(ul,ol)[data-prose-list]{margin-block:.36em .28em;padding-inline-start:var(--prose-nested-inset);}
+.reader-prose :is(ul,ol)[data-prose-list]>li>:is(ul,ol)[data-prose-list]>li+li{margin-block-start:.27em;}
+.reader-prose ul[data-prose-list]:not([type]){list-style-type:disc;}
+.reader-prose :is(ul,ol)[data-prose-list] ul[data-prose-list]:not([type]){list-style-type:circle;}
+.reader-prose :is(ul,ol)[data-prose-list] :is(ul,ol)[data-prose-list] ul[data-prose-list]:not([type]){list-style-type:square;}
+.reader-prose ul[data-prose-list]>li::marker{color:var(--prose-bullet-ink);font-size:1.13em;font-weight:700;}
+.reader-prose ol[data-prose-list]>li::marker{color:var(--prose-number-ink);font-family:var(--prose-marker-font);font-weight:700;font-size:.98em;font-variant-numeric:tabular-nums;}
+@media(max-width:600px){.reader-prose{--prose-list-inset:1.75em;--prose-nested-inset:1.30em;}.reader-prose :is(ul,ol)[data-prose-list]>li{padding-inline-start:.20em;}}
