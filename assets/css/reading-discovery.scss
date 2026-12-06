@@ -36,7 +36,13 @@ search: false
 .fr-about-body .about-entry-panel--primary { margin: 24px 0 12px; padding: 19px; border: 0; border-radius: d.$publication-radius; background: d.$publication-panel; }
 .fr-about-body .page__content .fr-about-quick__intro { margin: 0 0 13px; color: d.$muted; font: 14px/1.5 d.$sans; }
 .fr-about-quick__intro strong { color: inherit; background: none; box-shadow: none; border: 0; text-decoration: none; }
-.fr-about-quick__links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.fr-about-quick__links {
+  --fr-about-link-columns: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--fr-about-link-columns), minmax(0, 1fr));
+  gap: 10px;
+}
+.fr-about-quick__links--pair { --fr-about-link-columns: 2; margin-block: 12px 20px; }
 .fr-about-quick__links a {
   display: grid; grid-template-columns: 28px minmax(0, 1fr) 16px; align-items: center; gap: 9px;
   min-height: 88px; padding: 12px;
