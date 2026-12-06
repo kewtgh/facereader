@@ -54,7 +54,7 @@ $specialized-emphasis: ":where(:is(h1, h2, h3, h4, h5, h6, code, kbd, pre, samp,
 }
 
 #{prose.$content} {
-  --fr-prose-emphasis-ink: color-mix(in srgb, var(--fr-reading-heading-warm, #{d.$accent-text}) 48%, var(--fr-reading-text, #{d.$ink}));
+  --fr-prose-emphasis-ink: var(--fr-reading-emphasis, #{d.$reader-emphasis});
   --fr-prose-bullet-ink: color-mix(in srgb, var(--fr-reading-muted, #{d.$panel-muted}) 43%, var(--fr-reading-heading, #{d.$heading}));
   --fr-prose-list-inset: 2.15em;
   --fr-prose-nested-inset: 1.65em;
