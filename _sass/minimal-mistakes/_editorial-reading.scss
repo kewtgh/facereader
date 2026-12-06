@@ -70,21 +70,10 @@
 .fr-about-body :is(h2, h3) { scroll-margin-top: 24px; }
 .fr-essay .page__content blockquote { font-family: var(--fr-reading-font); }
 .fr-about-body .page__content blockquote {
-  position: relative;
   margin: 22px 0;
-  padding: 12px 19px;
-  padding-inline-start: 2.2em;
-  border: 0;
-  border-radius: d.$publication-radius;
+  padding-block: 12px;
+  padding-inline-end: 19px;
   font: .95em/1.85 var(--fr-reading-font);
-}
-.fr-about-body .page__content blockquote::before {
-  content: "“" / "";
-  position: absolute;
-  inset-block-start: .32em;
-  inset-inline-start: .34em;
-  color: d.$quote-border;
-  font: 700 1.85em/1 Georgia, serif;
 }
 .fr-essay .page__content > figure { max-width: 100%; }
 .fr-essay .page__content table.fr-content-table {
