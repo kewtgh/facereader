@@ -1,8 +1,8 @@
 <a href="{{ include.url | relative_url }}">
   {% include editorial-icon.html name=include.icon %}
   <span>
-    <strong data-fr-i18n-zh="{{ include.zh | escape }}" data-fr-i18n-en="{{ include.en | escape }}">{{ include.zh }}</strong>
-    <small data-fr-i18n-zh="{{ include.desc_zh | escape }}" data-fr-i18n-en="{{ include.desc_en | escape }}">{{ include.desc_zh }}</small>
+    <strong data-fr-i18n-zh="{{ include.zh | escape }}" data-fr-i18n-en="{{ include.en | escape }}">{% if include.language == 'en' %}{{ include.en }}{% else %}{{ include.zh }}{% endif %}</strong>
+    <small data-fr-i18n-zh="{{ include.desc_zh | escape }}" data-fr-i18n-en="{{ include.desc_en | escape }}">{% if include.language == 'en' %}{{ include.desc_en }}{% else %}{{ include.desc_zh }}{% endif %}</small>
   </span>
   {% include editorial-icon.html name="arrow" %}
 </a>

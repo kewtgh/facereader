@@ -58,20 +58,15 @@
 }
 .fr-essay .page__content .footnotes { font-size: var(--fr-note-size); }
 .fr-essay .page__content .footnotes :is(p, li) { line-height: 1.75; }
-.fr-essay .page__content :is(h1, h2, h3, h4), .fr-about-body .page__content :is(h2, h3, h4) {
+.fr-essay .page__content h1 {
   padding: 0;
   border: none;
   background: transparent;
   color: var(--fr-reading-heading, #{d.$heading});
-  font-family: d.$serif;
+  font-family: var(--fr-reading-font);
   line-height: 1.4;
   letter-spacing: 0;
 }
-.fr-essay .page__content h2 { margin: 29px 0 12px; font-size: max(var(--fr-h2-size), 1em + 6px); }
-.fr-essay .page__content h3 { margin: 23px 0 10px; font-size: max(var(--fr-h3-size), 1em + 2px); }
-.fr-essay .page__content h4 { margin: 18px 0 8px; font-size: max(19px, 1em); }
-.fr-essay .page__content :is(h1, h2, h3, h4) { font-family: var(--fr-reading-font); }
-.fr-essay .page__content h2::after, .fr-about-body .page__content h2::after { content: none; }
 .fr-about-body :is(h2, h3) { scroll-margin-top: 24px; }
 .fr-essay .page__content blockquote { font-family: var(--fr-reading-font); }
 .fr-about-body .page__content blockquote {

@@ -3,8 +3,10 @@
 <aside class="fr-archive-rail">
   <section>
     <p class="fr-eyebrow" lang="en">Explore More</p>
-    <h2 data-fr-i18n-zh="按专题阅读" data-fr-i18n-en="Read by series">按专题阅读</h2>
-    <ul>
+    <h2 data-fr-i18n-zh="更多阅读路径" data-fr-i18n-en="More reading paths">更多阅读路径</h2>
+    <h3>{% include editorial-icon.html name="classics" %}<span data-fr-i18n-zh="按专题阅读" data-fr-i18n-en="Read by series">按专题阅读</span></h3>
+    <p class="fr-archive-rail__note" data-fr-i18n-zh="按写作顺序，连续阅读一个专题。" data-fr-i18n-en="Follow a series in reading order.">按写作顺序，连续阅读一个专题。</p>
+    <ul class="fr-archive-rail__series">
       {% for pair in site.data.series %}
         {% assign series_id = pair[0] %}
         {% assign series = pair[1] %}
@@ -17,24 +19,24 @@
         <li><a href="{{ series.url | relative_url }}"><span class="fr-archive-rail__label" data-fr-i18n-zh="{{ series.zh | escape }}" data-fr-i18n-en="{{ series.en | escape }}">{{ series[archive_lang] }}</span><span class="fr-archive-rail__count" data-fr-i18n-zh="{{ zh_count }}" data-fr-i18n-en="{{ en_count }}">{{ series_count }}</span></a></li>
       {% endfor %}
     </ul>
-    <p class="fr-archive-rail__note" data-fr-i18n-zh="按写作顺序，连续阅读一个专题。" data-fr-i18n-en="Follow a series in reading order.">按写作顺序，连续阅读一个专题。</p>
+    <a class="fr-arrow" href="{{ '/series/' | relative_url }}" data-fr-i18n-zh="查看全部专题" data-fr-i18n-en="View all series">查看全部专题</a>
   </section>
   <section>
-    <h2 data-fr-i18n-zh="按主题探索" data-fr-i18n-en="Explore topics">按主题探索</h2>
-    <ul>
+    <h3>{% include editorial-icon.html name="compass" %}<span data-fr-i18n-zh="按主题探索" data-fr-i18n-en="Explore topics">按主题探索</span></h3>
+    <ul class="fr-archive-rail__themes">
       {% for editorial_pillar in site.data.editorial_pillars %}
-        <li><a href="{{ '/categories/' | relative_url }}#{{ editorial_pillar.id }}"><span class="fr-archive-rail__label" data-fr-i18n-zh="{{ editorial_pillar.zh }}" data-fr-i18n-en="{{ editorial_pillar.en }}">{{ editorial_pillar[archive_lang] }}</span><span class="fr-archive-rail__count" aria-hidden="true">→</span></a></li>
+        <li><a href="{{ '/categories/' | relative_url }}#{{ editorial_pillar.id }}"><span class="fr-archive-rail__label" data-fr-i18n-zh="{{ editorial_pillar.zh }}" data-fr-i18n-en="{{ editorial_pillar.en }}">{{ editorial_pillar[archive_lang] }}</span>{% include editorial-icon.html name="arrow" %}</a></li>
       {% endfor %}
     </ul>
   </section>
-  {% unless page.url == '/reading-list/' %}
-    <section>
+  {% capture utilities %}
+    {% unless page.url == '/reading-list/' %}
       <a class="fr-arrow" href="{{ '/reading-list/' | relative_url }}" data-fr-i18n-zh="稍后阅读" data-fr-i18n-en="Read later">稍后阅读</a>
-    </section>
-  {% endunless %}
-  {% if page.url contains '/posts/' and page.url != '/en/posts/' %}
-    <section>
+    {% endunless %}
+    {% if page.url contains '/posts/' and page.url != '/en/posts/' %}
       <a class="fr-arrow" href="{{ '/en/posts/' | relative_url }}" hreflang="en" data-fr-i18n-zh="英文文章" data-fr-i18n-en="English articles">英文文章</a>
-    </section>
-  {% endif %}
+    {% endif %}
+  {% endcapture %}
+  {% assign utilities = utilities | strip %}
+  {% if utilities != '' %}<div class="fr-archive-rail__utilities">{{ utilities }}</div>{% endif %}
 </aside>

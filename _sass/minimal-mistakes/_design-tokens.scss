@@ -78,6 +78,8 @@ $chart-secondary: srgb8(color.mix($action, $selection, 75%));
   --fr-reading-background: #{$canvas};
   --fr-reading-text: #{$ink};
   --fr-reading-heading: #{$heading};
+  --fr-reading-heading-warm: #{$accent-text};
+  --fr-reading-heading-mark: #{$chart-secondary};
   --fr-reading-muted: #{$panel-muted};
   --fr-reading-rule: #{$line};
   --fr-reading-action: #{$action};

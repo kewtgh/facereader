@@ -21,11 +21,26 @@
     <gcse:searchresults-only></gcse:searchresults-only>
   </div>
   {%- when "algolia" -%}
-  <div class="algolia-page">
-    <div class="algolia-searchbox"></div>
-    <div class="algolia-stats" role="status" aria-live="polite" aria-atomic="true"></div>
-    <div class="algolia-hits"></div>
-    <div class="algolia-pagination"></div>
+  <div class="algolia-page" data-fr-search-state="idle">
+    <div class="algolia-searchbox">
+      <form class="ais-SearchBox-form" role="search">
+        <button class="ais-SearchBox-submit" type="submit" aria-label="提交搜索" data-fr-i18n-aria-label-zh="提交搜索" data-fr-i18n-aria-label-en="Submit search">{% include editorial-icon.html name="search" %}</button>
+        <input class="ais-SearchBox-input" type="search" autocomplete="off" enterkeyhint="search" placeholder="输入文章标题、摘要或标签" aria-label="搜索站内文章" data-fr-i18n-placeholder-zh="输入文章标题、摘要或标签" data-fr-i18n-placeholder-en="Search titles, excerpts, or tags" data-fr-i18n-aria-label-zh="搜索站内文章" data-fr-i18n-aria-label-en="Search site articles">
+        <button class="ais-SearchBox-reset" type="reset" aria-label="清除搜索" data-fr-i18n-aria-label-zh="清除搜索" data-fr-i18n-aria-label-en="Clear search" hidden><span data-fr-i18n-zh="清空" data-fr-i18n-en="Clear">清空</span></button>
+      </form>
+      <p class="fr-search-hint" data-fr-i18n-zh="搜索标题、摘要及标签" data-fr-i18n-en="Search titles, excerpts, and tags">搜索标题、摘要及标签</p>
+    </div>
+    <div class="fr-search-scroll" tabindex="0" role="region" aria-label="搜索结果" data-fr-i18n-aria-label-zh="搜索结果" data-fr-i18n-aria-label-en="Search results">
+      <div class="algolia-stats" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="algolia-empty" hidden>
+        <strong data-fr-i18n-zh="没有匹配的文章" data-fr-i18n-en="No matching articles">没有匹配的文章</strong>
+        <span data-fr-i18n-zh="试试更短的关键词，或按标签搜索。" data-fr-i18n-en="Try a shorter term or an article tag.">试试更短的关键词，或按标签搜索。</span>
+      </div>
+      <div data-fr-search-results hidden>
+        <div class="algolia-hits"></div>
+        <div class="algolia-pagination"></div>
+      </div>
+    </div>
   </div>
   {%- endcase -%}
 </div>

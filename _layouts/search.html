@@ -45,12 +45,7 @@ layout: default
           <gcse:searchresults-only></gcse:searchresults-only>
         </div>
       {%- when "algolia" -%}
-        <div class="algolia-page">
-          <div class="algolia-searchbox"></div>
-          <div class="algolia-stats"></div>
-          <div class="algolia-hits"></div>
-          <div class="algolia-pagination"></div>
-        </div>
+        {% include search/search_form.html locale=locale %}
     {%- endcase -%}
   </div>
 </div>

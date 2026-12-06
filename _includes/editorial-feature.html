@@ -15,7 +15,12 @@
   </div>
   {% if feature_image %}
     <figure class="fr-feature__art">
-      {% include editorial-cover.html image=feature_image loading="eager" %}
+      {% if include.variant == 'topics' %}
+        {% assign feature_variants = site.data.responsive_thumbnails[feature_image].feature %}
+        {% include editorial-cover.html image=feature_image variants=feature_variants sizes="(max-width: 680px) calc(100vw - 64px), (max-width: 850px) calc((100vw - 104px) * .52), (max-width: 900px) calc((100vw - 124px) * .52), (max-width: 1264px) calc((100vw - 139px) * .52), 590px" loading="eager" %}
+      {% else %}
+        {% include editorial-cover.html image=feature_image loading="eager" %}
+      {% endif %}
       {% if include.variant == 'home' %}<figcaption data-fr-i18n-zh="LCER 系列封面" data-fr-i18n-en="LCER series cover">LCER 系列封面</figcaption>{% endif %}
     </figure>
   {% endif %}

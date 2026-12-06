@@ -15,7 +15,7 @@ Jekyll::Hooks.register :site, :post_write do |site|
     teaser = "#{origin}#{baseurl}#{teaser}" if teaser.to_s.start_with?("/")
     categories = Array(post.data["categories"])
     tags = Array(post.data["tags"])
-    { "objectID" => canonical, "path" => post.relative_path, "type" => "post",
+    record = { "objectID" => canonical, "path" => post.relative_path, "type" => "post",
       "title" => FaceReader::ContentPolicy.plain_text(post.data["title"], converter),
       "description" => post.data["catalog_excerpt"],
       "content" => FaceReader::ContentPolicy.plain_text(post.content, converter),
@@ -23,6 +23,10 @@ Jekyll::Hooks.register :site, :post_write do |site|
       "year" => post.date.year, "categories" => categories, "tags" => tags,
       "category_text" => categories.join(" "), "tag_text" => tags.join(" "),
       "language" => post.data["article_language"], "teaser" => teaser }
+    if post.data["search_teaser"]
+      record["teaser_variants"] = post.data["search_teaser"].map { |variant| variant.merge("url" => "#{baseurl}#{variant.fetch('url')}") }
+    end
+    record
   end
   directory = File.join(site.source, "tmp", "build")
   FileUtils.mkdir_p(directory)

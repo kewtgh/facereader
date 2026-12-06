@@ -1,0 +1,14 @@
+<div class="about-entry-panel about-entry-panel--primary">
+  <p class="fr-about-quick__intro">
+    {% if include.language == 'en' %}
+      <strong>If this is your first visit:</strong> You can start from all posts, popular posts, or the tag index.
+    {% else %}
+      <strong>如果你第一次来到这里：</strong>可以直接查看全部文章、热门文章或标签索引。
+    {% endif %}
+  </p>
+  <div class="fr-about-quick__links">
+    {% include editorial-guide-link.html icon="classics" url="/posts/" zh="全部文章" en="All posts" desc_zh="按发表时间浏览" desc_en="Browse by publication date" language=include.language %}
+    {% include editorial-guide-link.html icon="fire" url="/most_popular/" zh="热门文章" en="Popular posts" desc_zh="发现常读作品" desc_en="Explore frequently read articles" language=include.language %}
+    {% include editorial-guide-link.html icon="tag" url="/tags/" zh="标签索引" en="Tag index" desc_zh="按概念与主题查找" desc_en="Find topics and concepts" language=include.language %}
+  </div>
+</div>

@@ -116,7 +116,7 @@ algolia:
   # restrictions before every production build can be deployed.
   minimum_query_length   : 2
   query_debounce_ms      : 450
-  hits_per_page          : 20
+  hits_per_page          : 12
   max_queries_per_ip_per_hour: 60
   max_hits_per_query     : 50
   allowed_referrers:
