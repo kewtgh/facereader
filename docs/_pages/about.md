@@ -90,15 +90,7 @@ show_date: false
 你也可以把它当作一个慢速更新的思考仓库：  
 **需要时来查一篇文章，帮你把判断的来路与边界重新校准。**
 
-<div class="about-entry-panel about-entry-panel--primary">
-  <strong>如果你第一次来到这里：</strong>
-  可以直接查看全部文章、热门文章或标签索引。
-  <div class="about-entry-actions">
-    <a class="btn btn--secondary" href="{{ '/posts/' | relative_url }}">全部文章</a>
-    <a class="btn btn--secondary" href="{{ '/most_popular/' | relative_url }}">热门文章</a>
-    <a class="btn btn--secondary" href="{{ '/tags/' | relative_url }}">标签索引</a>
-  </div>
-</div>
+{% include about-reading-links.html language="zh" %}
 
 ## 网站功能说明
 
@@ -215,16 +207,7 @@ LEADERS 企业评分把组织管理能力拆成七项：领袖气质、决策力
 
   <p>You can also treat this place as a slowly updated thinking archive: <strong>when needed, read one essay to recalibrate the origin and boundary of your judgment.</strong></p>
 
-  <div class="about-entry-panel about-entry-panel--primary">
-    <strong>If this is your first visit:</strong>
-    You can start from all posts, popular posts, or the tag index.
-    <div class="about-entry-actions">
-      <a class="btn btn--secondary" href="{{ '/posts/' | relative_url }}">All posts</a>
-      <a class="btn btn--secondary" href="{{ '/most_popular/' | relative_url }}">Popular posts</a>
-      <a class="btn btn--secondary" href="{{ '/tags/' | relative_url }}">Tag index</a>
-    </div>
-  </div>
-
+  {% include about-reading-links.html language="en" %}
   <h2 id="site-guide">Site Guide</h2>
 
   <p>The site brings together essays, tags, topic pages, and structured rating tools so that the same set of questions can be entered from different paths.</p>

@@ -1,364 +1,256 @@
 {% if include.raw %}
-{% assign locale = site.locale %}
-  var algoliaMinimumQueryLength = {{ site.algolia.minimum_query_length | default: 2 }};
-  var algoliaQueryDebounceMs = {{ site.algolia.query_debounce_ms | default: 450 }};
-  var algoliaHitsPerPage = {{ site.algolia.hits_per_page | default: 20 }};
-  var algoliaInitPromise;
+(() => {
+  const minimum = {{ site.algolia.minimum_query_length | default: 2 }};
+  const debounce = {{ site.algolia.query_debounce_ms | default: 450 }};
+  const hitsPerPage = {{ site.algolia.hits_per_page | default: 12 }};
+  const publicOrigin = new URL({{ site.url | jsonify }}).origin;
+  const thumbnailRoot = {{ '/assets/thumbnails/' | relative_url | jsonify }};
+  const imageRoot = {{ '/assets/img/' | relative_url | jsonify }};
+  const copy = {
+    zh: { idle: `请输入至少 ${minimum} 个字符搜索站内文章`, loading: "正在搜索…", init: "正在加载搜索…",
+      results: count => `找到 ${count} 篇相关文章`, error: "全站搜索暂时无法使用，请重试或浏览文章列表。", retry: "重试搜索", archive: "浏览文章" },
+    en: { idle: `Enter at least ${minimum} characters to search`, loading: "Searching…", init: "Loading search…",
+      results: count => `${count} ${count === 1 ? "article" : "articles"} found`, error: "Search is temporarily unavailable. Retry or browse the article archive.", retry: "Retry search", archive: "Browse articles" }
+  };
+  let initialization;
+
+  function text() {
+    return copy[document.documentElement.dataset.frUiLang === "en" ? "en" : "zh"];
+  }
 
   function loadScript(src) {
-    return new Promise(function (resolve, reject) {
-      var s = document.createElement("script");
-      var timer = setTimeout(function () { s.remove(); reject(new Error("Search dependency timed out")); }, 15000);
-      s.src = src;
-      s.onload = function () { clearTimeout(timer); resolve(); };
-      s.onerror = function () { clearTimeout(timer); s.remove(); reject(new Error("Search dependency unavailable")); };
-      document.body.appendChild(s);
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      const timer = setTimeout(() => { script.remove(); reject(new Error("Search dependency timed out")); }, 15000);
+      script.src = src;
+      script.onload = () => { clearTimeout(timer); resolve(); };
+      script.onerror = () => { clearTimeout(timer); script.remove(); reject(new Error("Search dependency unavailable")); };
+      document.body.appendChild(script);
     });
   }
 
-  function escapeHTML(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
+  function localPath(value) {
+    if (typeof value !== "string" || !value) return;
+    try {
+      const url = new URL(value, publicOrigin);
+      if (url.origin === publicOrigin && !url.username && !url.password && !url.search && !url.hash) return url.pathname;
+    } catch (error) { return; }
   }
 
-  function currentUiLanguage() {
-    return (document.documentElement.getAttribute("data-fr-ui-lang") || "{{ locale | slice: 0, 2 }}" || "zh").slice(0, 2);
+  function thumbnail(hit) {
+    const variants = Array.isArray(hit.teaser_variants) ? hit.teaser_variants : [];
+    const sources = variants.map(item => ({ url: localPath(item?.url), width: item?.width, height: item?.height }))
+      .filter(item => item.url?.startsWith(thumbnailRoot) && /\/[0-9a-f]{20}-\d+\.webp$/.test(item.url) &&
+        Number.isInteger(item.width) && item.width > 0 && item.width <= 384 && Number.isInteger(item.height) && item.height > 0);
+    if (sources.length) return { ...sources[0], srcset: sources.map(item => `${item.url} ${item.width}w`).join(", ") };
+
+    // The existing index can still serve its dedicated teasers during deployment.
+    const legacy = localPath(hit.teaser);
+    if (legacy?.startsWith(imageRoot) && /teaser[^/]*\.(?:jpe?g|png|webp|gif)$/i.test(legacy)) {
+      return { url: legacy, width: 160, height: 120 };
+    }
   }
 
-  function algoliaText(key) {
-    var lang = currentUiLanguage() === "en" ? "en" : "zh";
-    var text = {
-      zh: {
-        placeholder: "搜索文章…",
-        inputLabel: "搜索站内文章",
-        submitTitle: "提交搜索",
-        resetTitle: "清除搜索",
-        emptyPrefix: "没有找到「",
-        emptySuffix: "」相关内容",
-        idle: "请输入至少 " + algoliaMinimumQueryLength + " 个字符搜索站内文章"
-      },
-      en: {
-        placeholder: "Search articles...",
-        inputLabel: "Search site articles",
-        submitTitle: "Submit search",
-        resetTitle: "Clear search",
-        emptyPrefix: "No results for \"",
-        emptySuffix: "\"",
-        idle: "Enter at least " + algoliaMinimumQueryLength + " characters to search"
+  function resultTemplate(refineTag) {
+    return (hit, { html, components }) => {
+      const url = localPath(hit.url);
+      const cover = thumbnail(hit);
+      const category = Array.isArray(hit.categories) ? hit.categories.join(" / ") : "";
+      const date = typeof hit.date === "string" ? hit.date : "";
+      const tags = Array.isArray(hit.tags) ? hit.tags.slice(0, 5) : [];
+      const title = hit._highlightResult?.title?.value ? components.Highlight({ hit, attribute: "title", tagName: "mark" }) : hit.title;
+      const snippet = hit._snippetResult?.description?.value ? "description" : hit._snippetResult?.content?.value ? "content" : null;
+      return html`<article class="algolia-hit" lang=${hit.language === "en" ? "en" : "zh-CN"}>
+        <a class="algolia-hit__media" href=${url} tabindex="-1" aria-hidden="true">
+          <svg class="algolia-hit__placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h5"/></svg>
+          ${cover && html`<img key=${cover.url} class="algolia-hit__img" src=${cover.url} srcset=${cover.srcset}
+            sizes=${cover.srcset ? "(max-width: 680px) 78px, 126px" : undefined} width=${cover.width} height=${cover.height}
+            alt="" loading="lazy" decoding="async" onError=${event => { event.currentTarget.hidden = true; }} />`}
+        </a>
+        <div class="algolia-hit__body">
+          ${(category || date) && html`<div class="algolia-hit__meta"><span>${category}</span>${date && html`<time datetime=${date}>${date.slice(0, 10)}</time>`}</div>`}
+          <h3 class="algolia-hit__title"><a class="algolia-hit__link" href=${url}>${title}</a></h3>
+          ${(snippet || hit.description) && html`<p class="algolia-hit__desc">${snippet ? components.Snippet({ hit, attribute: snippet, tagName: "mark" }) : hit.description}</p>`}
+          ${tags.length > 0 && html`<div class="algolia-hit__tags">${tags.map(tag => html`<button type="button" onClick=${() => refineTag(tag)}><span aria-hidden="true">#</span> ${tag}</button>`)}</div>`}
+        </div>
+      </article>`;
+    };
+  }
+
+  function createClient(raw) {
+    const cache = new Map();
+    return {
+      clearCache() { cache.clear(); return raw.clearCache(); },
+      search(requests) {
+        const normalized = requests.map(({ indexName, params }) => ({ ...params, indexName, query: String(params?.query || "").trim() }));
+        if (!normalized.some(request => request.query.length >= minimum)) {
+          return Promise.resolve({ results: normalized.map(request => ({
+            hits: [], nbHits: 0, page: 0, nbPages: 0, hitsPerPage, processingTimeMS: 0, query: request.query, params: ""
+          })) });
+        }
+        const key = JSON.stringify(normalized);
+        if (!cache.has(key)) {
+          cache.set(key, raw.search({ requests: normalized }).catch(error => { cache.delete(key); throw error; }));
+          if (cache.size > 50) cache.delete(cache.keys().next().value);
+        }
+        return cache.get(key);
       }
     };
-    return text[lang][key] || text.zh[key] || "";
   }
 
-  function refreshAlgoliaUiLanguage() {
-    document.querySelectorAll(".algolia-page .ais-SearchBox-input").forEach(function (input) {
-      input.setAttribute("placeholder", algoliaText("placeholder"));
-      input.setAttribute("aria-label", algoliaText("inputLabel"));
-    });
-    document.querySelectorAll(".algolia-page .ais-SearchBox-submit").forEach(function (button) {
-      button.setAttribute("title", algoliaText("submitTitle"));
-      button.setAttribute("aria-label", algoliaText("submitTitle"));
-    });
-    document.querySelectorAll(".algolia-page .ais-SearchBox-reset").forEach(function (button) {
-      button.setAttribute("title", algoliaText("resetTitle"));
-      button.setAttribute("aria-label", algoliaText("resetTitle"));
-    });
-  }
+  function setup(root) {
+    const form = root.querySelector("form");
+    const input = form.querySelector("input[type=search]");
+    const reset = form.querySelector("button[type=reset]");
+    const region = root.querySelector(".fr-search-scroll");
+    const stats = root.querySelector(".algolia-stats");
+    const empty = root.querySelector(".algolia-empty");
+    const results = root.querySelector("[data-fr-search-results]");
+    let refine;
+    let search;
+    let error;
+    let message = "idle";
+    let total;
+    let wanted = "";
+    let timer;
+    let requestNumber = 0;
 
-  async function initAlgoliaInstantSearchOnce() {
-    var roots = Array.prototype.slice.call(document.querySelectorAll(".algolia-page"));
-    if (!roots.length) return;
-
-    // InstantSearch 默认主题（也可以自己全部重写）
-    if (!document.querySelector("link[data-fr-instantsearch-css]")) {
-      var css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = "https://cdn.jsdelivr.net/npm/instantsearch.css@8.25.0/themes/satellite-min.css";
-      css.setAttribute("data-fr-instantsearch-css", "true");
-      document.head.appendChild(css);
+    function present(state, count) {
+      message = state;
+      total = count;
+      root.dataset.frSearchState = state;
+      results.hidden = state !== "results";
+      empty.hidden = state !== "empty";
+      if (state !== "error") { error?.remove(); error = null; }
+      const label = count === undefined ? text()[state] : text().results(count);
+      if (stats.textContent !== label) stats.textContent = label;
     }
 
-    // 加载依赖
-    if (!window["algoliasearch/lite"]) {
-      await loadScript("https://cdn.jsdelivr.net/npm/algoliasearch@5.60.0/dist/lite/builds/browser.umd.js");
-    }
-    if (!window.instantsearch) {
-      await loadScript("https://cdn.jsdelivr.net/npm/instantsearch.js@4.121.0/dist/instantsearch.production.min.js");
-    }
-
-    var appId = "{{ site.algolia.application_id }}";
-    var apiKey = "{{ site.algolia.search_only_api_key }}";
-    var indexName = "{{ site.algolia.index_name }}";
-
-    var rawSearchClient = window["algoliasearch/lite"].liteClient(appId, apiKey);
-    var searchResponseCache = new Map();
-
-    function emptySearchResult(request) {
-      var params = request && request.params ? request.params : {};
-      return {
-        hits: [],
-        nbHits: 0,
-        page: 0,
-        nbPages: 0,
-        hitsPerPage: Number(params.hitsPerPage) || algoliaHitsPerPage,
-        processingTimeMS: 0,
-        query: String(params.query || ""),
-        params: ""
-      };
+    function retry() {
+      if (!search) { startAlgoliaSearch(); return; }
+      clearTimeout(timer);
+      present("loading");
+      search.helper.setQuery(wanted);
+      search.refresh();
     }
 
-    // Prevent initial/short searches from reaching Algolia and reuse identical
-    // requests in this page session. Server-side API-key limits remain the
-    // authoritative protection against callers that bypass the website.
-    var searchClient = {
-      clearCache: function () {
-        searchResponseCache.clear();
-        return rawSearchClient.clearCache();
-      },
-      search: function (requests) {
-        var normalizedRequests = (requests || []).map(function (request) {
-          var params = Object.assign({}, request.params || {});
-          params.query = String(params.query || "").trim();
-          return Object.assign({}, request, { params: params });
+    function showError() {
+      present("error");
+      if (error) return;
+      error = document.createElement("div");
+      error.dataset.frSearchError = "true";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "fr-button";
+      button.dataset.frI18nZh = copy.zh.retry;
+      button.dataset.frI18nEn = copy.en.retry;
+      button.textContent = text().retry;
+      button.addEventListener("click", retry);
+      const archive = document.createElement("a");
+      archive.href = {{ '/posts/' | relative_url | jsonify }};
+      archive.className = "fr-button fr-button--outline";
+      archive.dataset.frI18nZh = copy.zh.archive;
+      archive.dataset.frI18nEn = copy.en.archive;
+      archive.textContent = text().archive;
+      error.append(button, archive);
+      region.append(error);
+    }
+
+    function queue(delay) {
+      clearTimeout(timer);
+      wanted = input.value.trim();
+      reset.hidden = input.value.length === 0;
+      region.scrollTop = 0;
+      if (!refine) {
+        if (message !== "error") startAlgoliaSearch();
+        return;
+      }
+      if (wanted.length < minimum) {
+        present("idle");
+        refine("");
+        return;
+      }
+      present("loading");
+      if (delay) timer = setTimeout(() => refine(wanted), delay);
+      else refine(wanted);
+    }
+
+    form.addEventListener("submit", event => { event.preventDefault(); queue(0); });
+    form.addEventListener("reset", event => { event.preventDefault(); input.value = ""; queue(0); input.focus({ preventScroll: true }); });
+    input.addEventListener("input", event => { if (!event.isComposing) queue(debounce); });
+    input.addEventListener("compositionend", () => queue(debounce));
+    document.addEventListener("facereader:ui-language", () => present(message, total));
+    return {
+      pending() { if (!search) present("init"); },
+      showError,
+      start(instantsearch, client, indexName) {
+        if (search) return;
+        search = instantsearch({
+          indexName,
+          searchClient: {
+            clearCache: client.clearCache,
+            search(requests) {
+              const number = ++requestNumber;
+              const term = String(requests[0]?.params?.query || "").trim();
+              const active = term === wanted && term.length >= minimum;
+              if (active) present("loading");
+              return client.search(requests).catch(error => {
+                if (active && number === requestNumber && term === wanted) showError();
+                throw error;
+              });
+            }
+          }
         });
-        var hasSearchableQuery = normalizedRequests.some(function (request) {
-          return request.params.query.length >= algoliaMinimumQueryLength;
+        search.addWidgets([
+          instantsearch.connectors.connectSearchBox(({ refine: apply }) => { refine = apply; })({}),
+          instantsearch.widgets.configure({ hitsPerPage, attributesToSnippet: ["description:28", "content:32"], snippetEllipsisText: "…" }),
+          instantsearch.widgets.hits({
+            container: root.querySelector(".algolia-hits"),
+            templates: { empty: () => "", item: resultTemplate(tag => { input.value = tag; queue(0); input.focus({ preventScroll: true }); }) }
+          }),
+          instantsearch.widgets.pagination({ container: root.querySelector(".algolia-pagination"), padding: 2, showFirst: false, showLast: false })
+        ]);
+        search.on("error", () => { /* The request handler shows errors for the current query. */ });
+        search.on("render", () => {
+          const current = search.helper.lastResults;
+          if (wanted.length >= minimum && search.status === "idle" && current?.query === wanted && current.page === (search.helper.getPage() || 0)) {
+            present(current.nbHits > 0 ? "results" : "empty", current.nbHits);
+          }
         });
-
-        if (!hasSearchableQuery) {
-          return Promise.resolve({ results: normalizedRequests.map(emptySearchResult) });
-        }
-
-        var cacheKey = JSON.stringify(normalizedRequests);
-        if (searchResponseCache.has(cacheKey)) return searchResponseCache.get(cacheKey);
-
-        var pending = rawSearchClient.search({
-          requests: normalizedRequests.map(function (request) {
-            return Object.assign({}, request.params, { indexName: request.indexName });
-          })
-        }).catch(function (error) {
-          searchResponseCache.delete(cacheKey);
-          throw error;
-        });
-        searchResponseCache.set(cacheKey, pending);
-        if (searchResponseCache.size > 50) {
-          searchResponseCache.delete(searchResponseCache.keys().next().value);
-        }
-        return pending;
+        search.start();
+        if (!root.closest("dialog") && !input.value) input.value = new URLSearchParams(location.search).get("q") || "";
+        queue(0);
       }
     };
-
-    roots.forEach(function (root) {
-      if (root.dataset.algoliaInited === "true") return;
-      var searchBoxEl = root.querySelector(".algolia-searchbox");
-      var statsEl = root.querySelector(".algolia-stats");
-      var hitsEl = root.querySelector(".algolia-hits");
-      var paginationEl = root.querySelector(".algolia-pagination");
-      if (!searchBoxEl || !hitsEl) return;
-      root.dataset.algoliaInited = "true";
-
-      var search = instantsearch({
-        indexName: indexName,
-        searchClient: searchClient,
-        stalledSearchDelay: 500
-      });
-
-      var queryTimer;
-
-      var widgets = [
-        instantsearch.widgets.searchBox({
-          container: searchBoxEl,
-          placeholder: algoliaText("placeholder"),
-          showReset: true,
-          showSubmit: true,
-          showLoadingIndicator: false,
-          translations: {
-            submitButtonTitle: algoliaText("submitTitle"),
-            resetButtonTitle: algoliaText("resetTitle")
-          },
-          queryHook: function (query, refine) {
-            clearTimeout(queryTimer);
-            queryTimer = setTimeout(function () {
-              refine(String(query || "").trim());
-            }, algoliaQueryDebounceMs);
-          }
-        }),
-
-        instantsearch.widgets.configure({
-          hitsPerPage: algoliaHitsPerPage,
-          attributesToSnippet: ["description:28", "content:32"],
-          snippetEllipsisText: "…"
-        }),
-
-        instantsearch.widgets.hits({
-          container: hitsEl,
-          templates: {
-            empty: function (data) {
-              if (!data.query || String(data.query).trim().length < algoliaMinimumQueryLength) return "";
-              return `<div class="algolia-empty">${algoliaText("emptyPrefix")}${escapeHTML(data.query)}${algoliaText("emptySuffix")}</div>`;
-            },
-            item: function (hit) {
-              var img = hit.teaser || "{{ '/assets/img/page-header-image-manufacture-teaser.jpg' | absolute_url }}";
-              var titleHTML = (hit._highlightResult && hit._highlightResult.title && hit._highlightResult.title.value)
-                ? hit._highlightResult.title.value
-                : escapeHTML(hit.title);
-
-              var descHTML = (hit._snippetResult && hit._snippetResult.description && hit._snippetResult.description.value)
-                ? hit._snippetResult.description.value
-                : ((hit._snippetResult && hit._snippetResult.content && hit._snippetResult.content.value)
-                  ? hit._snippetResult.content.value
-                  : escapeHTML(hit.description || ""));
-
-              var categories = Array.isArray(hit.categories) ? hit.categories : [];
-              var tags = Array.isArray(hit.tags) ? hit.tags : [];
-              var meta = [];
-              if (hit.date) meta.push(`<time datetime="${escapeHTML(hit.date)}">${escapeHTML(hit.date.slice(0, 10))}</time>`);
-              if (categories.length) meta.push(`<span>${escapeHTML(categories.join(" / "))}</span>`);
-              var tagHtml = tags.slice(0, 5).map(function (tag) {
-                return `<span>${escapeHTML(tag)}</span>`;
-              }).join("");
-
-              return `
-                <article class="algolia-hit">
-                  <a class="algolia-hit__link" href="${escapeHTML(hit.url)}">
-                    <div class="algolia-hit__media">
-                      <img class="algolia-hit__img" src="${escapeHTML(img)}" alt="" loading="lazy" decoding="async">
-                    </div>
-                    <div class="algolia-hit__body">
-                      <h3 class="algolia-hit__title">${titleHTML}</h3>
-                      <p class="algolia-hit__desc">${descHTML}</p>
-                      <div class="algolia-hit__meta">
-                        ${meta.join("<span aria-hidden='true'>·</span>")}
-                      </div>
-                      ${tagHtml ? `<div class="algolia-hit__tags">${tagHtml}</div>` : ""}
-                    </div>
-                  </a>
-                </article>
-              `;
-            }
-          }
-        })
-      ];
-
-      if (statsEl) {
-        widgets.push(instantsearch.widgets.stats({
-          container: statsEl,
-          templates: {
-            text: function (data) {
-              if (!data.query) return algoliaText("idle");
-              if (currentUiLanguage() === "en") {
-                return `${data.nbHits} ${data.nbHits === 1 ? "result" : "results"} in ${data.processingTimeMS} ms`;
-              }
-              return `找到 ${data.nbHits} 条结果，用时 ${data.processingTimeMS} ms`;
-            }
-          }
-        }));
-      }
-
-      if (paginationEl) {
-        widgets.push(instantsearch.widgets.pagination({
-          container: paginationEl,
-          padding: 2,
-          showFirst: false,
-          showLast: false
-        }));
-      }
-
-      search.addWidgets(widgets);
-
-      root._frSearch = search;
-      search.on("error", function () { showAlgoliaError(root); });
-
-      search.start();
-      setTimeout(function () {
-        refreshAlgoliaUiLanguage();
-        var dialog = root.closest('dialog[open]');
-        if (dialog && document.activeElement.matches('[data-fr-close-search]')) {
-          root.querySelector('.ais-SearchBox-input')?.focus();
-        }
-      }, 0);
-
-      // 支持 /search/?q=xxx 直接带入查询
-      try {
-        var params = new URLSearchParams(location.search);
-        var q = params.get("q");
-        if (q) {
-          setTimeout(function () {
-            var input = root.querySelector(".algolia-searchbox input[type='search']");
-            if (input) {
-              input.value = q;
-              input.dispatchEvent(new Event("input", { bubbles: true }));
-            }
-          }, 0);
-        }
-      } catch (e) {}
-    });
   }
 
-  function showAlgoliaError(root) {
-    if (root.querySelector("[data-fr-search-error]")) return;
-    var error = document.createElement("div");
-    error.setAttribute("data-fr-search-error", "true");
-    var english = currentUiLanguage() === "en";
-    var message = document.createElement("p");
-    message.setAttribute("role", "status");
-    message.setAttribute("data-fr-i18n-zh", "全站搜索暂时无法使用，请重试或浏览文章列表。");
-    message.setAttribute("data-fr-i18n-en", "Search is temporarily unavailable. Retry or browse the article archive.");
-    message.textContent = message.getAttribute("data-fr-i18n-" + (english ? "en" : "zh"));
-    var retry = document.createElement("button");
-    retry.type = "button";
-    retry.className = "btn";
-    retry.setAttribute("data-fr-i18n-zh", "重试搜索");
-    retry.setAttribute("data-fr-i18n-en", "Retry search");
-    retry.textContent = retry.getAttribute("data-fr-i18n-" + (english ? "en" : "zh"));
-    retry.addEventListener("click", function () {
-      if (root._frSearch) {
-        var input = root.querySelector("input[type='search']");
-        if (input) root._frSearch.helper.setQuery(input.value.trim());
-        error.remove();
-        root._frSearch.refresh();
-      }
-      else startAlgoliaSearch();
-    });
-    var archive = document.createElement("a");
-    archive.href = "{{ '/posts/' | relative_url }}";
-    archive.className = "btn";
-    archive.setAttribute("data-fr-i18n-zh", "浏览文章");
-    archive.setAttribute("data-fr-i18n-en", "Browse articles");
-    archive.textContent = archive.getAttribute("data-fr-i18n-" + (english ? "en" : "zh"));
-    error.append(message, retry, archive);
-    root.prepend(error);
-  }
-
+  const roots = [...document.querySelectorAll(".algolia-page")].map(setup);
   function startAlgoliaSearch() {
-    document.querySelectorAll("[data-fr-search-error]").forEach(function (node) { node.remove(); });
-    if (!algoliaInitPromise) {
-      algoliaInitPromise = initAlgoliaInstantSearchOnce().catch(function (e) {
-        algoliaInitPromise = null;
-        throw e;
-      });
+    if (initialization || !roots.length) return;
+    if (!document.querySelector("link[data-fr-search-results-css]")) {
+      const stylesheet = document.createElement("link");
+      stylesheet.rel = "stylesheet";
+      stylesheet.href = {{ '/assets/css/search-results.css' | relative_url | append: '?v=' | append: site.data.theme.version | jsonify }};
+      stylesheet.dataset.frSearchResultsCss = "true";
+      document.head.append(stylesheet);
     }
-    algoliaInitPromise.catch(function (e) {
-      console.error("[InstantSearch] init failed:", e);
-      document.querySelectorAll(".algolia-page").forEach(function (root) {
-        showAlgoliaError(root);
-      });
+    roots.forEach(root => root.pending());
+    initialization = (async () => {
+      if (!window["algoliasearch/lite"]) await loadScript("https://cdn.jsdelivr.net/npm/algoliasearch@5.60.0/dist/lite/builds/browser.umd.js");
+      if (!window.instantsearch) await loadScript("https://cdn.jsdelivr.net/npm/instantsearch.js@4.121.0/dist/instantsearch.production.min.js");
+      const raw = window["algoliasearch/lite"].liteClient({{ site.algolia.application_id | jsonify }}, {{ site.algolia.search_only_api_key | jsonify }});
+      const client = createClient(raw);
+      roots.forEach(root => root.start(window.instantsearch, client, {{ site.algolia.index_name | jsonify }}));
+    })().catch(error => {
+      initialization = null;
+      console.error("[InstantSearch] init failed:", error);
+      roots.forEach(root => root.showError());
     });
   }
 
   document.addEventListener("facereader:search-open", startAlgoliaSearch);
-
-  document.addEventListener("DOMContentLoaded", function () {
-    if (document.body.classList.contains("layout--search")) {
-      startAlgoliaSearch();
-    }
-  });
-
-  document.addEventListener("facereader:ui-language", refreshAlgoliaUiLanguage);
+  if (document.body.classList.contains("layout--search")) startAlgoliaSearch();
+})();
 {% else %}
 <script src="{{ '/assets/js/algolia-search.js' | relative_url }}?v={{ site.data.theme.version }}" defer></script>
 {% endif %}

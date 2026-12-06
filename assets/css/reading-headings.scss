@@ -1,0 +1,39 @@
+---
+search: false
+---
+@use "minimal-mistakes/design-tokens" as d;
+
+$prose-heading: ":is(.fr-essay .page__content *, .fr-about-prose *, .fr-article .page__content > *)";
+
+#{$prose-heading}:is(h2, h3, h4, h5, h6) {
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  text-transform: none;
+  text-wrap: wrap;
+}
+#{$prose-heading}:is(h2) {
+  margin: 1.65em 0 .65em;
+  padding-inline-start: 12px;
+  border-inline-start: 4px solid var(--fr-reading-heading-mark, #{d.$chart-secondary});
+  color: var(--fr-reading-heading, #{d.$heading});
+  font-size: 1.52em;
+}
+:is(.fr-article .page__content, .fr-about-prose) > h2:first-child { margin-block-start: 0; }
+#{$prose-heading}:is(h2)::after { content: none; }
+#{$prose-heading}:is(h3) { margin: 1.4em 0 .55em; color: var(--fr-reading-action, #{d.$action}); font-size: 1.24em; }
+#{$prose-heading}:is(h4) { margin: 1.25em 0 .5em; color: var(--fr-reading-heading-warm, #{d.$accent-text}); font-size: 1.1em; }
+#{$prose-heading}:is(h5) { margin: 1.12em 0 .45em; color: var(--fr-reading-text, #{d.$ink}); font-size: 1em; }
+#{$prose-heading}:is(h6) { margin: 1.1em 0 .4em; color: var(--fr-reading-muted, #{d.$muted}); font-size: .88em; font-weight: 650; }
+#{$prose-heading}:is(h2, h3, h4, h5, h6) a { color: inherit; }
+@media (max-width: d.$publication-mobile) {
+  #{$prose-heading}:is(h2) { padding-inline-start: 10px; border-inline-start-width: 3px; font-size: 1.46em; }
+  #{$prose-heading}:is(h3) { font-size: 1.23em; }
+}

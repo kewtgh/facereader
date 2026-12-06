@@ -2,24 +2,30 @@
 {% include editorial-page-head.html kicker="Topics & Concepts" zh="专题与思想索引" en="Topics & concepts" lead_zh="按研究项目、长期专题和标签浏览文章。" lead_en="Browse articles by research project, series, and tag." %}
 {% include editorial-feature.html project=site.data.series.lcer url=research.url variant="topics" %}
 
-<section class="fr-section">
+<section class="fr-section" id="long-running-series">
   {% include editorial-section-heading.html kicker="Long-running Series" zh="长期专题" en="Long-running series" %}
-  <div class="fr-editorial-grid">
+  <div class="fr-series-grid">
     {% assign series_ids = 'leadership,sunzi,manufacture,ic,ai,masters,edu,business' | split: ',' %}
     {% for id in series_ids %}
       {% assign series = site.data.series[id] %}
       {% assign collection = site.data.series_index[id] %}
       {% assign preview = collection.zh | first | default: collection.en.first %}
       {% assign image = preview.header.overlay_image | default: preview.header.image | default: preview.header.teaser %}
-      <article class="fr-story fr-story--series">
-        <a href="{{ series.url | relative_url }}">
-          {% include editorial-cover.html image=image %}
-          <h3 data-fr-i18n-zh="{{ series.zh | escape }}" data-fr-i18n-en="{{ series.en | escape }}">{{ series.zh }}</h3>
+      {% assign variants = site.data.responsive_thumbnails[image].series %}
+      <article class="fr-series-card">
+        <a href="{{ series.url | relative_url }}" aria-labelledby="series-title-{{ id }}">
+          {% if image %}
+            <div class="fr-series-card__cover">
+              {% include editorial-cover.html image=image variants=variants sizes="(max-width: 680px) 104px, (max-width: 850px) calc((100vw - 122px) / 2), (max-width: 900px) calc((100vw - 142px) / 2), (max-width: 1100px) 140px, 180px" %}
+            </div>
+          {% endif %}
+          <div class="fr-series-card__copy">
+            <p class="fr-meta" data-fr-i18n-zh="长期专题 · {{ collection.zh.size }} 篇文章" data-fr-i18n-en="{% if collection.en.size > 0 %}{{ collection.en.size }} articles{% else %}{{ collection.zh.size }} Chinese articles{% endif %}">长期专题 · {{ collection.zh.size }} 篇文章</p>
+            <h3 id="series-title-{{ id }}" data-fr-i18n-zh="{{ series.zh | escape }}" data-fr-i18n-en="{{ series.en | escape }}">{{ series.zh }}</h3>
+            <p data-fr-i18n-zh="{{ series.description_zh | escape }}" data-fr-i18n-en="{{ series.description_en | escape }}">{{ series.description_zh }}</p>
+            <span class="fr-arrow" aria-hidden="true" data-fr-i18n-zh="阅读专题" data-fr-i18n-en="Read series">阅读专题</span>
+          </div>
         </a>
-        <p class="fr-story__summary" data-fr-i18n-zh="{{ series.description_zh | escape }}" data-fr-i18n-en="{{ series.description_en | escape }}">{{ series.description_zh }}</p>
-        {% if collection.en.size == 0 %}
-          <p class="fr-meta" data-fr-i18n-block="en" hidden lang="en">Chinese articles</p>
-        {% endif %}
       </article>
     {% endfor %}
   </div>

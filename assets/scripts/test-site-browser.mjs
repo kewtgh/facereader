@@ -724,11 +724,26 @@ try {
   await page.locator(".leaders-result__head").waitFor();
   assert.equal(await page.locator("#leaders-stage").inputValue(), "growth");
   await goto("/");
+  await page.evaluate(() => window.scrollTo({ top: 490, behavior: "instant" }));
+  const searchScroll = await page.evaluate(() => scrollY);
+  const searchDialog = page.locator("#site-search");
+  const searchTrigger = page.locator(".search__toggle");
+  await searchTrigger.evaluate(button => button.click());
+  assert.ok(await searchDialog.locator("input[type=search]").evaluate(input => input === document.activeElement));
+  const searchRect = await searchDialog.boundingBox();
+  await page.mouse.click(searchRect.x / 2, searchRect.y / 2);
+  await searchDialog.waitFor({ state: "hidden" });
+  await page.waitForFunction(() => document.activeElement.matches(".search__toggle"));
+  assert.equal(await page.evaluate(() => scrollY), searchScroll);
   await page.locator(".search__toggle").click();
   await page.locator("[data-fr-search-error]").first().waitFor();
   assert.ok(await page.locator('[data-fr-search-error] a[href="/posts/"]').count());
   await page.locator("[data-fr-search-error] button").first().click();
   await page.locator("[data-fr-search-error]").first().waitFor();
+  await searchDialog.locator("input[type=search]").fill("Escape closes search");
+  await page.keyboard.press("Escape");
+  await searchDialog.waitFor({ state: "hidden" });
+  await page.waitForFunction(() => document.activeElement.matches(".search__toggle"));
   console.log("Unavailable external search dependency has a visible retry and archive fallback.");
   // Opt-in network smoke: use real CDN libraries but never query the live index.
   if (process.env.FR_TEST_SEARCH_CDN === "1") {
@@ -747,7 +762,7 @@ try {
       const results = requests.map((request) => ({
         hits: [{ objectID: "smoke", title: "FaceReader search smoke", url: "/posts/", teaser: "/assets/img/page-header-image-manufacture-teaser.jpg", description: "Local fixture, not a live index query." }],
         index: request.indexName, params: new URLSearchParams({ query: request.query }).toString(),
-        nbHits: 1, page: 0, nbPages: 1, hitsPerPage: 20, processingTimeMS: 1,
+        nbHits: 1, page: 0, nbPages: 1, hitsPerPage: request.hitsPerPage, processingTimeMS: 1,
         query: request.query, exhaustiveNbHits: true
       }));
       await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ results }) });
@@ -763,7 +778,11 @@ try {
       throw error;
     }
     assert.equal(await page.locator(".search-content .algolia-hit__title").first().textContent(), "FaceReader search smoke");
-    assert.equal(await page.locator(".algolia-stats").textContent(), "1 result in 1 ms");
+    assert.equal(await page.locator(".algolia-stats").textContent(), "1 article found");
+    assert.ok(await page.locator(".search-content .algolia-hit__img").evaluate(async image => {
+      await image.decode();
+      return image.naturalWidth > 0 && image.loading === "lazy";
+    }));
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 1050 });
       await page.screenshot({ path: path.join(output, `editorial-search-${width}.png`), animations: "disabled" });
