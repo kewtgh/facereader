@@ -8,7 +8,14 @@ layout: archive
 {{ content }}
 {% include editorial-page-head.html publication=true kicker="Reading Map" zh=page.title_i18n.zh en=page.title_i18n.en lead_zh="从六个阅读主题进入文章与分类。" lead_en="Explore articles and categories through six reading themes." %}
 <nav class="fr-map-themes" aria-label="{{ category_text.explore_topic_label }}" data-fr-i18n-aria-label-key="explore_topic_label">
-  {% include editorial-topic-grid.html %}
+  {% for editorial_pillar in site.data.editorial_pillars %}
+    {% assign pillar_posts = site.data.editorial_pillar_posts[editorial_pillar.id] %}
+    <a href="#{{ editorial_pillar.id }}" data-fr-pillar-count-zh="{{ pillar_posts.zh.size }}" data-fr-pillar-count-en="{{ pillar_posts.en.size }}">
+      <small aria-hidden="true">{{ forloop.index | prepend: '0' }}</small>
+      <span data-fr-i18n-zh="{{ editorial_pillar.zh | escape }}" data-fr-i18n-en="{{ editorial_pillar.en | escape }}">{{ editorial_pillar[category_lang] }}</span><span aria-hidden="true">↓</span>
+    </a>
+  {% endfor %}
+  <a href="#all-categories" class="fr-map-themes__all"><span data-fr-i18n-key="all_categories_label">{{ category_text.all_categories_label }}</span><span aria-hidden="true">↓</span></a>
 </nav>
 
 <section class="fr-pillars" aria-label="{{ category_text.explore_topic_label }}">
@@ -17,8 +24,14 @@ layout: archive
     {% assign pillar_zh_count = pillar_posts.zh.size %}
     {% assign pillar_en_count = pillar_posts.en.size %}
     <article class="fr-pillar" id="{{ editorial_pillar.id }}" data-fr-pillar-count-zh="{{ pillar_zh_count }}" data-fr-pillar-count-en="{{ pillar_en_count }}">
-      <span class="fr-theme-icon">{% include editorial-icon.html name=editorial_pillar.id %}</span>
-      <h2 data-fr-i18n-zh="{{ editorial_pillar.zh }}" data-fr-i18n-en="{{ editorial_pillar.en }}">{{ editorial_pillar[category_lang] }}</h2>
+      <header>
+        <span class="fr-theme-icon">{% include editorial-icon.html name=editorial_pillar.id %}</span>
+        <div>
+          <span class="fr-eyebrow" data-fr-i18n-block="zh"><span lang="en">{{ editorial_pillar.en | escape }}</span></span>
+          <h2 data-fr-i18n-zh="{{ editorial_pillar.zh | escape }}" data-fr-i18n-en="{{ editorial_pillar.en | escape }}">{{ editorial_pillar[category_lang] }}</h2>
+        </div>
+        <span class="fr-pillar__number" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+      </header>
       <p class="fr-pillar__description" data-fr-i18n-zh="{{ editorial_pillar.description_zh | escape }}" data-fr-i18n-en="{{ editorial_pillar.description_en | escape }}">{{ editorial_pillar.description_zh }}</p>
       {% include pillar-articles.html pillar=editorial_pillar language="zh" %}
       {% include pillar-articles.html pillar=editorial_pillar language="en" %}
@@ -26,29 +39,40 @@ layout: archive
   {% endfor %}
 </section>
 
-<section class="fr-category-directory">
+<section class="fr-category-directory" id="all-categories">
   <header>
-    <h2 data-fr-i18n-key="all_categories_label">{{ category_text.all_categories_label }}</h2>
-    <small data-fr-i18n-zh="按文章数量排列 · {{ site.data.category_catalog.size }} 个分类" data-fr-i18n-en="By article count · {{ site.data.category_catalog.size }} categories">按文章数量排列 · {{ site.data.category_catalog.size }} 个分类</small>
+    <div>
+      <p class="fr-eyebrow" lang="en">Category Index</p>
+      <h2 data-fr-i18n-key="all_categories_label">{{ category_text.all_categories_label }}</h2>
+      <p data-fr-i18n-zh="按分类查找文章。" data-fr-i18n-en="Find articles by category.">按分类查找文章。</p>
+    </div>
+    {% assign visible_categories = site.data.category_catalog | where_exp: 'category', 'category.counts.zh > 0' %}
+    <small id="category-count" aria-live="polite">{{ visible_categories.size }} 个中文分类</small>
   </header>
-  <label class="fr-category-filter" for="category-filter">
-    <span data-fr-i18n-zh="查找分类" data-fr-i18n-en="Find a category">查找分类</span>
-    <input id="category-filter" type="search" autocomplete="off">
-  </label>
-  <p id="category-filter-status" role="status"></p>
+  <div class="fr-category-filter">
+    <label>
+      {% include editorial-icon.html name="search" %}
+      <input id="category-filter" type="search" autocomplete="off" placeholder="输入分类名称" aria-label="查找分类" data-fr-i18n-placeholder-zh="输入分类名称" data-fr-i18n-placeholder-en="Enter a category name" data-fr-i18n-aria-label-zh="查找分类" data-fr-i18n-aria-label-en="Find a category">
+    </label>
+    <select id="category-sort" aria-label="排序方式" data-fr-i18n-aria-label-zh="排序方式" data-fr-i18n-aria-label-en="Sort categories">
+      <option value="count" data-fr-i18n-zh="文章数量" data-fr-i18n-en="Article count">文章数量</option>
+      <option value="name" data-fr-i18n-zh="名称排序" data-fr-i18n-en="Name">名称排序</option>
+    </select>
+  </div>
   <ul>
     {% for category in site.data.category_catalog %}
-      <li data-fr-category-count-zh="{{ category.counts.zh }}" data-fr-category-count-en="{{ category.counts.en }}"><a href="#{{ category.id }}">{{ category.name }}</a><span data-fr-category-count>{{ category.counts.zh }}</span></li>
+      <li data-fr-category-count-zh="{{ category.counts.zh }}" data-fr-category-count-en="{{ category.counts.en }}"><a href="#{{ category.id }}"><span>{{ category.name | escape }}</span><span data-fr-category-count>{{ category.counts.zh }}</span></a></li>
     {% endfor %}
   </ul>
+  <p id="category-filter-status" role="status"></p>
 </section>
 <section class="fr-category-detail" id="category-detail" data-index-url="{{ '/category-index.json' | relative_url }}" aria-live="polite" hidden>
   <header class="fr-category-detail__header">
     <div>
       <span data-fr-i18n-zh="分类文章" data-fr-i18n-en="Category essays">分类文章</span>
-      <h2 id="category-detail-title"></h2>
+      <h2 id="category-detail-title" tabindex="-1"></h2>
     </div>
-    <a href="#page-title" data-fr-i18n-zh="返回阅读地图 ↑" data-fr-i18n-en="Back to reading map ↑">返回阅读地图 ↑</a>
+    <a href="#all-categories" data-fr-i18n-zh="返回分类索引 ↑" data-fr-i18n-en="Back to category index ↑">返回分类索引 ↑</a>
   </header>
   <p id="category-detail-status" role="status"></p>
   <button id="category-detail-retry" type="button" hidden data-fr-i18n-zh="重新加载" data-fr-i18n-en="Try again">重新加载</button>

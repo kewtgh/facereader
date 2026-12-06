@@ -319,6 +319,14 @@ try {
   await page.locator("#category-filter").fill("no-such-category");
   assert.equal(await page.locator(".fr-category-directory li:not([hidden])").count(), 0);
   await page.locator("#category-filter").fill("");
+  const sort = page.locator("#category-sort");
+  await sort.selectOption("name");
+  const categoryNames = await page.locator(".fr-category-directory li:visible a span:first-child").allTextContents();
+  const collator = new Intl.Collator("zh-CN");
+  assert.deepEqual(categoryNames, categoryNames.toSorted(collator.compare));
+  await sort.selectOption("count");
+  const categoryCounts = (await page.locator(".fr-category-directory li:visible [data-fr-category-count]").allTextContents()).map(Number);
+  assert.deepEqual(categoryCounts, categoryCounts.toSorted((a, b) => b - a));
   let failures = 0;
   await page.route("**/category-index.json*", (route) => failures++ === 0 ? route.fulfill({ status: 503, body: "unavailable" }) : route.continue());
   await page.locator(".fr-category-directory a").first().click();

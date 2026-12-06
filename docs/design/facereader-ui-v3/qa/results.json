@@ -1,0 +1,111 @@
+{
+  "mode": "inline exact HTML/CSS/JS, mock storage, no actual origin navigation",
+  "viewport_checks": [
+    {
+      "page": "reading-map",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false
+    },
+    {
+      "page": "article",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false
+    },
+    {
+      "page": "article-en",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false
+    },
+    {
+      "page": "reading-map",
+      "width": 1280,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "page": "article",
+      "width": 1280,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "page": "article-en",
+      "width": 1280,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "page": "reading-map",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "article",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "article-en",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "reading-map",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "article",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "article-en",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "reading-map",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "page": "article",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "page": "article-en",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    }
+  ],
+  "interaction_checks": [
+    "category search",
+    "empty state",
+    "language filter",
+    "category chip selection",
+    "settings dialog opens and closes",
+    "cancel discards draft",
+    "apply persists font and size",
+    "visible save confirmation",
+    "stored preference rehydration (mock storage)",
+    "other edition rehydration (mock storage)",
+    "Escape discards reset",
+    "reset applied",
+    "mobile apply"
+  ],
+  "page_errors": []
+}

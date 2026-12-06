@@ -29,6 +29,9 @@
 
 <!-- For all browsers -->
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.data.theme.version }}">
+{% if page.collection == 'posts' %}
+  <link rel="stylesheet" href="{{ '/assets/css/reading-settings.css' | relative_url }}?v={{ site.data.theme.version }}">
+{% endif %}
 <script src="{{ '/assets/js/site-ui.js' | relative_url }}?v={{ site.data.theme.version }}"></script>
 {% if page.math %}
   <link rel="stylesheet" href="{{ '/assets/math/katex/katex.min.css' | relative_url }}?v={{ site.data.theme.version }}">

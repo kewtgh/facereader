@@ -1,18 +1,62 @@
 {% assign prefs_text = site.data.ui-text[include.locale] | default: site.data.ui-text[site.locale] %}
-<details class="fr-reading-preferences" data-fr-reading-preferences lang="{{ include.locale }}" hidden>
-  <summary class="fr-article-action">{{ prefs_text.reading_preferences }}</summary>
-  <form class="fr-reading-preferences__panel">
-    <fieldset>
-      <legend>{{ prefs_text.reading_size }}</legend>
-      <label><input type="radio" name="reading-size" value="standard" checked> {{ prefs_text.reading_size_standard }}</label>
-      <label><input type="radio" name="reading-size" value="comfortable"> {{ prefs_text.reading_size_comfortable }}</label>
-      <label><input type="radio" name="reading-size" value="large"> {{ prefs_text.reading_size_large }}</label>
-    </fieldset>
-    <fieldset>
-      <legend>{{ prefs_text.reading_font }}</legend>
-      <label><input type="radio" name="reading-font" value="serif" checked> {{ prefs_text.reading_font_serif }}</label>
-      <label><input type="radio" name="reading-font" value="sans"> {{ prefs_text.reading_font_sans }}</label>
-    </fieldset>
-    <button class="fr-button fr-button--outline" type="reset">{{ prefs_text.reading_reset }}</button>
-  </form>
-</details>
+{% assign prefs_lang = include.locale | slice: 0, 2 %}
+<div class="fr-reading-preferences" data-fr-reading-preferences lang="{{ include.locale }}" hidden>
+  <button class="fr-article-action" type="button" data-fr-open-reading aria-haspopup="dialog" aria-controls="reading-settings">
+    <span class="fr-reading-sample" aria-hidden="true">Aa</span> {{ prefs_text.reading_preferences }}
+  </button>
+  <dialog class="fr-reading-dialog" id="reading-settings" aria-labelledby="reading-settings-title" aria-describedby="reading-settings-intro">
+    <form>
+      <header class="fr-reading-dialog__header">
+        <div>
+          {% if prefs_lang != 'en' %}<p class="fr-eyebrow" lang="en">Reading Preferences</p>{% endif %}
+          <h2 id="reading-settings-title">{{ prefs_text.reading_preferences }}</h2>
+          <p id="reading-settings-intro">{{ prefs_text.reading_settings_intro }}</p>
+        </div>
+        <button type="button" class="fr-reading-close" data-fr-close-reading aria-label="{{ prefs_text.reading_close }}" autofocus>×</button>
+      </header>
+      <div class="fr-reading-dialog__content">
+        <fieldset>
+          <legend>{{ prefs_text.reading_font }}</legend>
+          <div class="fr-reading-fonts">
+            {% assign reading_fonts = 'serif,sans,kai' | split: ',' %}
+            {% for font in reading_fonts %}
+              {% assign font_label = 'reading_font_' | append: font %}
+              {% assign font_detail = font_label | append: '_detail' %}
+              <label data-fr-reading-font="{{ font }}"{% if font == 'kai' %} hidden{% endif %}>
+                <input type="radio" name="reading-font" value="{{ font }}"{% if font == 'serif' %} checked{% endif %}>
+                <span aria-hidden="true">{% if prefs_lang == 'en' %}Aa{% else %}永{% endif %}</span>
+                <span><strong>{{ prefs_text[font_label] }}</strong><small>{{ prefs_text[font_detail] }}</small></span>
+              </label>
+            {% endfor %}
+          </div>
+          <small data-fr-reading-font-missing hidden>{{ prefs_text.reading_font_missing }}</small>
+        </fieldset>
+        <fieldset>
+          <legend>{{ prefs_text.reading_size }}</legend>
+          <div class="fr-reading-sizes">
+            {% assign reading_sizes = 'standard,comfortable,large' | split: ',' %}
+            {% for size in reading_sizes %}
+              {% assign size_label = 'reading_size_' | append: size %}
+              <label><input type="radio" name="reading-size" value="{{ size }}"{% if size == 'standard' %} checked{% endif %}>{{ prefs_text[size_label] }}</label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <div class="fr-reading-theme">
+          <strong>{{ prefs_text.reading_theme }}</strong>
+          <span>Sunrise</span>
+        </div>
+        <div class="fr-reading-preview">
+          <small>{{ prefs_text.reading_preview }}</small>
+          <p>{{ prefs_text.reading_preview_sample }}</p>
+        </div>
+      </div>
+      <footer class="fr-reading-dialog__footer">
+        <button class="fr-reading-reset" type="reset">{{ prefs_text.reading_reset }}</button>
+        <div>
+          <button class="fr-button fr-button--outline" type="button" data-fr-close-reading>{{ prefs_text.reading_cancel }}</button>
+          <button class="fr-button" type="submit">{{ prefs_text.reading_apply }}</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+</div>

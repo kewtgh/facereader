@@ -33,7 +33,7 @@ export async function testPublicationFeatures({ browser, base, root, output }) {
       if (!expected(language).length) assert.match(await page.locator("#category-detail-status").textContent(), /No English|暂无中文/);
       const visible = page.locator(".fr-category-directory li:visible");
       assert.equal(await visible.count(), Object.values(catalog).filter(item => item.posts.some(post => post.language === language)).length);
-      for (const entry of await visible.evaluateAll(items => items.map(item => ({ key: decodeURIComponent(item.querySelector("a").hash.slice(1)), count: Number(item.querySelector("span").textContent) })))) {
+      for (const entry of await visible.evaluateAll(items => items.map(item => ({ key: decodeURIComponent(item.querySelector("a").hash.slice(1)), count: Number(item.querySelector("[data-fr-category-count]").textContent) })))) {
         assert.equal(entry.count, catalog[entry.key].posts.filter(post => post.language === language).length);
       }
       const urls = await page.locator(`.fr-pillars [data-fr-i18n-block="${language}"] a.fr-pillar__preview, .fr-pillars [data-fr-i18n-block="${language}"] a.fr-pillar__more-item`).evaluateAll(links => links.map(link => link.getAttribute("href")));

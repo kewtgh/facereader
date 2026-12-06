@@ -5,28 +5,31 @@
   {% assign featured_post = matching_posts | where_exp: 'entry', 'entry.url contains pillar.featured_slug' | first %}
   {% assign featured_post = featured_post | default: matching_posts.first %}
   {% if featured_post %}
-    {% assign preview_image = featured_post.header.teaser | default: featured_post.header.overlay_image | default: site.teaser %}
-    <a class="fr-pillar__preview" href="{{ featured_post.url | relative_url }}">
-      <img src="{{ preview_image | relative_url }}" alt="" loading="lazy" decoding="async">
-      <span class="fr-pillar__preview-copy"><small data-fr-i18n-zh="精选文章" data-fr-i18n-en="Featured essay">精选文章</small><strong>{{ featured_post.title | escape }}</strong></span>
-    </a>
-    <div class="fr-pillar__more">
+    <div class="fr-pillar__feature">
+      <p class="fr-eyebrow">{% if language == 'en' %}Featured essay{% else %}精选文章{% endif %}</p>
+      <h3><a class="fr-pillar__preview" href="{{ featured_post.url | relative_url }}">{{ featured_post.title | escape }}</a></h3>
+    </div>
+    <ul class="fr-pillar__more">
       {% assign more_count = 0 %}
       {% for post in matching_posts %}
         {% if post.url == featured_post.url %}{% continue %}{% endif %}
-        {% assign more_image = post.header.teaser | default: post.header.overlay_image | default: site.teaser %}
-        <a class="fr-pillar__more-item" href="{{ post.url | relative_url }}"><img src="{{ more_image | relative_url }}" alt="" loading="lazy" decoding="async"><span>{{ post.title | escape }}</span></a>
+        <li><a class="fr-pillar__more-item" href="{{ post.url | relative_url }}"><span>{{ post.title | escape }}</span><span aria-hidden="true">↗</span></a></li>
         {% assign more_count = more_count | plus: 1 %}{% if more_count >= 2 %}{% break %}{% endif %}
       {% endfor %}
-    </div>
+    </ul>
   {% else %}
     <p data-fr-i18n-zh="暂无此语言的文章。" data-fr-i18n-en="No essays in this language yet.">暂无此语言的文章。</p>
   {% endif %}
-  {% if featured_post %}<ul class="fr-pillar__categories">
+  {% capture category_links %}
     {% for category_name in pillar.categories %}
       {% assign category = site.data.category_catalog | where: 'name', category_name | first %}
       {% assign category_count = category.counts[language] | default: 0 %}
-      {% if category_count > 0 %}<li><a href="#{{ category.id }}">{{ category.name }}</a><span>{{ category_count }}</span></li>{% endif %}
+      {% if category_count > 0 %}<li><a href="#{{ category.id }}">{{ category.name | escape }} <span>{{ category_count }}</span></a></li>{% endif %}
     {% endfor %}
-  </ul>{% endif %}
+  {% endcapture %}
+  {% assign category_links = category_links | strip %}
+  {% if category_links != '' %}
+    <p class="fr-pillar__category-label">{% if language == 'en' %}Related categories{% else %}相关分类{% endif %}</p>
+    <ul class="fr-pillar__categories">{{ category_links }}</ul>
+  {% endif %}
 </div>

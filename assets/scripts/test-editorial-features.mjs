@@ -173,7 +173,7 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
 
     await goto(bySlug("Psy-ToBeYourself-1"));
     assert.equal(await page.locator(".fr-abstract, .fr-research-rail").count(), 0);
-    assert.equal(await page.locator(".page-language-switcher [lang='en'][aria-disabled='true']").count(), 1);
+    assert.equal(await page.locator(".page-language-switcher").count(), 0);
     await goto(bySlug("Thought-thoroughoflife"));
     assert.equal(await page.locator(".fr-article-cover").count(), 0);
     assert.ok(await page.locator(".page__content p:visible").count() > 0);
@@ -181,7 +181,10 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
     // The article language governs reading controls even when the site chrome differs.
     await goto(japanEn);
     const settings = page.locator("[data-fr-reading-preferences]");
-    await settings.locator("summary").press("Enter");
+    const openSettings = settings.locator("[data-fr-open-reading]");
+    const dialog = settings.locator("dialog");
+    const applySettings = dialog.locator('button[type="submit"]');
+    await openSettings.press("Enter");
     const bodySettings = () => page.locator(".page__content").evaluate(element => {
       const style = getComputedStyle(element);
       return { size: style.fontSize, font: style.fontFamily };
@@ -192,28 +195,34 @@ export async function testEditorialFeatures({ browser, base, root, output }) {
     const standard = await bodySettings();
     assert.equal(standard.size, "19px");
     await settings.locator('[name="reading-size"][value="comfortable"]').check();
-    await waitForReadingSize("21px");
-    assert.equal((await bodySettings()).size, "21px");
+    await page.waitForFunction(() => getComputedStyle(document.querySelector(".fr-reading-preview p")).fontSize === "21px");
+    assert.deepEqual(await bodySettings(), standard);
     await settings.locator('[name="reading-size"][value="large"]').check();
     await settings.locator('[name="reading-font"][value="sans"]').check();
+    await screenshot("editorial-reading-settings-mobile");
+    await applySettings.click();
     await waitForReadingSize("24px");
     const largeSans = await bodySettings();
     assert.equal(largeSans.size, "24px");
     assert.match(largeSans.font, /Noto Sans SC/);
-    await screenshot("editorial-reading-settings-mobile");
-    await goto(japan);
+    await page.locator(".page-language-switcher a[hreflang='zh-CN']").click();
+    await page.waitForURL(url => url.pathname === new URL(base + japan).pathname);
     await waitForReadingSize("24px");
     assert.equal((await bodySettings()).size, "24px", "Reading preferences must persist across articles");
     assert.match((await bodySettings()).font, /Noto Sans SC/);
     assert.match(await page.locator(".fr-article-byline time").textContent(), /2026年10月26日/);
-    await settings.locator("summary").press("Enter");
+    await openSettings.press("Enter");
     await settings.locator('button[type="reset"]').click();
+    await page.keyboard.press("Escape");
+    assert.equal(await dialog.getAttribute("open"), null);
+    assert.deepEqual(await bodySettings(), largeSans);
+    assert.ok(await openSettings.evaluate(element => element === document.activeElement));
+    await openSettings.press("Enter");
+    await settings.locator('button[type="reset"]').click();
+    await applySettings.click();
     await waitForReadingSize(standard.size);
     assert.deepEqual(await bodySettings(), standard);
     assert.equal(await page.evaluate(() => localStorage.getItem("facereader.readingPreferences.v1")), null);
-    await page.keyboard.press("Escape");
-    assert.equal(await settings.getAttribute("open"), null);
-    assert.ok(await settings.locator("summary").evaluate(element => element === document.activeElement));
 
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: width === 1440 ? 1050 : 844 });
