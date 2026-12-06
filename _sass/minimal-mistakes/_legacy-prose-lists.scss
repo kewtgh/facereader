@@ -1,0 +1,118 @@
+@use "fr-tokens" as *;
+@use "reading-prose" as prose;
+
+/* =====================================================
+ * 6) 正文之外的列表沿用各组件的历史样式
+ * ===================================================== */
+$legacy-list: ":not(#{prose.$list})";
+$legacy-item: ":not(#{prose.$item})";
+$legacy-format: "#{$legacy-list}:where(:not([style], [type]))";
+
+.page__content :is(ul, ol)#{$legacy-list} {
+  margin: 1.2rem 0 1.4rem;
+  padding-inline-start: 1.55rem;
+}
+
+.page__content li#{$legacy-item} {
+  margin: 0.45rem 0;
+  line-height: 1.75;
+}
+
+.page__content > :is(ul, ol)#{$legacy-list} {
+  border-inline-start: 0;
+  padding-inline-start: 1.55rem;
+}
+
+.page__content ul#{$legacy-format} {
+  list-style-type: disc;
+}
+
+.page__content ul ul#{$legacy-format} {
+  list-style-type: circle;
+}
+
+.page__content ul ul ul#{$legacy-format} {
+  list-style-type: square;
+}
+
+.page__content ul ul ul ul#{$legacy-format} {
+  list-style-type: "–  ";
+}
+
+.page__content ol#{$legacy-format} {
+  list-style-position: outside;
+  list-style-type: decimal;
+}
+
+.page__content ol ol#{$legacy-format} {
+  list-style-type: decimal;
+}
+
+.page__content ol ol#{$legacy-format} > li::marker {
+  content: counter(list-item) ") ";
+  font-variant-numeric: tabular-nums;
+}
+
+.page__content ol ol ol#{$legacy-format} {
+  list-style-type: upper-alpha;
+}
+
+.page__content ol ol ol#{$legacy-format} > li::marker {
+  content: counter(list-item, upper-alpha) ". ";
+}
+
+.page__content ol ol ol ol#{$legacy-format} {
+  list-style-type: lower-roman;
+}
+
+.page__content ol ol ol ol#{$legacy-format} > li::marker {
+  content: counter(list-item, lower-roman) ". ";
+}
+
+.page__content :is(ul, ol)#{$legacy-list} > li::marker {
+  color: $fr-action-color;
+  font-weight: 800;
+}
+
+.page__content ul ul#{$legacy-list} > li::marker,
+.page__content ol ol#{$legacy-list} > li::marker {
+  color: $fr-warm-accent;
+}
+
+.page__content ul ul ul#{$legacy-list} > li::marker,
+.page__content ol ol ol#{$legacy-list} > li::marker {
+  color: #34756e;
+}
+
+.page__content ul ul ul ul#{$legacy-list} > li::marker,
+.page__content ol ol ol ol#{$legacy-list} > li::marker {
+  color: $fr-panel-muted;
+}
+
+.page__content li > :is(ul, ol)#{$legacy-list} {
+  padding-inline-start: 1.45rem;
+  margin: 0.55rem 0 0.75rem;
+}
+
+.page__content li > ul#{$legacy-list} {
+  border-inline-start: 1px solid rgba($fr-action-color, 0.16);
+}
+
+.page__content li > ol#{$legacy-list} {
+  border-inline-start: 1px solid rgba($fr-warm-accent, 0.18);
+}
+
+.page__content ol ol#{$legacy-list},
+.page__content ol ol ol#{$legacy-list},
+.page__content ol ol ol ol#{$legacy-list} {
+  padding-inline-start: 2.15em;
+}
+
+.page__content li#{$legacy-item} > p:first-child {
+  margin-top: 0;
+}
+
+.page__content ol li#{$legacy-item} > p:first-child {
+  display: inline;
+  margin: 0;
+}

@@ -32,7 +32,7 @@
 {% if page.layout == 'home' or page.layout == 'about' or page.layout == 'reading-list' or page.url == '/series/' %}
   <link rel="stylesheet" href="{{ '/assets/css/reading-discovery.css' | relative_url }}?v={{ site.data.theme.version }}">
 {% endif %}
-{% if page.collection == 'posts' or page.collection == 'most_popular' or page.layout == 'about' %}
+{% if page.layout == 'single' or page.layout == 'about' or page.layout == 'splash' %}
   <link rel="stylesheet" href="{{ '/assets/css/reading-headings.css' | relative_url }}?v={{ site.data.theme.version }}">
 {% endif %}
 {% if page.collection == 'posts' %}

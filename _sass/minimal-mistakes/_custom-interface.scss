@@ -2,6 +2,7 @@
 @use "sass:color";
 @use "fr-tokens" as *;
 @use "design-tokens" as d;
+@use "reading-prose" as prose;
 
 [data-fr-i18n-block][hidden] { display: none !important; }
 
@@ -27,8 +28,8 @@ article.page[lang^="en"] .page__content > p,
   text-indent: 0;
 }
 
-/* Markdown 行内语义：以暖棕、青绿、蓝色和浅金区分不同强调层级。 */
-.page__content :where(p, li, dd, blockquote) :is(strong, b) {
+/* 正文的加粗由共享阅读排版负责，组件保留既有样式。 */
+.page__content :where(p, li, dd, blockquote) :is(strong, b):not(#{prose.$emphasis}) {
   color: d.$reader-strong;
   font-weight: 800;
   text-decoration-line: underline;

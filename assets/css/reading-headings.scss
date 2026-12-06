@@ -2,6 +2,8 @@
 search: false
 ---
 @use "minimal-mistakes/design-tokens" as d;
+@use "minimal-mistakes/reading-prose" as prose;
+@use "minimal-mistakes/legacy-prose-lists";
 
 $prose-heading: ":is(.fr-essay .page__content *, .fr-about-prose *, .fr-article .page__content > *)";
 
@@ -29,11 +31,63 @@ $prose-heading: ":is(.fr-essay .page__content *, .fr-about-prose *, .fr-article 
 :is(.fr-article .page__content, .fr-about-prose) > h2:first-child { margin-block-start: 0; }
 #{$prose-heading}:is(h2)::after { content: none; }
 #{$prose-heading}:is(h3) { margin: 1.4em 0 .55em; color: var(--fr-reading-action, #{d.$action}); font-size: 1.24em; }
-#{$prose-heading}:is(h4) { margin: 1.25em 0 .5em; color: var(--fr-reading-heading-warm, #{d.$accent-text}); font-size: 1.1em; }
+#{$prose-heading}:is(h4) {
+  margin: 1.25em 0 .5em;
+  color: var(--fr-reading-heading-warm, #{d.$accent-text});
+  font-size: 1.1em;
+
+  &:not(#{prose.$inside-component}) {
+    margin-block: 1.48em .65em;
+    padding: .28em .58em;
+    border-radius: 3px;
+    background-color: color-mix(in srgb, currentColor 8%, var(--fr-reading-background, #{d.$canvas}));
+  }
+}
 #{$prose-heading}:is(h5) { margin: 1.12em 0 .45em; color: var(--fr-reading-text, #{d.$ink}); font-size: 1em; }
 #{$prose-heading}:is(h6) { margin: 1.1em 0 .4em; color: var(--fr-reading-muted, #{d.$muted}); font-size: .88em; font-weight: 650; }
 #{$prose-heading}:is(h2, h3, h4, h5, h6) a { color: inherit; }
+
+// Keep inline emphasis and its surrounding text in step when the reading size changes.
+#{prose.$content} :is(p, blockquote, em, a):not([class], [style], #{prose.$inside-component}) {
+  transition-property: color, background-color, border-color, text-decoration-color;
+}
+
+#{prose.$emphasis} {
+  font-weight: 700;
+  transition: none;
+}
+
+:is(ul, ol)#{prose.$list} {
+  margin-block: .5em 1.05em;
+  padding-inline-start: 1.65em;
+}
+
+li#{prose.$item} {
+  margin-block: .28em;
+  padding-inline-start: .15em;
+  line-height: inherit;
+}
+
+li#{prose.$item} > p { margin-block: .15em .4em; }
+li#{prose.$item} > :is(ul, ol)#{prose.$list} { margin-block: .32em .45em; padding-inline-start: 1.55em; }
+
+ul#{prose.$list}:where(:not([type])) { list-style-type: disc; }
+#{prose.$list} ul#{prose.$list}:not([type]) { list-style-type: circle; }
+#{prose.$list} :is(ul, ol) ul#{prose.$list}:not([type]) { list-style-type: square; }
+
+ul#{prose.$list} > li#{prose.$item}::marker { color: var(--fr-reading-muted, #{d.$panel-muted}); }
+ol#{prose.$list} > li#{prose.$item}::marker {
+  color: var(--fr-reading-action, #{d.$action});
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: d.$publication-mobile) {
   #{$prose-heading}:is(h2) { padding-inline-start: 10px; border-inline-start-width: 3px; font-size: 1.46em; }
   #{$prose-heading}:is(h3) { font-size: 1.23em; }
+}
+
+@media (max-width: 600px) {
+  :is(ul, ol)#{prose.$list} { padding-inline-start: 1.4em; }
+  li#{prose.$item} > :is(ul, ol)#{prose.$list} { padding-inline-start: 1.35em; }
 }
