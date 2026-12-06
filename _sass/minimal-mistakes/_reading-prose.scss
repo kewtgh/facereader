@@ -1,0 +1,8 @@
+$content: ":is(.fr-article .page__content, .fr-about-prose .page__content)";
+
+// Authored prose can contain rendered controls and explicitly styled lists.
+$component: ":is(aside, details, figure, form, nav, table, [role], :is(blockquote, div, li, ol, p, section, ul)[class], :is(li, ol, ul)[style])";
+$inside-component: ":where(#{$content} #{$component} *)";
+$list: ":where(#{$content} :is(ol, ul):not([class], [role], [style], #{$inside-component}))";
+$item: ":where(#{$list} > li:not([class], [role], [style]))";
+$emphasis: ":where(#{$content} :is(p, li, dd, blockquote) :is(b, strong):not([class], [style], #{$inside-component}))";

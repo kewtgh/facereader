@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="warm" data-size="normal" data-font="serif">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FaceReader · 阅读排版局部优化</title><link rel="stylesheet" href="typography.css"></head>
+<body><main class="shell">
+<div class="eyebrow">FACEREADER / TYPOGRAPHY V4.1</div><h1 class="shell-title">标题、强调与列表</h1><p class="sub">同一篇文章中的视觉层级对照 · 仅用于设计验收</p>
+<div class="toolbar"><span>阅读效果预览</span><div class="controls" role="group" aria-label="预览设置"><button data-key="theme" data-value="warm" aria-pressed="true">暖色</button><button data-key="theme" data-value="dark" aria-pressed="false">深色</button><button data-key="font" data-value="serif" aria-pressed="true">宋体</button><button data-key="font" data-value="sans" aria-pressed="false">黑体</button><button data-key="size" data-value="normal" aria-pressed="true">标准</button><button data-key="size" data-value="large" aria-pressed="false">大字</button></div></div>
+<div class="layout"><article class="reader-prose" aria-label="文章排版示例">
+<h2>组织与制度的相互作用</h2>
+<p>分析组织时，需要把<strong>个体行为与外部结构</strong>区分开来。两者相互影响，但不能简单地将组织的结果归因于某一个人。</p>
+<h3>权责与决策机制</h3>
+<p>理解决策过程，需要观察制度如何影响信息流动。</p>
+<h4>信息的传递与约束</h4>
+<p><strong>值得关注的三个方面：</strong> 这是一段正文中的加粗强调，不是四级标题。</p>
+<ul>
+<li><strong>信息质量：</strong> 决策者是否获得完整、准确的信息。</li>
+<li><strong>反馈机制：</strong> 不同意见是否能够通过正式渠道进入决策过程。
+<ul><li>直接反馈：来自一线员工的意见。</li><li>间接反馈：经过管理层转述的信息。</li></ul></li>
+<li><strong>激励约束：</strong> 人们为什么选择表达或保持沉默。</li>
+</ul>
+<h4>分析的顺序与证据</h4>
+<p>当需要依次完成几项工作时，使用有序列表表达步骤和先后关系：</p>
+<ol>
+<li><strong>建立事实：</strong> 收集公开信息并核对原始来源。</li>
+<li><strong>提出解释：</strong> 区分已经确认的事实与尚待验证的假设。
+<ul><li>支持解释的证据。</li><li>可能与解释相矛盾的证据。</li></ul></li>
+<li><strong>复核判断：</strong> 根据新增信息重新检查结论。</li>
+</ol>
+<h5>进一步的说明</h5><p>加粗仅表示<strong>句内重点</strong>，不会改变段落语义。混合列表的缩进也应保持清晰。</p>
+<h6>补充记录</h6><ol start="9"><li>验证双位数编号及换行对齐。</li><li>保留原生编号。<ol type="a"><li>按原始格式展示子步骤。</li><li>保留字母编号。</li></ol></li></ol>
+<p class="sample-caption">示例内容仅用于排版设计，非正式研究文章。</p>
+</article><aside class="legend"><h2>视觉区分规则</h2><dl><dt>H4 · 四级标题</dt><dd>暖棕标题色、轻暖底色、独立成段；不加横线或圆点。</dd><dt>正文加粗</dt><dd>沿用正文颜色和字号，仅增加字重。</dd><dt>无序列表</dt><dd>灰色实心点；嵌套为细小空心点、方点。</dd><dt>有序列表</dt><dd>品牌蓝数字，统一悬挂缩进，保留原生序号。</dd></dl><p>仅调整正文排版。H2、H3、H5、H6 沿用 V4 视觉参考；正式站点使用现有阅读主题的准确色值。</p></aside></div>
+</main><script>
+const root=document.documentElement;
+for(const b of document.querySelectorAll('button[data-key]'))b.addEventListener('click',()=>{root.dataset[b.dataset.key]=b.dataset.value;for(const other of document.querySelectorAll('button[data-key="'+b.dataset.key+'"]'))other.setAttribute('aria-pressed',String(other===b));});
+</script></body></html>
