@@ -132,13 +132,6 @@
 .fr-reading-progress, .fr-reading-progress i { height: 3px; }
 .fr-reader-tools .fr-reader-tools__btn { border-radius: d.$radius; box-shadow: none; }
 
-:is(.fr-essay, .fr-reading-preview) { --fr-reading-size-offset: 0px; }
-[data-fr-reading-size="comfortable"] { --fr-reading-size-offset: 2px; }
-[data-fr-reading-size="large"] { --fr-reading-size-offset: 5px; }
-[data-fr-reading-font="sans"] { --fr-reading-font: #{d.$sans}; }
-[data-fr-reading-font="kai"] { --fr-reading-font: "FaceReader Kaiti", #{d.$serif}; }
-.fr-reading-preview[data-fr-reading-font="kai"]:lang(en), .fr-essay[data-fr-reading-font="kai"] .page__content:lang(en) { --fr-reading-font: Georgia, "FaceReader Kaiti", #{d.$serif}; }
-
 @media (max-width: d.$compact) {
   .fr-essay-grid { grid-template-columns: clamp(150px, 19vw, d.$toc-width) minmax(0, d.$reading-width); gap: clamp(24px, 3.5vw, d.$reading-gap); }
   .fr-essay .page__related .grid__wrapper { grid-template-columns: repeat(2, minmax(0, 1fr)); }

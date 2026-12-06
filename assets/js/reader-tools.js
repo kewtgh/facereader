@@ -56,12 +56,25 @@
     var status = document.querySelector("[data-fr-reading-status]");
     var kai = form.querySelector('[data-fr-reading-font="kai"]');
     var storageKey = "facereader.readingPreferences.v1";
-    var defaults = { size: "standard", font: "serif" };
+    var defaults = { size: "standard", font: "serif", englishFont: "georgia" };
+    var fontSetting = controls.lang.slice(0, 2) === "en" ? "englishFont" : "font";
     var kaiAvailable;
 
-    function apply(target, preference) {
-      target.dataset.frReadingSize = preference.size;
-      target.dataset.frReadingFont = preference.font;
+    function apply(target, sizeValue, fontValue) {
+      target.dataset.frReadingSize = sizeValue;
+      target.dataset.frReadingFont = fontValue;
+    }
+
+    function readPreferences() {
+      var stored;
+      try { stored = JSON.parse(localStorage.getItem(storageKey)); } catch (error) { return null; }
+      if (!stored) return defaults;
+      var legacyEnglishFont = stored.font === "sans" ? "arial" : defaults.englishFont;
+      return {
+        size: ["comfortable", "large"].includes(stored.size) ? stored.size : defaults.size,
+        font: ["sans", "kai"].includes(stored.font) ? stored.font : defaults.font,
+        englishFont: ["georgia", "arial"].includes(stored.englishFont) ? stored.englishFont : legacyEnglishFont
+      };
     }
 
     function detectKai() {
@@ -73,32 +86,30 @@
       return kaiAvailable;
     }
 
-    var stored;
-    try { stored = JSON.parse(localStorage.getItem(storageKey)); } catch (error) { stored = null; }
-    var committed = {
-      size: ["comfortable", "large"].includes(stored?.size) ? stored.size : defaults.size,
-      font: ["sans", "kai"].includes(stored?.font) ? stored.font : defaults.font
-    };
-    apply(document.body, committed.font === "kai" ? { ...committed, font: defaults.font } : committed);
-    if (committed.font === "kai") {
+    var committed = readPreferences() || defaults;
+    var preferredFont = committed[fontSetting];
+    apply(document.body, committed.size, preferredFont === "kai" ? defaults.font : preferredFont);
+    if (preferredFont === "kai") {
       detectKai().then(function (available) {
-        if (available && committed.font === "kai") apply(document.body, committed);
+        if (available && committed.font === "kai") apply(document.body, committed.size, committed.font);
       });
     }
 
     function updatePreview() {
-      apply(preview, { size: size.value, font: font.value });
+      apply(preview, size.value, font.value);
     }
 
     controls.hidden = false;
     opener.addEventListener("click", async function () {
-      var available = await detectKai();
+      var available = kai && await detectKai();
       if (dialog.open) return;
-      kai.hidden = !available;
-      kai.querySelector("input").disabled = !available;
-      dialog.querySelector("[data-fr-reading-font-missing]").hidden = available;
+      if (kai) {
+        kai.hidden = !available;
+        kai.querySelector("input").disabled = !available;
+        dialog.querySelector("[data-fr-reading-font-missing]").hidden = available;
+      }
       size.value = committed.size;
-      font.value = committed.font === "kai" && !available ? defaults.font : committed.font;
+      font.value = committed[fontSetting] === "kai" && !available ? defaults.font : committed[fontSetting];
       updatePreview();
       dialog.showModal();
     });
@@ -106,16 +117,17 @@
     form.addEventListener("reset", function (event) {
       event.preventDefault();
       size.value = defaults.size;
-      font.value = defaults.font;
+      font.value = defaults[fontSetting];
       updatePreview();
     });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      committed = { size: size.value, font: font.value };
-      apply(document.body, committed);
+      // Preserve the other language's most recent font across tabs.
+      committed = { ...(readPreferences() || committed), size: size.value, [fontSetting]: font.value };
+      apply(document.body, committed.size, committed[fontSetting]);
       var saved = true;
       try {
-        if (committed.size === defaults.size && committed.font === defaults.font) localStorage.removeItem(storageKey);
+        if (Object.keys(defaults).every(function (key) { return committed[key] === defaults[key]; })) localStorage.removeItem(storageKey);
         else localStorage.setItem(storageKey, JSON.stringify(committed));
       } catch (error) { saved = false; }
       status.dataset.persisted = String(saved);

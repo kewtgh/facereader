@@ -18,18 +18,22 @@
         <fieldset>
           <legend>{{ prefs_text.reading_font }}</legend>
           <div class="fr-reading-fonts">
-            {% assign reading_fonts = 'serif,sans,kai' | split: ',' %}
+            {% if prefs_lang == 'en' %}
+              {% assign reading_fonts = 'georgia,arial' | split: ',' %}
+            {% else %}
+              {% assign reading_fonts = 'serif,sans,kai' | split: ',' %}
+            {% endif %}
             {% for font in reading_fonts %}
               {% assign font_label = 'reading_font_' | append: font %}
               {% assign font_detail = font_label | append: '_detail' %}
               <label data-fr-reading-font="{{ font }}"{% if font == 'kai' %} hidden{% endif %}>
-                <input type="radio" name="reading-font" value="{{ font }}"{% if font == 'serif' %} checked{% endif %}>
+                <input type="radio" name="reading-font" value="{{ font }}"{% if forloop.first %} checked{% endif %}>
                 <span aria-hidden="true">{% if prefs_lang == 'en' %}Aa{% else %}永{% endif %}</span>
                 <span><strong>{{ prefs_text[font_label] }}</strong><small>{{ prefs_text[font_detail] }}</small></span>
               </label>
             {% endfor %}
           </div>
-          <small data-fr-reading-font-missing hidden>{{ prefs_text.reading_font_missing }}</small>
+          {% unless prefs_lang == 'en' %}<small data-fr-reading-font-missing hidden>{{ prefs_text.reading_font_missing }}</small>{% endunless %}
         </fieldset>
         <fieldset>
           <legend>{{ prefs_text.reading_size }}</legend>

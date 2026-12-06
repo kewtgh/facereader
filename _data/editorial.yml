@@ -1,8 +1,18 @@
-# Homepage selection from the previously featured essays.
+# Rotate these published slugs by hand every few weeks or monthly. Use one
+# lead and two to four secondary essays per language, in editorial order.
 home_picks:
-  - Society-OrganizationalDomestication
-  - TheArtofWar-1shiji
-  - Psy-ToBeYourself-1
+  fixed_entry: series # ID in navigation.yml
+  zh:
+    lead: Society-OrganizationalDomestication
+    secondary:
+      - TheArtofWar-1shiji
+      - Psy-ToBeYourself-1
+      - IC-wingtech
+  en:
+    lead: politics-misunderstandofwest-en
+    secondary:
+      - Society-thosepeopleinchina-en
+      - politics-why-dictators-dont-fall-en
 
 # The editorial index links to published tags as written, including their aliases.
 concept_tags:

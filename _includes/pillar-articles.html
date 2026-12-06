@@ -5,10 +5,14 @@
   {% assign featured_post = matching_posts | where_exp: 'entry', 'entry.url contains pillar.featured_slug' | first %}
   {% assign featured_post = featured_post | default: matching_posts.first %}
   {% if featured_post %}
-    <div class="fr-pillar__feature">
-      <p class="fr-eyebrow">{% if language == 'en' %}Featured essay{% else %}精选文章{% endif %}</p>
-      <h3><a class="fr-pillar__preview" href="{{ featured_post.url | relative_url }}">{{ featured_post.title | escape }}</a></h3>
-    </div>
+    {% assign feature_image = featured_post.header.teaser | default: featured_post.header.overlay_image | default: featured_post.header.image %}
+    <a class="fr-pillar__feature fr-pillar__preview" href="{{ featured_post.url | relative_url }}">
+      {% include editorial-cover.html image=feature_image class="fr-pillar__thumb" %}
+      <div>
+        <p class="fr-eyebrow">{% if language == 'en' %}Featured essay{% else %}精选文章{% endif %}</p>
+        <h3>{{ featured_post.title | escape }}</h3>
+      </div>
+    </a>
     <ul class="fr-pillar__more">
       {% assign more_count = 0 %}
       {% for post in matching_posts %}

@@ -11,6 +11,8 @@ header:
 {% assign project = site.data.series.lcer %}
 {% assign research = site.data.navigation.main | where: 'id', 'research' | first %}
 {% assign brand = site.brand %}
+{% assign home_picks = site.data.editorial.home_picks %}
+{% assign fixed_entry = site.data.navigation.main | where: 'id', home_picks.fixed_entry | first %}
 <main id="main" class="fr-wrap fr-publication fr-home-page">
   <header class="fr-home-head">
     <p class="fr-eyebrow" lang="en">{{ brand.publication | escape }}</p>
@@ -20,19 +22,27 @@ header:
 
   {% include editorial-feature.html project=project url=research.url variant="home" %}
 
-  <section class="fr-section">
-    {% include editorial-section-heading.html kicker="Selected Essays" zh="编辑推荐" en="Selected essays" link="/posts/" link_zh="浏览全部文章" link_en="Browse all articles" %}
-    <div class="fr-editorial-grid" data-fr-i18n-block="zh" lang="zh-CN">
-      {% for slug in site.data.editorial.home_picks %}
-        {% assign post = site.data.posts_by_language.zh | where: 'slug', slug | first %}
-        {% if post %}{% include editorial-story.html post=post %}{% endif %}
-      {% endfor %}
-    </div>
-    <div class="fr-editorial-grid" data-fr-i18n-block="en" lang="en-US" hidden>
-      {% assign english_picks = site.data.posts_by_language.en | where_exp: 'entry', 'entry.series != "lcer"' %}
-      {% for post in english_picks limit:3 %}{% include editorial-story.html post=post %}{% endfor %}
-      {% if english_picks == empty %}<p>No English essays have been selected here. <a href="{{ '/en/posts/' | relative_url }}">Browse English articles</a>.</p>{% endif %}
-    </div>
+  <section class="fr-section" id="editorial-picks">
+    {% include editorial-section-heading.html kicker="Selected Essays" zh="编辑推荐" en="Selected essays" link=fixed_entry.url link_zh=fixed_entry.title_zh link_en=fixed_entry.title_en %}
+    {% for language_posts in site.data.posts_by_language %}
+      {% assign lang = language_posts[0] %}
+      {% assign picks = home_picks[lang] %}
+      {% assign lead = language_posts[1] | where: 'slug', picks.lead | first %}
+      {% assign secondary_slugs = picks.secondary | uniq %}
+      <div class="fr-editorial-grid" data-fr-i18n-block="{{ lang }}" lang="{{ lang }}"{% if lang != 'zh' %} hidden{% endif %}>
+        {% if lead %}
+          {% include editorial-story.html post=lead %}
+          <div class="fr-editorial-grid__more">
+            {% for slug in secondary_slugs limit:4 %}
+              {% assign post = language_posts[1] | where: 'slug', slug | first %}
+              {% if post and post.url != lead.url %}{% include editorial-story.html post=post compact=true %}{% endif %}
+            {% endfor %}
+          </div>
+        {% else %}
+          <p>{% if lang == 'en' %}No English essays have been selected here. <a href="{{ '/en/posts/' | relative_url }}">Browse English articles</a>.{% else %}暂无中文推荐。<a href="{{ '/posts/' | relative_url }}">浏览全部文章</a>。{% endif %}</p>
+        {% endif %}
+      </div>
+    {% endfor %}
   </section>
 
   <section class="fr-publication-section" id="fields">

@@ -110,6 +110,7 @@ $about-single-column: 900px;
 
 @mixin typography {
   --fr-publication-gutters: 64px;
+  --fr-brand-gap: 13px;
   --fr-prose-size: 21px;
   --fr-home-title-size: 54px;
   --fr-article-title-size: 46px;
@@ -124,7 +125,10 @@ $about-single-column: 900px;
   --fr-reading-font: #{$serif};
 
   @media (max-width: $publication-tablet) { --fr-publication-gutters: 44px; }
-  @media (max-width: $publication-mobile) { --fr-publication-gutters: 36px; }
+  @media (max-width: $publication-mobile) {
+    --fr-publication-gutters: 36px;
+    --fr-brand-gap: 8px;
+  }
 
   @media (max-width: $mobile) {
     --fr-prose-size: 19px;

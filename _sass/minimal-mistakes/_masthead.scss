@@ -13,7 +13,7 @@
 .fr-brand {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
+  gap: var(--fr-brand-gap);
   min-width: 0;
   line-height: 1.1;
   color: d.$primary;
@@ -116,7 +116,6 @@
 }
 @media (max-width: d.$publication-mobile) {
   .masthead__inner-wrap { min-height: 70px; }
-  .fr-brand { gap: 8px; }
   .fr-brand-logo { width: clamp(58px, 18vw, 72px); }
   .fr-brand-copy { display: grid; gap: 4px; }
   .fr-brand strong { font-size: clamp(23px, 7.2vw, 28px); }

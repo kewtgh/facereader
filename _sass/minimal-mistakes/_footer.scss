@@ -5,8 +5,9 @@
 .page__footer a { color: d.$primary; text-decoration: none; }
 .page__footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .fr-footer-main { display: grid; grid-template-columns: minmax(290px, .9fr) 1.35fr; gap: 55px; padding: 36px 0 29px; }
-.fr-footer-publication p { margin: 12px 0 0; font-size: 15px; }
-.fr-footer-brand .fr-brand-logo { width: 65px; }
+.fr-footer-publication { --fr-footer-logo-width: 65px; }
+.fr-footer-publication p { margin: 12px 0 0; margin-inline-start: calc(var(--fr-footer-logo-width) + var(--fr-brand-gap)); font-size: 15px; text-wrap: balance; }
+.fr-footer-brand .fr-brand-logo { width: var(--fr-footer-logo-width); }
 .fr-footer-brand strong { font-size: 29px; letter-spacing: -.9px; }
 .fr-footer-brand .fr-brand-copy { display: flex; gap: 4px 10px; }
 .fr-footer-brand .fr-brand-copy > span { font-size: 12px; }
