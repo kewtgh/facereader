@@ -44,7 +44,7 @@ $panel-text: rgba($heading, .86);
 // The historical reading palette is scoped to article pages.
 $quote-background: srgb8(color.mix($canvas, #cddfe5, 70%));
 $quote-text: #2f4352;
-$quote-border: srgb8(color.mix($primary, $warm-accent, 68%));
+$quote-mark: srgb8(color.mix($primary, $warm-accent, 68%));
 $table-surface: srgb8(color.mix(#fff, $canvas, 97%));
 $table-heading: #fff3c4;
 $table-rule: $card-border;

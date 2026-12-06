@@ -300,12 +300,13 @@
  * 7) Markdown 引用
  * ===================================================== */
 .page__content blockquote {
+  position: relative;
   margin: 1.65rem 0;
   padding: 1.05rem 1.2rem;
-  border: 1px solid rgba($fr-action-color, 0.24);
-  border-inline-start: 5px solid d.$quote-border;
+  padding-inline-start: 2.2em;
+  border: 0;
   background: d.$quote-background;
-  border-radius: 0.4rem;
+  border-radius: d.$publication-radius;
   font-family: $serif;
   font-weight: 500;
   font-style: normal;
@@ -317,7 +318,12 @@
 .page__content blockquote p { margin: 0.35rem 0; }
 .page__content blockquote p:last-child { margin-bottom: 0; }
 .page__content blockquote::before {
-  content: none;
+  content: "“" / "";
+  position: absolute;
+  inset-block-start: .32em;
+  inset-inline-start: .34em;
+  color: d.$quote-mark;
+  font: 700 1.85em/1 Georgia, serif;
 }
 
 .page__content blockquote cite {
