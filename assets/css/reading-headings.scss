@@ -7,6 +7,7 @@ search: false
 
 $prose-heading: ":is(.fr-essay .page__content *, .fr-about-prose *, .fr-article .page__content > *)";
 $specialized-emphasis: ":where(:is(h1, h2, h3, h4, h5, h6, code, kbd, pre, samp, button, .btn) *)";
+$unordered-group: "ul#{prose.$list}:not(:where(li *, blockquote *))";
 
 #{$prose-heading}:is(h2, h3, h4, h5, h6) {
   width: auto;
@@ -120,6 +121,23 @@ ol#{prose.$list} > li#{prose.$item}::marker {
   font-variant-numeric: tabular-nums;
 }
 
+#{$unordered-group} {
+  margin-block: 1.35em 1.5em;
+  margin-inline: .9em 2.4em;
+  padding-block: .65em;
+  padding-inline-start: 1.95em;
+  padding-inline-end: .9em;
+  border-radius: d.$publication-radius;
+  background-color: color-mix(in srgb, var(--fr-reading-heading, #{d.$heading}) 8%, var(--fr-reading-background, #{d.$canvas}));
+  line-height: 1.68;
+
+  > li#{prose.$item} + li#{prose.$item} { margin-block-start: .72em; }
+  > li#{prose.$item}::marker {
+    color: var(--fr-reading-emphasis, #{d.$reader-emphasis});
+    font-size: 1.22em;
+  }
+}
+
 @media (max-width: d.$publication-mobile) {
   #{$prose-heading}:is(h2) { padding-inline-start: 10px; border-inline-start-width: 3px; font-size: 1.46em; }
   #{$prose-heading}:is(h3) { font-size: 1.23em; }
@@ -131,4 +149,8 @@ ol#{prose.$list} > li#{prose.$item}::marker {
     --fr-prose-nested-inset: 1.30em;
   }
   li#{prose.$item} { padding-inline-start: .20em; }
+  #{$unordered-group} {
+    margin-inline: .35em .55em;
+    padding-inline: 2.1em .65em;
+  }
 }
