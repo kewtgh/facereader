@@ -1,0 +1,34 @@
+/* Reference palette only. Classic MUST be mapped to the actual current repository values. */
+:root, :root[data-site-theme="classic"] {
+  color-scheme: light;
+  --page:#F4F1E8; --paper:#FBF9F4; --surface:#EEEAE0; --raised:#FFFFFF;
+  --ink:#262C30; --muted:#565E62; --heading:#243D55;
+  --accent:#315C83; --accent-hover:#234565; --on-accent:#FFFFFF; --soft:#E3EAF1;
+  --nav:#243D55; --nav-ink:#FFFFFF; --nav-active:#3C5975;
+  --brand:#805726; --strong:#563A23; --h4:#805726; --h4-bg:#ECE6D9;
+  --line:#D2CDC2; --control-line:#8B959B; --focus:#315C83;
+  --footer:#EAE6DC; --chart-1:#243D55; --chart-2:#4278A6; --chart-track:#DCE4EC;
+  --bullet:#3C4B56; --shadow:0 12px 34px #243d5515;
+}
+:root[data-site-theme="pine"] {
+  color-scheme: light;
+  --page:#F0F2EA; --paper:#FAFBF6; --surface:#E4E9DD; --raised:#FFFFFF;
+  --ink:#29332E; --muted:#4F5F55; --heading:#203D34;
+  --accent:#315D4B; --accent-hover:#244536; --on-accent:#FFFFFF; --soft:#DBE8DB;
+  --nav:#23483D; --nav-ink:#FFFFFF; --nav-active:#3C6253;
+  --brand:#805726; --strong:#563A23; --h4:#775126; --h4-bg:#EDE7D9;
+  --line:#CCD5C8; --control-line:#809080; --focus:#315D4B;
+  --footer:#E3E8DD; --chart-1:#23483D; --chart-2:#50806B; --chart-track:#DAE4D8;
+  --bullet:#40564B; --shadow:0 12px 34px #23483d15;
+}
+/* Demonstration of precedence; NOT a replacement for existing article themes. */
+.reader[data-reader-theme="warm"] {
+  --reader-bg:#F4F1E8; --reader-ink:#262C30; --reader-heading:#243D55;
+  --reader-link:#315C83; --reader-strong:#563A23; --reader-h4:#805726;
+  --reader-h4-bg:#ECE6D9; --reader-muted:#565E62; --reader-bullet:#3C4B56;
+}
+.reader[data-reader-theme="dark"] {
+  --reader-bg:#222C2B; --reader-ink:#ECEBE1; --reader-heading:#C3DCCB;
+  --reader-link:#A8CFDF; --reader-strong:#F5D4A6; --reader-h4:#F2D0A5;
+  --reader-h4-bg:#3C3931; --reader-muted:#C2CAC5; --reader-bullet:#C2CAC5;
+}

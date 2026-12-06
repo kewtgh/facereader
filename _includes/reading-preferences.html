@@ -46,8 +46,11 @@
           </div>
         </fieldset>
         <div class="fr-reading-theme">
-          <strong>{{ prefs_text.reading_theme }}</strong>
-          <span>Sunrise</span>
+          <strong id="reading-theme-label">{{ prefs_text.reading_theme }}</strong>
+          <select name="reading-theme" aria-labelledby="reading-theme-label">
+            <option value="follow">{{ prefs_text.reading_theme_follow }}</option>
+            <option value="sunrise">Sunrise</option>
+          </select>
         </div>
         <div class="fr-reading-preview">
           <small>{{ prefs_text.reading_preview }}</small>

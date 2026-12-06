@@ -8,6 +8,7 @@ import { createRequire } from "node:module";
 import { testPublicationFeatures } from "./test-publication-features.mjs";
 import { testReadingFeatures } from "./test-reading-features.mjs";
 import { testEditorialFeatures } from "./test-editorial-features.mjs";
+import { testSiteTheme } from "./test-site-theme.mjs";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const root = path.resolve(process.env.FR_SITE_ROOT || "_site");
@@ -788,6 +789,12 @@ try {
       await page.screenshot({ path: path.join(output, `editorial-search-${width}.png`), animations: "disabled" });
       assert.ok(await page.locator("#site-search").evaluate(dialog => dialog.scrollWidth <= dialog.clientWidth + 1));
     }
+    await page.evaluate(() => { document.documentElement.dataset.siteTheme = "pine"; });
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 1050 });
+      await page.screenshot({ path: path.join(output, `editorial-search-pine-${width}.png`), animations: "disabled" });
+    }
+    await page.evaluate(() => { document.documentElement.dataset.siteTheme = "classic"; });
     rejectMockedSearch = true;
     await page.locator(".search-content .ais-SearchBox-input").fill("Recovery query");
     await page.locator(".search-content [data-fr-search-error]").waitFor();
@@ -805,7 +812,10 @@ try {
   }
   await testReadingFeatures({ browser, base, output, siteRoot: root });
   await testPublicationFeatures({ browser, base, root, output });
-  if (!process.env.FR_READING_ONLY) await testEditorialFeatures({ browser, base, root, output });
+  if (!process.env.FR_READING_ONLY) {
+    await testEditorialFeatures({ browser, base, root, output });
+    await testSiteTheme({ browser, base, output });
+  }
   console.log(`Browser regression passed. Screenshots: ${output}`);
 } finally {
   if (browser) await browser.close();

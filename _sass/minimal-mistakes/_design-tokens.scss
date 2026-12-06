@@ -1,4 +1,6 @@
 @use "sass:color";
+@use "sass:list";
+@use "sass:map";
 @use "sass:math";
 
 // Serialize the same 8-bit sRGB colors reported by Chromium.
@@ -74,18 +76,113 @@ $nav-selected: srgb8(color.mix($nav-band, $selection, 87%));
 $nav-accent: srgb8(color.mix($table-heading, $warm-accent, 80%));
 $chart-secondary: srgb8(color.mix($action, $selection, 75%));
 
+// Classic uses the current compiled values. Pine uses the dual-theme design palette.
+$site-colors: (
+  canvas: ($canvas, #f0f2ea),
+  ink: ($ink, #29332e),
+  heading: ($heading, #203d34),
+  dark-ink: ($dark-ink, #26312c),
+  primary: ($primary, #23483d),
+  action: ($action, #315d4b),
+  action-hover: ($action-hover, #244536),
+  brand-accent: ($brand-accent, #805726),
+  warm-accent: ($warm-accent, #996b35),
+  accent-text: ($accent-text, #563a23),
+  muted: ($muted, #4f5f55),
+  panel-muted: ($panel-muted, #4f5f55),
+  surface: ($surface, #fff),
+  line: ($line, #ccd5c8),
+  card-border: ($card-border, #aebcac),
+  footer: ($footer, #e3e8dd),
+  selection: ($selection, #dbe8db),
+  selected-ink: ($selected-ink, #244536),
+  control-border: ($control-border, #738372),
+  filter-border: ($line, #738372),
+  link: ($link, #315d4b),
+  link-hover: ($link-hover, #244536),
+  link-visited: ($link-visited, #6c4d35),
+  panel-background: ($panel-background, rgba(#fafbf6, .76)),
+  panel-border: ($panel-border, rgba(#203d34, .12)),
+  panel-text: ($panel-text, rgba(#203d34, .90)),
+  quote-background: ($quote-background, #e3ebdf),
+  quote-text: ($quote-text, #344f42),
+  quote-mark: ($quote-mark, #486652),
+  table-surface: ($table-surface, #fafbf6),
+  table-heading: ($table-heading, #e7ebdf),
+  table-rule: ($table-rule, #b6c3b3),
+  table-frame: ($table-frame, #aab8a7),
+  table-stripe: ($table-stripe, rgba(#203d34, .035)),
+  table-hover: ($table-hover, rgba(#799681, .18)),
+  note-surface: ($note-surface, #eaece0),
+  note-popup: ($note-popup, #e5ece1),
+  reader-panel: ($reader-panel, #fafbf6),
+  reader-control: ($reader-control, rgba(#203d34, .88)),
+  reader-control-hover: ($reader-control-hover, #23483d),
+  reader-emphasis: ($reader-emphasis, #775126),
+  h4-surface: (color-mix(in srgb, $accent-text 8%, $canvas), #ede7d9),
+  bullet: ($reader-emphasis, #40564b),
+  reader-strong: ($reader-strong, #563a23),
+  inline-code-surface: ($inline-code-surface, #e1e9e0),
+  inline-code-text: ($inline-code-text, #23483d),
+  code-surface: ($code-surface, #222e29),
+  publication-surface: ($publication-surface, #fafbf6),
+  publication-panel: ($publication-panel, #e4e9dd),
+  publication-footer: ($publication-footer, #e3e8dd),
+  publication-border: ($publication-border, #ccd5c8),
+  publication-blue: ($publication-blue, #dbe8db),
+  nav-band: ($nav-band, #23483d),
+  nav-selected: ($nav-selected, #3c6253),
+  nav-accent: ($nav-accent, #dbc28e),
+  nav-ink: ($publication-surface, #fff),
+  nav-note: ($selection, #e0ebe0),
+  chart-secondary: ($chart-secondary, #456d5b),
+  chart-track: ($publication-blue, #dae4d8),
+  shade: ($dialog-shade, rgba(#14231f, .55)),
+  legacy-muted: (srgb8(color.mix($ink, $canvas, 68%)), #4f5f55),
+  form: (srgb8(color.mix(#fff, $canvas, 12%)), #fafbf6),
+  soft-code: (srgb8(color.mix(#fff, $canvas, 18%)), #e1e9e0),
+  dark-code: (srgb8(color.mix(#000, $canvas, 10%)), #d3e0d3),
+  active: (color.mix(#fff, $primary, 80%), #dbe8db),
+  tool-accent: (#205e75, #315d4b),
+  tool-gold: (#b27736, #996b35),
+  tool-paper: (#faf8f1, #fafbf6),
+  tool-control: (rgba($heading, .18), #738372),
+  tool-focus: (rgba(#205e75, .35), #315d4b)
+);
+
+// These scopes select the existing Sunrise palette without changing the site chrome.
+$sunrise-scope: ':root[data-fr-reading-theme="sunrise"] .fr-article :is(.page__content, .fr-article-toc, .fr-article-toc-mobile, .fr-mobile-toc__panel), .fr-reading-preview[data-fr-reading-theme="sunrise"]';
+
+@mixin site-colors($palette) {
+  @each $name, $values in $site-colors {
+    --fr-#{$name}: #{list.nth($values, $palette)};
+  }
+}
+
+@function site($name) {
+  @if not map.has-key($site-colors, $name) { @error "Unknown site color: #{$name}"; }
+  @return var(--fr-#{$name});
+}
+@function sample($name, $palette) { @return list.nth(map.get($site-colors, $name), $palette); }
+
+@function tint($first, $second, $weight) {
+  @return color-mix(in srgb, #{$first} #{$weight}, #{$second});
+}
+
+@function alpha($tone, $opacity) { @return tint($tone, transparent, math.percentage($opacity)); }
+
 @mixin reading-colors {
-  --fr-reading-background: #{$canvas};
-  --fr-reading-text: #{$ink};
-  --fr-reading-heading: #{$heading};
-  --fr-reading-heading-warm: #{$accent-text};
-  --fr-reading-heading-mark: #{$chart-secondary};
-  --fr-reading-muted: #{$panel-muted};
-  --fr-reading-rule: #{$line};
-  --fr-reading-action: #{$action};
-  --fr-reading-selected: #{$selection};
-  --fr-reading-panel: #{$reader-panel};
-  --fr-reading-note: #{$note-surface};
+  --fr-reading-background: #{site(canvas)};
+  --fr-reading-text: #{site(ink)};
+  --fr-reading-heading: #{site(heading)};
+  --fr-reading-heading-warm: #{site(accent-text)};
+  --fr-reading-heading-mark: #{site(chart-secondary)};
+  --fr-reading-muted: #{site(panel-muted)};
+  --fr-reading-rule: #{site(line)};
+  --fr-reading-action: #{site(action)};
+  --fr-reading-selected: #{site(selection)};
+  --fr-reading-panel: #{site(reader-panel)};
+  --fr-reading-note: #{site(note-surface)};
 }
 $serif: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, Georgia, serif;
 $sans: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
@@ -155,7 +252,7 @@ $about-single-column: 900px;
 }
 
 @mixin eyebrow {
-  color: $action;
+  color: site(action);
   font: 700 11px/1.6 $sans;
   letter-spacing: .16em;
   text-transform: uppercase;

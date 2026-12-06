@@ -148,7 +148,7 @@
 
 .page__content table.fr-score-table td:last-child {
   width: 5.2rem;
-  color: $fr-action-color;
+  color: d.site(action);
   font-family: $sans-serif;
   font-weight: 800;
   font-size: 1.02rem;
@@ -159,7 +159,7 @@
 }
 
 .page__content table.fr-score-table tr:last-child td:last-child {
-  color: $fr-action-color;
+  color: d.site(action);
   font-size: 1.08rem;
 }
 
@@ -199,7 +199,7 @@
 
 .fr-score-card__note p {
   margin: 0 0 0.75rem;
-  color: color.mix($text-color, #17384a, 74%);
+  color: d.tint(d.site(ink), #17384a, 74%);
   font-size: 0.88rem;
   line-height: 1.76;
   text-indent: 0;
@@ -247,10 +247,10 @@
 /* 行内 code（不影响代码块） */
 .page__content :not(pre) > code {
   padding: 0.12em 0.36em;
-  border: 1px solid rgba($fr-action-color, 0.18);
+  border: 1px solid d.alpha(d.site(action), 0.18);
   border-radius: 0.3rem;
-  background: d.$inline-code-surface;
-  color: d.$inline-code-text;
+  background: d.site(inline-code-surface);
+  color: d.site(inline-code-text);
   font-size: 0.9em;
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -270,7 +270,7 @@
   margin: 1.25rem 0 1.5rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 0.5rem;
-  background: d.$code-surface;
+  background: d.site(code-surface);
   box-shadow: 0 7px 20px rgba(15, 23, 42, 0.14);
   overflow: hidden;
 }
@@ -290,7 +290,7 @@
   padding: 1rem 1.1rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 0.5rem;
-  background: d.$code-surface;
+  background: d.site(code-surface);
   color: d.$code-text;
   font-size: 0.86rem;
   line-height: 1.65;
@@ -333,7 +333,7 @@
 }
 
 .page__content pre ::selection {
-  background: rgba($fr-warm-accent, 0.58);
+  background: d.alpha(d.site(warm-accent), 0.58);
   color: #ffffff;
 }
 

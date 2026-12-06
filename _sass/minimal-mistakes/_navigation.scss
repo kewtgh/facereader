@@ -1,3 +1,4 @@
+@use "design-tokens" as d;
 @use "support" as *;
 @use "sass:color";
 /* ==========================================================================
@@ -81,22 +82,22 @@
       line-height: 1.5;
       text-align: center;
       text-decoration: none;
-      color: $muted-text-color;
-      border: 1px solid color.mix(#000, $border-color, 25%);
+      color: d.site(legacy-muted);
+      border: 1px solid d.tint(#000, d.site(line), 25%);
       border-radius: 0;
 
       &:hover {
-        color: $link-color-hover;
+        color: d.site(link-hover);
       }
 
       &.current,
       &.current.disabled {
         color: #fff;
-        background: $primary-color;
+        background: d.site(primary);
       }
 
       &.disabled {
-        color: rgba($muted-text-color, 0.5);
+        color: d.alpha(d.site(legacy-muted), 0.5);
         pointer-events: none;
         cursor: not-allowed;
       }
@@ -132,8 +133,8 @@
     font-weight: bold;
     text-align: center;
     text-decoration: none;
-    color: $muted-text-color;
-    border: 1px solid color.mix(#000, $border-color, 25%);
+    color: d.site(legacy-muted);
+    border: 1px solid d.tint(#000, d.site(line), 25%);
     border-radius: $border-radius;
 
     &:hover {
@@ -152,7 +153,7 @@
     }
 
     &.disabled {
-      color: rgba($muted-text-color, 0.5);
+      color: d.alpha(d.site(legacy-muted), 0.5);
       pointer-events: none;
       cursor: not-allowed;
     }
@@ -165,7 +166,7 @@
 .page__comments + .pagination {
   margin-top: 2em;
   padding-top: 2em;
-  border-top: 1px solid $border-color;
+  border-top: 1px solid d.site(line);
 }
 
 /*
@@ -197,8 +198,8 @@
       height: 1px;
       clip-path: inset(50%);
     }
-    label { display: inline-block; padding: 0.5em 0.75em; border: 1px solid $border-color; cursor: pointer; }
-    input:focus-visible + label { outline: 2px solid $primary-color; outline-offset: 2px; }
+    label { display: inline-block; padding: 0.5em 0.75em; border: 1px solid d.site(line); cursor: pointer; }
+    input:focus-visible + label { outline: 2px solid d.site(primary); outline-offset: 2px; }
     input:not(:checked) ~ .nav__items { display: none; }
   }
 }
@@ -218,7 +219,7 @@
   font-size: $type-size-6;
   font-weight: bold;
   text-transform: uppercase;
-  border-bottom: 1px solid $border-color;
+  border-bottom: 1px solid d.site(line);
 }
 
 /*
@@ -228,8 +229,8 @@
 .toc {
   font-family: $sans-serif-narrow;
   color: $gray;
-  background-color: $background-color;
-  border: 1px solid $border-color;
+  background-color: d.site(canvas);
+  border: 1px solid d.site(line);
   border-radius: $border-radius;
   -webkit-box-shadow: $box-shadow;
   box-shadow: $box-shadow;
@@ -237,7 +238,7 @@
   .nav__title {
     color: #fff;
     font-size: $type-size-6;
-    background: $primary-color;
+    background: d.site(primary);
     border-start-start-radius: $border-radius;
     border-start-end-radius: $border-radius;
   }
@@ -262,13 +263,13 @@
   a {
     display: block;
     padding: 0.25rem 0.75rem;
-    color: $muted-text-color;
+    color: d.site(legacy-muted);
     font-weight: bold;
     line-height: 1.5;
-    border-bottom: 1px solid $border-color;
+    border-bottom: 1px solid d.site(line);
 
     &:hover {
-      color: $text-color;
+      color: d.site(ink);
     }
   }
 

@@ -1,0 +1,34 @@
+{
+  "classic": {
+    "ink/page": 12.52,
+    "ink/paper": 13.44,
+    "muted/page": 5.86,
+    "muted/surface": 5.51,
+    "heading/page": 9.92,
+    "accent/paper": 6.68,
+    "accent/soft": 5.79,
+    "on-accent/accent": 7.03,
+    "nav-ink/nav": 11.21,
+    "nav-ink/nav-active": 7.3,
+    "strong/page": 9.18,
+    "h4/h4-bg": 5.1,
+    "accent/page": 6.22,
+    "muted/footer": 5.31
+  },
+  "pine": {
+    "ink/page": 11.57,
+    "ink/paper": 12.56,
+    "muted/page": 6.0,
+    "muted/surface": 5.48,
+    "heading/page": 10.45,
+    "accent/paper": 7.22,
+    "accent/soft": 5.92,
+    "on-accent/accent": 7.51,
+    "nav-ink/nav": 10.17,
+    "nav-ink/nav-active": 6.85,
+    "strong/page": 9.18,
+    "h4/h4-bg": 5.7,
+    "accent/page": 6.65,
+    "muted/footer": 5.44
+  }
+}

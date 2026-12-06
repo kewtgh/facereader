@@ -26,9 +26,14 @@
     window.enable_copy_code_button = true;
   {%- endif %}
 </script>
+<script src="{{ '/assets/js/site-ui.js' | relative_url }}?v={{ site.data.theme.version }}"></script>
 
 <!-- For all browsers -->
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.data.theme.version }}">
+{% if page.classes contains 'data-page' %}
+  <link rel="stylesheet" href="{{ '/assets/css/research-tools.css' | relative_url }}?v={{ site.data.theme.version }}">
+{% endif %}
+<link rel="stylesheet" href="{{ '/assets/css/site-components.css' | relative_url }}?v={{ site.data.theme.version }}">
 {% if page.layout == 'home' or page.layout == 'about' or page.layout == 'reading-list' or page.url == '/series/' %}
   <link rel="stylesheet" href="{{ '/assets/css/reading-discovery.css' | relative_url }}?v={{ site.data.theme.version }}">
 {% endif %}
@@ -38,7 +43,6 @@
 {% if page.collection == 'posts' %}
   <link rel="stylesheet" href="{{ '/assets/css/reading-settings.css' | relative_url }}?v={{ site.data.theme.version }}">
 {% endif %}
-<script src="{{ '/assets/js/site-ui.js' | relative_url }}?v={{ site.data.theme.version }}"></script>
 {% if page.math %}
   <link rel="stylesheet" href="{{ '/assets/math/katex/katex.min.css' | relative_url }}?v={{ site.data.theme.version }}">
   <script defer src="{{ '/assets/math/katex/katex.min.js' | relative_url }}?v={{ site.data.theme.version }}"></script>

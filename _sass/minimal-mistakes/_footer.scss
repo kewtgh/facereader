@@ -1,8 +1,8 @@
 @use "design-tokens" as d;
 
-.page__footer { clear: both; color: d.$muted; background: d.$publication-footer; font: 14px/1.65 d.$sans; }
+.page__footer { clear: both; color: d.site(muted); background: d.site(publication-footer); font: 14px/1.65 d.$sans; }
 .page__footer footer { @include d.publication-shell; }
-.page__footer a { color: d.$primary; text-decoration: none; }
+.page__footer a { color: d.site(primary); text-decoration: none; }
 .page__footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .fr-footer-main { display: grid; grid-template-columns: minmax(290px, .9fr) 1.35fr; gap: 55px; padding: 36px 0 29px; }
 .fr-footer-publication { --fr-footer-logo-width: 65px; }
@@ -12,7 +12,7 @@
 .fr-footer-brand .fr-brand-copy { display: flex; gap: 4px 10px; }
 .fr-footer-brand .fr-brand-copy > span { font-size: 12px; }
 .fr-footer-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.fr-footer-links h2 { margin: 0 0 7px; color: d.$heading; font: 700 15px/1.6 d.$sans; }
+.fr-footer-links h2 { margin: 0 0 7px; color: d.site(heading); font: 700 15px/1.6 d.$sans; }
 .fr-footer-links ul { margin: 0; padding: 0; list-style: none; }
 .fr-footer-links li a { display: inline-block; padding-block: 3px; }
 .fr-footer-links svg { width: 15px; height: 15px; }
@@ -21,7 +21,7 @@
   flex-wrap: wrap;
   gap: 6px 16px;
   padding: 13px 0 16px;
-  border-top: 1px solid d.$line;
+  border-top: 1px solid d.site(line);
   font-size: 13px;
 }
 .page__footer-credit { margin-inline-start: auto; }

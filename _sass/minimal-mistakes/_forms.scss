@@ -1,3 +1,4 @@
+@use "design-tokens" as d;
 @use "support" as *;
 @use "sass:math";
 /* ==========================================================================
@@ -7,7 +8,7 @@
 form {
   margin-bottom: 5px;
   padding: 1em;
-  background-color: $form-background-color;
+  background-color: d.site(form);
 
   fieldset {
     margin-bottom: 5px;
@@ -21,7 +22,7 @@ form {
     margin-bottom: 5px * 2;
     margin-inline-start: -7px;
     padding: 0;
-    color: $text-color;
+    color: d.site(ink);
     border: 0;
     white-space: normal;
   }
@@ -60,7 +61,7 @@ textarea {
 label {
   display: block;
   margin-bottom: 0.25em;
-  color: $text-color;
+  color: d.site(ink);
   cursor: pointer;
 
   small {
@@ -81,9 +82,9 @@ select {
   width: 100%;
   padding: 0.25em;
   margin-bottom: 0.5em;
-  color: $text-color;
-  background-color: $background-color;
-  border: $border-color;
+  color: d.site(ink);
+  background-color: d.site(canvas);
+  border: d.site(line);
   border-radius: $border-radius;
   box-shadow: $box-shadow;
 }
@@ -208,11 +209,11 @@ textarea[readonly] {
 
 input:focus,
 textarea:focus {
-  border-color: $primary-color;
+  border-color: d.site(primary);
   outline: 0;
   outline: thin dotted \9;
-  box-shadow: inset 0 1px 3px rgba($text-color, 0.06),
-    0 0 5px rgba($primary-color, 0.7);
+  box-shadow: inset 0 1px 3px d.alpha(d.site(ink), 0.06),
+    0 0 5px d.alpha(d.site(primary), 0.7);
 }
 
 input[type="file"]:focus,
@@ -228,7 +229,7 @@ select:focus {
 
 .help-block,
 .help-inline {
-  color: $muted-text-color;
+  color: d.site(legacy-muted);
 }
 
 .help-block {

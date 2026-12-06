@@ -1,3 +1,4 @@
+@use "design-tokens" as d;
 @use "support" as *;
 /* ==========================================================================
    STYLE RESETS
@@ -8,7 +9,7 @@
 html {
   /* apply a natural box layout model to all elements */
   box-sizing: border-box;
-  background-color: $background-color;
+  background-color: d.site(canvas);
   font-size: $doc-font-size;
 
   @include breakpoint($medium) {
@@ -74,7 +75,7 @@ audio:not([controls]) {
 }
 
 a {
-  color: $link-color;
+  color: d.site(link);
 }
 
 /* Apply focus state */

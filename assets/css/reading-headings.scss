@@ -26,27 +26,27 @@ $unordered-group: "ul#{prose.$list}:not(:where(li *, blockquote *))";
 #{$prose-heading}:is(h2) {
   margin: 1.65em 0 .65em;
   padding-inline-start: 12px;
-  border-inline-start: 4px solid var(--fr-reading-heading-mark, #{d.$chart-secondary});
-  color: var(--fr-reading-heading, #{d.$heading});
+  border-inline-start: 4px solid var(--fr-reading-heading-mark, #{d.site(chart-secondary)});
+  color: var(--fr-reading-heading, #{d.site(heading)});
   font-size: 1.52em;
 }
 :is(.fr-article .page__content, .fr-about-prose) > h2:first-child { margin-block-start: 0; }
 #{$prose-heading}:is(h2)::after { content: none; }
-#{$prose-heading}:is(h3) { margin: 1.4em 0 .55em; color: var(--fr-reading-action, #{d.$action}); font-size: 1.24em; }
+#{$prose-heading}:is(h3) { margin: 1.4em 0 .55em; color: var(--fr-reading-action, #{d.site(action)}); font-size: 1.24em; }
 #{$prose-heading}:is(h4) {
   margin: 1.25em 0 .5em;
-  color: var(--fr-reading-emphasis, #{d.$reader-emphasis});
+  color: var(--fr-reading-emphasis, #{d.site(reader-emphasis)});
   font-size: 1.1em;
 
   &:not(#{prose.$inside-component}) {
     margin-block: 1.48em .65em;
     padding: .28em .58em;
     border-radius: 3px;
-    background-color: color-mix(in srgb, var(--fr-reading-heading-warm, #{d.$accent-text}) 8%, var(--fr-reading-background, #{d.$canvas}));
+    background-color: d.site(h4-surface);
   }
 }
-#{$prose-heading}:is(h5) { margin: 1.12em 0 .45em; color: var(--fr-reading-text, #{d.$ink}); font-size: 1em; }
-#{$prose-heading}:is(h6) { margin: 1.1em 0 .4em; color: var(--fr-reading-muted, #{d.$muted}); font-size: .88em; font-weight: 650; }
+#{$prose-heading}:is(h5) { margin: 1.12em 0 .45em; color: var(--fr-reading-text, #{d.site(ink)}); font-size: 1em; }
+#{$prose-heading}:is(h6) { margin: 1.1em 0 .4em; color: var(--fr-reading-muted, #{d.site(muted)}); font-size: .88em; font-weight: 650; }
 #{$prose-heading}:is(h2, h3, h4, h5, h6) a { color: inherit; }
 
 // Keep inline emphasis and its surrounding text in step when the reading size changes.
@@ -55,8 +55,8 @@ $unordered-group: "ul#{prose.$list}:not(:where(li *, blockquote *))";
 }
 
 #{prose.$content} {
-  --fr-prose-emphasis-ink: var(--fr-reading-heading-warm, #{d.$accent-text});
-  --fr-prose-bullet-ink: color-mix(in srgb, var(--fr-reading-muted, #{d.$panel-muted}) 43%, var(--fr-reading-heading, #{d.$heading}));
+  --fr-prose-emphasis-ink: var(--fr-reading-heading-warm, #{d.site(accent-text)});
+  --fr-prose-bullet-ink: color-mix(in srgb, var(--fr-reading-muted, #{d.site(panel-muted)}) 43%, var(--fr-reading-heading, #{d.site(heading)}));
   --fr-prose-list-inset: 2.15em;
   --fr-prose-nested-inset: 1.65em;
 }
@@ -114,7 +114,7 @@ ul#{prose.$list} > li#{prose.$item}::marker {
   font-weight: 700;
 }
 ol#{prose.$list} > li#{prose.$item}::marker {
-  color: var(--fr-reading-action, #{d.$action});
+  color: var(--fr-reading-action, #{d.site(action)});
   font-family: d.$sans;
   font-size: .98em;
   font-weight: 700;
@@ -128,12 +128,12 @@ ol#{prose.$list} > li#{prose.$item}::marker {
   padding-inline-start: 1.95em;
   padding-inline-end: .9em;
   border-radius: d.$publication-radius;
-  background-color: color-mix(in srgb, var(--fr-reading-heading, #{d.$heading}) 8%, var(--fr-reading-background, #{d.$canvas}));
+  background-color: color-mix(in srgb, var(--fr-reading-heading, #{d.site(heading)}) 8%, var(--fr-reading-background, #{d.site(canvas)}));
   line-height: 1.68;
 
   > li#{prose.$item} + li#{prose.$item} { margin-block-start: .72em; }
   > li#{prose.$item}::marker {
-    color: var(--fr-reading-emphasis, #{d.$reader-emphasis});
+    color: d.site(bullet);
     font-size: 1.22em;
   }
 }

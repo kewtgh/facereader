@@ -1,5 +1,6 @@
 (function () {
   var storageKey = "facereader.uiLanguage";
+  var siteThemeKey = "facereader.siteTheme.v1";
   var supported = { zh: true, en: true };
 
   function normalizeLanguage(value) {
@@ -198,7 +199,94 @@
     return normalizeLanguage(document.documentElement.lang);
   }
 
+  function initializeSiteTheme() {
+    try {
+      html.dataset.siteTheme = localStorage.getItem(siteThemeKey) === "pine" ? "pine" : "classic";
+      var reading = JSON.parse(localStorage.getItem("facereader.readingPreferences.v1"));
+      if (reading?.theme === "sunrise") html.dataset.frReadingTheme = "sunrise";
+    } catch (error) {
+      // Invalid or unavailable storage leaves the document defaults in place.
+    }
+  }
+
+  function connectSiteThemePicker() {
+    var picker = document.querySelector("[data-fr-site-theme-picker]");
+    if (!picker) return;
+    var trigger = picker.querySelector(".fr-site-theme-toggle");
+    var panel = document.getElementById(trigger.getAttribute("aria-controls"));
+    var options = Array.from(panel.querySelectorAll("[data-fr-site-theme-option]"));
+    var status = picker.querySelector("[role=status]");
+    var announcement;
+    var themeFrame;
+
+    function syncOptions() {
+      options.forEach(function (option) {
+        option.setAttribute("aria-pressed", String(option.dataset.frSiteThemeOption === html.dataset.siteTheme));
+      });
+    }
+
+    function close(restoreFocus) {
+      panel.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      if (restoreFocus) trigger.focus({ preventScroll: true });
+    }
+
+    function apply(option) {
+      var theme = option.dataset.frSiteThemeOption;
+      if (html.dataset.siteTheme !== theme) {
+        cancelAnimationFrame(themeFrame);
+        html.dataset.frThemeSwitching = "";
+        html.dataset.siteTheme = theme;
+        themeFrame = requestAnimationFrame(function () {
+          themeFrame = requestAnimationFrame(function () { delete html.dataset.frThemeSwitching; });
+        });
+      }
+      syncOptions();
+      var saved = true;
+      try { localStorage.setItem(siteThemeKey, theme); } catch (error) { saved = false; }
+      var language = html.dataset.frUiLang;
+      var name = textForKey(language, "site_theme_" + theme);
+      var message = textForKey(language, saved ? "site_theme_saved" : "site_theme_temporary");
+      if (message && name) status.textContent = message.replace("{theme}", name);
+      clearTimeout(announcement);
+      announcement = setTimeout(function () { status.textContent = ""; }, 3000);
+      close(true);
+    }
+
+    syncOptions();
+    trigger.addEventListener("click", function () {
+      if (!panel.hidden) { close(true); return; }
+      panel.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      panel.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    });
+    options.forEach(function (option) { option.addEventListener("click", function () { apply(option); }); });
+    picker.addEventListener("keydown", function (event) {
+      if (panel.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        close(true);
+      } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+        event.preventDefault();
+        var step = event.key === "ArrowDown" ? 1 : -1;
+        var next = (options.indexOf(document.activeElement) + step + options.length) % options.length;
+        options[next].focus({ preventScroll: true });
+      }
+    });
+    picker.addEventListener("focusout", function (event) {
+      if (!panel.hidden && event.relatedTarget && !picker.contains(event.relatedTarget)) close(false);
+    });
+    document.addEventListener("click", function (event) {
+      if (!panel.hidden && !picker.contains(event.target)) {
+        close(document.activeElement === document.body || picker.contains(document.activeElement));
+      }
+    });
+    matchMedia("(max-width: 680px)").addEventListener("change", function () { close(false); });
+  }
+
   var html = document.documentElement;
+  initializeSiteTheme();
   var language = initialLanguage();
   html.dataset.frUiLang = language;
   if (language !== normalizeLanguage(html.lang)) html.dataset.frLanguagePending = "";
@@ -208,6 +296,7 @@
       html.dataset.frUiReady = "";
       delete html.dataset.frLanguagePending;
     }
+    connectSiteThemePicker();
 
     if (aboutHeadings.size) {
       var aboutToc = document.querySelector(".fr-about-toc");
