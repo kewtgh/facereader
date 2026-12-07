@@ -105,8 +105,8 @@ $site-colors: (
   panel-border: ($panel-border, rgba(#203d34, .12)),
   panel-text: ($panel-text, rgba(#203d34, .90)),
   quote-background: ($quote-background, #e3ebdf),
-  quote-text: ($quote-text, #344f42),
-  quote-mark: ($quote-mark, #486652),
+  quote-text: ($quote-text, #304739),
+  quote-mark: ($quote-mark, #355846),
   table-surface: ($table-surface, #fafbf6),
   table-heading: ($table-heading, #e7ebdf),
   table-rule: ($table-rule, #b6c3b3),
@@ -118,9 +118,13 @@ $site-colors: (
   reader-panel: ($reader-panel, #fafbf6),
   reader-control: ($reader-control, rgba(#203d34, .88)),
   reader-control-hover: ($reader-control-hover, #23483d),
-  reader-emphasis: ($reader-emphasis, #775126),
-  h4-surface: (color-mix(in srgb, $accent-text 8%, $canvas), #ede7d9),
-  bullet: ($reader-emphasis, #40564b),
+  reader-emphasis: ($reader-emphasis, #1e5752),
+  h4-surface: (color-mix(in srgb, $accent-text 8%, $canvas), #e4ede2),
+  bullet: ($reader-emphasis, #2a5948),
+  prose-muted: ($panel-muted, #43564a),
+  prose-strong: ($accent-text, #90501f),
+  prose-link: ($link, #176147),
+  prose-link-rule: (rgba($action, .38), #648a76),
   reader-strong: ($reader-strong, #563a23),
   inline-code-surface: ($inline-code-surface, #e1e9e0),
   inline-code-text: ($inline-code-text, #23483d),
@@ -175,9 +179,9 @@ $sunrise-scope: ':root[data-fr-reading-theme="sunrise"] .fr-article :is(.page__c
   --fr-reading-background: #{site(canvas)};
   --fr-reading-text: #{site(ink)};
   --fr-reading-heading: #{site(heading)};
-  --fr-reading-heading-warm: #{site(accent-text)};
+  --fr-reading-strong: #{site(prose-strong)};
   --fr-reading-heading-mark: #{site(chart-secondary)};
-  --fr-reading-muted: #{site(panel-muted)};
+  --fr-reading-muted: #{site(prose-muted)};
   --fr-reading-rule: #{site(line)};
   --fr-reading-action: #{site(action)};
   --fr-reading-selected: #{site(selection)};
