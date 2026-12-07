@@ -64,10 +64,14 @@ article.page[lang^="en"] .page__content :where(p, li, dd, blockquote) em {
 
 .page__content :where(p, li, dd, blockquote) a:not(.btn) {
   text-decoration-line: underline;
-  text-decoration-color: d.alpha(d.site(action), 0.38);
+  text-decoration-color: d.site(prose-link-rule);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;
   text-decoration-skip-ink: auto;
+}
+
+#{prose.$content} :where(p, li, dd, blockquote) a:where(:link):not([class], [style], :hover, :focus-visible, #{prose.$inside-component}) {
+  color: d.site(prose-link);
 }
 
 .page__content :where(p, li, dd, blockquote) a:not(.btn):hover,

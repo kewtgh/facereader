@@ -7,7 +7,6 @@ search: false
 
 $prose-heading: ":is(.fr-essay .page__content *, .fr-about-prose *, .fr-article .page__content > *)";
 $specialized-emphasis: ":where(:is(h1, h2, h3, h4, h5, h6, code, kbd, pre, samp, button, .btn) *)";
-$unordered-group: "ul#{prose.$list}:not(:where(li *, blockquote *))";
 
 #{$prose-heading}:is(h2, h3, h4, h5, h6) {
   width: auto;
@@ -48,6 +47,7 @@ $unordered-group: "ul#{prose.$list}:not(:where(li *, blockquote *))";
 #{$prose-heading}:is(h5) { margin: 1.12em 0 .45em; color: var(--fr-reading-text, #{d.site(ink)}); font-size: 1em; }
 #{$prose-heading}:is(h6) { margin: 1.1em 0 .4em; color: var(--fr-reading-muted, #{d.site(muted)}); font-size: .88em; font-weight: 650; }
 #{$prose-heading}:is(h2, h3, h4, h5, h6) a { color: inherit; }
+#{$prose-heading}:is(h2, h3, h4, h5, h6):where(li#{prose.$item} > :first-child) { margin-block-start: 0; }
 
 // Keep inline emphasis and its surrounding text in step when the reading size changes.
 #{prose.$content} :is(p, blockquote, em, a):not([class], [style], #{prose.$inside-component}) {
@@ -55,10 +55,9 @@ $unordered-group: "ul#{prose.$list}:not(:where(li *, blockquote *))";
 }
 
 #{prose.$content} {
-  --fr-prose-emphasis-ink: var(--fr-reading-heading-warm, #{d.site(accent-text)});
-  --fr-prose-bullet-ink: color-mix(in srgb, var(--fr-reading-muted, #{d.site(panel-muted)}) 43%, var(--fr-reading-heading, #{d.site(heading)}));
-  --fr-prose-list-inset: 2.15em;
-  --fr-prose-nested-inset: 1.65em;
+  --fr-prose-emphasis-ink: var(--fr-reading-strong, #{d.site(prose-strong)});
+  --fr-prose-list-inset: 1.9em;
+  --fr-prose-nested-inset: 1.55em;
 }
 
 #{prose.$emphasis} { transition: none; }
@@ -71,71 +70,54 @@ $unordered-group: "ul#{prose.$list}:not(:where(li *, blockquote *))";
 }
 
 :is(ul, ol)#{prose.$list} {
-  margin-block: .85em 1.12em;
+  margin-block: .8em .95em;
   padding-inline-start: var(--fr-prose-list-inset);
   list-style-position: outside;
+  line-height: 1.6;
 }
 
 li#{prose.$item} {
   margin-block: 0;
-  padding-inline-start: .30em;
+  padding-inline-start: 0;
   font-weight: 400;
   line-height: inherit;
 }
 
-li#{prose.$item} + li#{prose.$item} { margin-block-start: .48em; }
-li#{prose.$item} > p { margin-block: 0 .4em; }
+li#{prose.$item} + li#{prose.$item} { margin-block-start: .3em; }
+li#{prose.$item} > p { margin-block: 0 .3em; text-indent: 0; }
 li#{prose.$item} > p:last-child { margin-block-end: 0; }
 li#{prose.$item} > :is(ul, ol)#{prose.$list} {
-  margin-block: .36em .28em;
+  margin-block: .24em .18em;
   padding-inline-start: var(--fr-prose-nested-inset);
 }
-li#{prose.$item} > #{prose.$list} > li#{prose.$item} + li#{prose.$item} { margin-block-start: .27em; }
+li#{prose.$item} > #{prose.$list} > li#{prose.$item} + li#{prose.$item} { margin-block-start: .2em; }
 
 ul#{prose.$list} {
-  --fr-prose-bullet-size: 1.13em;
+  --fr-prose-bullet-size: 1em;
 
-  &:where(:not([type])) { list-style-type: disc; }
+  &:where(:not([type])) { list-style-type: "\2022\2009"; }
 }
 
 #{prose.$list} ul#{prose.$list}:not([type]) {
-  --fr-prose-bullet-size: .96em;
-  list-style-type: "– ";
+  --fr-prose-bullet-size: .9em;
+  list-style-type: "\2013\2009";
 }
 
 #{prose.$list} :is(ul, ol) ul#{prose.$list}:not([type]) {
   --fr-prose-bullet-size: .64em;
-  list-style-type: "◆ ";
+  list-style-type: "\25c6\2002";
 }
 
 ul#{prose.$list} > li#{prose.$item}::marker {
-  color: var(--fr-prose-bullet-ink);
+  color: d.site(bullet);
+  font-family: Arial, sans-serif;
   font-size: var(--fr-prose-bullet-size);
   font-weight: 700;
 }
 ol#{prose.$list} > li#{prose.$item}::marker {
   color: var(--fr-reading-action, #{d.site(action)});
-  font-family: d.$sans;
-  font-size: .98em;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-}
-
-#{$unordered-group} {
-  margin-block: 1.35em 1.5em;
-  margin-inline: .9em 2.4em;
-  padding-block: .65em;
-  padding-inline-start: 1.95em;
-  padding-inline-end: .9em;
-  border-radius: d.$publication-radius;
-  background-color: color-mix(in srgb, var(--fr-reading-heading, #{d.site(heading)}) 8%, var(--fr-reading-background, #{d.site(canvas)}));
-  line-height: 1.68;
-
-  > li#{prose.$item} + li#{prose.$item} { margin-block-start: .72em; }
-  > li#{prose.$item}::marker {
-    color: d.site(bullet);
-    font-size: 1.22em;
-  }
 }
 
 @media (max-width: d.$publication-mobile) {
@@ -145,12 +127,7 @@ ol#{prose.$list} > li#{prose.$item}::marker {
 
 @media (max-width: 600px) {
   #{prose.$content} {
-    --fr-prose-list-inset: 1.75em;
-    --fr-prose-nested-inset: 1.30em;
-  }
-  li#{prose.$item} { padding-inline-start: .20em; }
-  #{$unordered-group} {
-    margin-inline: .35em .55em;
-    padding-inline: 2.1em .65em;
+    --fr-prose-list-inset: 1.65em;
+    --fr-prose-nested-inset: 1.4em;
   }
 }
