@@ -16,7 +16,7 @@ mise install "ruby@${FACEREADER_RUBY_VERSION}"
 mise install "node@${FACEREADER_NODE_VERSION}"
 mise exec "ruby@${FACEREADER_RUBY_VERSION}" -- ruby -v
 mise exec "node@${FACEREADER_NODE_VERSION}" -- node -v
-mise exec "ruby@${FACEREADER_RUBY_VERSION}" -- gem update --system 4.0.23 --no-document
+mise exec "ruby@${FACEREADER_RUBY_VERSION}" -- gem update --system 4.1.4 --no-document
 mise exec "ruby@${FACEREADER_RUBY_VERSION}" -- gem install bundler -v "${FACEREADER_BUNDLER_VERSION}" --no-document
 
 mise exec "node@${FACEREADER_NODE_VERSION}" -- npm install --global "npm@${FACEREADER_NPM_VERSION}"

@@ -12,7 +12,7 @@ Gem::Specification.new do |spec|
   spec.summary                 = %q{FaceReader site theme, deeply customized from Minimal Mistakes 4.28.1.}
   spec.homepage                = "https://facereader.witbacon.com/"
   spec.license                 = "MIT"
-  spec.required_ruby_version   = "~> 4.0.9"
+  spec.required_ruby_version   = "~> 4.0.10"
 
   spec.metadata["plugin_type"] = "theme"
   
@@ -37,6 +37,6 @@ Gem::Specification.new do |spec|
   spec.add_runtime_dependency "jekyll-feed", "~> 0.17"
   spec.add_runtime_dependency "jekyll-include-cache", "~> 0.2"
 
-  spec.add_development_dependency "bundler", "~> 4.0"
+  spec.add_development_dependency "bundler", "~> 4.1"
   spec.add_development_dependency "rake", "~> 13.3"
 end

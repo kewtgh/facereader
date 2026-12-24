@@ -130,7 +130,7 @@
       if (!search) { startAlgoliaSearch(); return; }
       clearTimeout(timer);
       present("loading");
-      search.helper.setQuery(wanted);
+      search.mainIndex.getHelper().setQuery(wanted);
       search.refresh();
     }
 
@@ -212,8 +212,8 @@
         ]);
         search.on("error", () => { /* The request handler shows errors for the current query. */ });
         search.on("render", () => {
-          const current = search.helper.lastResults;
-          if (wanted.length >= minimum && search.status === "idle" && current?.query === wanted && current.page === (search.helper.getPage() || 0)) {
+          const current = search.mainIndex.getResults();
+          if (wanted.length >= minimum && search.status === "idle" && current?.query === wanted && current.page === (search.mainIndex.getHelper().getPage() || 0)) {
             present(current.nbHits > 0 ? "results" : "empty", current.nbHits);
           }
         });
@@ -236,8 +236,8 @@
     }
     roots.forEach(root => root.pending());
     initialization = (async () => {
-      if (!window["algoliasearch/lite"]) await loadScript("https://cdn.jsdelivr.net/npm/algoliasearch@5.60.0/dist/lite/builds/browser.umd.js");
-      if (!window.instantsearch) await loadScript("https://cdn.jsdelivr.net/npm/instantsearch.js@4.121.0/dist/instantsearch.production.min.js");
+      if (!window["algoliasearch/lite"]) await loadScript("https://cdn.jsdelivr.net/npm/algoliasearch@5.68.0/dist/lite/builds/browser.umd.js");
+      if (!window.instantsearch) await loadScript("https://cdn.jsdelivr.net/npm/instantsearch.js@5.0.1/dist/instantsearch.production.min.js");
       const raw = window["algoliasearch/lite"].liteClient({{ site.algolia.application_id | jsonify }}, {{ site.algolia.search_only_api_key | jsonify }});
       const client = createClient(raw);
       roots.forEach(root => root.start(window.instantsearch, client, {{ site.algolia.index_name | jsonify }}));
