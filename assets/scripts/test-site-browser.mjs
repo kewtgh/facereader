@@ -12,7 +12,7 @@ import { testSiteTheme } from "./test-site-theme.mjs";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const root = path.resolve(process.env.FR_SITE_ROOT || "_site");
-const siteVersion = JSON.parse(await fs.readFile("package.json", "utf8")).version;
+const { version: siteVersion, devDependencies } = require("../../package.json");
 const output = path.resolve(process.env.FR_BROWSER_OUTPUT || "tmp/browser-regression");
 await fs.mkdir(output, { recursive: true });
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2" };
@@ -29,7 +29,17 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const base = `http://127.0.0.1:${server.address().port}`;
 let browser;
 try {
-  browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_EXECUTABLE ? { executablePath: process.env.CHROMIUM_EXECUTABLE } : {}) });
+  const executablePath = process.env.CHROMIUM_EXECUTABLE;
+  browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : { channel: "chromium" }) });
+  if (!process.env.PLAYWRIGHT_MODULE && !executablePath) {
+    const { version } = require("playwright/package.json");
+    assert.equal(version, devDependencies.playwright, "Run npm ci to install the pinned Playwright version");
+    const core = createRequire(require.resolve("playwright"));
+    const manifest = path.join(path.dirname(core.resolve("playwright-core/package.json")), "browsers.json");
+    const expected = require(manifest).browsers.find(entry => entry.name === "chromium");
+    assert.equal(browser.version(), expected.browserVersion, "Chromium must match the installed Playwright release");
+    console.log(`Playwright ${version} / Chromium ${expected.revision} (${browser.version()})`);
+  }
   if (!process.env.FR_READING_ONLY) {
   // Categories are editorial metadata and can change the permalink. Resolve
   // representative articles from the generated catalog by their stable slug.
@@ -89,10 +99,10 @@ try {
   let allowSearchCdn = false;
   await context.route("**/*", async (route) => {
     const url = new URL(route.request().url());
-    const searchDependency = url.origin === "https://cdn.jsdelivr.net" && /^\/npm\/(algoliasearch@5\.60\.0|instantsearch\.js@4\.121\.0|instantsearch\.css@8\.25\.0)\//.test(url.pathname);
+    const searchDependency = url.origin === "https://cdn.jsdelivr.net" && /^\/npm\/(algoliasearch@5\.68\.0|instantsearch\.js@5\.0\.1)\//.test(url.pathname);
     if (allowSearchCdn && searchDependency && process.env.FR_SEARCH_FIXTURES) {
-      const filename = url.pathname.includes("algoliasearch@") ? "algolia.js" : url.pathname.includes("instantsearch.js@") ? "instantsearch.js" : "instantsearch.css";
-      return route.fulfill({ contentType: filename.endsWith("css") ? "text/css" : "application/javascript", body: await fs.readFile(path.join(process.env.FR_SEARCH_FIXTURES, filename)) });
+      const filename = url.pathname.includes("algoliasearch@") ? "algolia.js" : "instantsearch.js";
+      return route.fulfill({ contentType: "application/javascript", body: await fs.readFile(path.join(process.env.FR_SEARCH_FIXTURES, filename)) });
     }
     return url.origin === base || (allowSearchCdn && searchDependency) ? route.continue() : route.abort();
   });
@@ -478,7 +488,7 @@ try {
     assert.equal(await page.locator('#footer a[href="/tags/"]').count(), 1);
   }
   await goto("/阅相识人/企业剖析/ai/AI-advancegroup-1/");
-  assert.equal(await page.evaluate(() => jQuery.fn.jquery), "4.0.0");
+  assert.equal(await page.evaluate(() => jQuery.fn.jquery), "4.1.0");
   const lightboxLinks = page.locator(".page__content a.image-popup");
   assert.ok(await lightboxLinks.count() > 1, "Lightbox regression needs real article gallery links");
   const imageFixture = await fs.readFile(path.join(root, "assets/img/page-header-image-manufacture-teaser.jpg"));

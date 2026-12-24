@@ -2,14 +2,14 @@
 
 ## Development Runtime
 
-FaceReader builds with Ruby 4.0.9 and Node.js 24.22.1 LTS.
+FaceReader builds with Ruby 4.0.10 and Node.js 26.15.1 LTS.
 
 - Ruby: use the stable version in `.ruby-version`; `Gemfile` reads that file.
 - Windows: use a matching RubyInstaller Ruby+Devkit x64 release. While its
   installer trails a new Ruby patch, use Linux/WSL or a container with the pinned Ruby.
-- Bundler: use 4.0.23 from `.bundler-version`, matching `Gemfile.lock`.
-- Node.js: use 24.22.1 LTS from `.node-version` or `.nvmrc`.
-- npm: use 12.2.1 from `.npm-version` and `package.json#packageManager`.
+- Bundler: use 4.1.4 from `.bundler-version`, matching `Gemfile.lock`.
+- Node.js: use 26.15.1 LTS from `.node-version` or `.nvmrc`.
+- npm: use 12.2.3 from `.npm-version` and `package.json#packageManager`.
 
 Install and verify:
 
@@ -27,10 +27,14 @@ accessibility, image dimensions/loading attributes, and production artifact
 exclusions. Run it after a successful build before publishing.
 
 The Pages workflow runs `site:check` before uploading the deployment artifact.
-For browser regressions, build first and run `npm run site:browser` with
-the npm-locked Playwright and its Chromium (`npx playwright install --only-shell chromium`). Set `PLAYWRIGHT_MODULE` to its module path
-and `CHROMIUM_EXECUTABLE` to the browser executable when they are not installed
-locally. The suite starts a local-only server, blocks external requests, tests
+Local and CI browser regressions use Playwright 1.66.1 with full Chromium
+revision 1260 in headless mode. Install it once with
+`npx playwright install --no-shell chromium` if missing from the shared cache.
+After building, run `npm run site:browser`. The suite checks the default
+browser version against Playwright's manifest and prints both versions.
+For explicit overrides, set `PLAYWRIGHT_MODULE` to a module path or
+`CHROMIUM_EXECUTABLE` to a browser executable.
+The suite starts a local-only server, blocks external requests, tests
 responsive pages and failure/retry flows, and saves screenshots under
 `tmp/browser-regression/`. It does not install browsers or publish anything.
 Representative articles are resolved by slug from the generated category catalog,
@@ -42,30 +46,29 @@ tools and layout checks during development; release validation runs the complete
 The Pages build installs Chromium and runs the complete suite before uploading.
 Set `FR_TEST_SEARCH_CDN=1` to additionally load the pinned public search libraries
 and verify search rendering against mocked responses; this never queries the live index.
-`FR_SEARCH_FIXTURES` may point to a directory containing `algolia.js`,
-`instantsearch.js` and `instantsearch.css` from those pinned URLs to exercise
+`FR_SEARCH_FIXTURES` may point to a directory containing `algolia.js` and
+`instantsearch.js` from those pinned URLs to exercise
 the same libraries without browser network access.
 
 Browser-facing JavaScript belongs in `assets/js`. Build-only validation and
 deployment utilities belong in `assets/scripts`, which is excluded from the
 published site. `bundle exec rake js` regenerates `assets/js/main.min.js`
 without publishing a source map.
-The bundle uses npm-locked jQuery 4.0, Magnific Popup 1.2, Gumshoe 5.1.2 and
+The bundle uses npm-locked jQuery 4.1, Magnific Popup 1.2, Gumshoe 5.1.2 and
 Smooth Scroll 16.1.3. The original jQuery FitVids source follows its stable v1.2.0
 tag (whose upstream copyright header still says 1.1). Run `npm ci` before regenerating it. Third-party notices
 are at `/THIRD_PARTY_NOTICES/`.
 
-Enhanced search loads the Algolia 5.60.0 lite client, InstantSearch.js 4.121.0, and
-InstantSearch.css 8.25.0 from pinned CDN URLs. After updating those URLs, update
+Enhanced search loads the Algolia 5.68.0 lite client and InstantSearch.js 5.0.1
+from pinned CDN URLs. Search styles are local. After updating those URLs, update
 the CDN allowlist in `assets/scripts/test-site-browser.mjs` and run the browser
 suite with `FR_TEST_SEARCH_CDN=1` to check mocked search results.
 
 Ruby dependencies resolve to the latest stable versions allowed by the Jekyll
 plugin dependency graph. Jekyll 4.4 requires JSON 2.x, Liquid 4.x, Rouge 4.x,
-and terminal-table 3.x; jemoji requires html-pipeline 2.x, jekyll-gist
-requires Octokit 4.x, and IRB requires Prism 1.x. Newer incompatible major
-versions remain excluded. Runtime and registry checks for this release are in
-`docs/audits/implementation-plan-2026-10-24.md`.
+and terminal-table 3.x. The jemoji plugin requires html-pipeline 2.x and
+jekyll-gist requires Octokit 4.x. Run `bundle outdated --strict` to check
+for compatible updates.
 
 Maintain the FaceReader version only in `package.json`; run
 `npm install --package-lock-only` to synchronize npm's lockfile after changing it.
